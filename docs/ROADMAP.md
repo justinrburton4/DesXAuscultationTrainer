@@ -1,6 +1,6 @@
 # Roadmap: v2
 
-How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **planning**, nothing built yet.
+How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1 built** (v2 beta at `/v2/`, awaiting phone tests); the rest is planned.
 Last updated 2026-11-30.
 
 ## Decisions so far
@@ -38,8 +38,8 @@ are limited to what real multi-site recordings support, and that makes sourcing 
             │ findings · clips (finding+site+source) │
             │ pathologies (site → finding)           │
             └───────┬───────────┬───────────┬────────┘
-                 Explore      Case       Vignette
-                 (R4)         (R5)       (R6)
+            Explore     Quiz      Case       Vignette
+             (R4)       (R4b)     (R5)       (R6)
    R1 one tab / audio ─┐
    R2 new sites ───────┼─► R3 data model ─► R4 ─► R5 ─► R6
    D  sourcing (critical path, runs alongside) ─┘
@@ -83,22 +83,26 @@ are limited to what real multi-site recordings support, and that makes sourcing 
   real recordings of the same patient, or from a clinician-approved set where the sites come from different
   patients (we need to decide if that's acceptable; see open questions).
 
-## R4. Explore mode: needs definition
+## R4. Explore mode (decided 2026-11-30)
 
-The goal is free practice: hear what a finding sounds like and where it shows up. Questions to settle:
+Free practice: hear what a finding sounds like at each site. The answer is always shown.
 
-1. **Entry point:** search by finding, pick a site first, or both?
-2. **What a tap plays** once a finding is chosen:
-   (a) that finding wherever we have it at this site, and normal elsewhere (what the app does today);
-   (b) only sites where it's recorded, with the others dimmed;
-   (c) one real patient with that finding, so tapping around shows where it is and isn't.
-3. **Normal comparison:** let users switch between the abnormal and the normal sound at the same site?
-4. **Quiz:** keep the current "hide the answer" toggle, or give the quiz its own mode?
-5. **Context shown:** just the label, or also a short description of what to listen for (timing, pitch, where it radiates)?
-6. **Heart and lung together** in one view, or separate?
+| Question | Decision |
+|----------|----------|
+| Entry point | **Both, and the finding is optional.** Tapping a sticker with no finding chosen plays a random finding recorded at that site (balanced across findings, like today). Searching or picking a finding filters every site to it. |
+| What a tap plays once a finding is chosen | **Only sites where that finding is recorded play it, and the others are dimmed** with a note saying there's no recording there. Clips at different sites may come from different patients. Explore never fills a gap with a normal sound, because that would suggest the finding is absent there. |
+| Normal comparison | **A one-tap "Normal" button** switches to a normal recording from the same site and back. |
+| Quiz | **Not in Explore.** It moves to its own Quiz mode (R4b). The current "hide the answer" toggle goes away in Explore. |
+| Context shown | **Label only**, as today. Keep the short source notes (e.g. "Recorded from a child"). No "listen for" teaching text for now. |
+| Heart and lung | **One view.** All stickers stay live, as on the poster. Choosing a heart finding dims the lung sites and vice versa. One finding picker with search covers both. |
 
-Option (c) overlaps with case mode, but with the answer shown. That may be a good thing: explore then becomes
-"case mode with the answer visible".
+## R4b. Quiz mode: name the sound (decided 2026-11-30)
+
+Tests **recognition**; case mode (R5) tests **localization**, so they don't overlap.
+
+Tap any sticker → hear a recording with the answer hidden → pick the finding from 3–4 choices → get the answer and a running score.
+Distractors should be plausible for that site and kind (heart choices for a heart site). Details such as session length and
+scoring display are still open.
 
 ## R5. Case mode: find the abnormality (F3)
 
@@ -126,7 +130,7 @@ Do first: download BMD-HS, HF_Lung_V1 and RespiratoryDatabase@TR, and build an a
 
 ## Open questions
 
-1. Explore mode: the six questions in R4.
+1. ~~Explore mode: the six questions in R4.~~ Settled 2026-11-30 (see R4 and R4b).
 2. Can a case combine sites recorded from **different** patients if a clinician approves it, or must it be one patient?
 3. Who owns the clinical findings matrix, and who reviews vignettes?
 4. Which pathologies come first?
