@@ -1,0 +1,311 @@
+{
+ "_about": "v2 anterior site layout (roadmap R2). Every node is placed from ONE anatomical model ('anatomy'), so nodes at the same intercostal space line up. Node 'at' is in cm from the sternal notch: x is distance from the midline (negative = patient's right, the viewer's left), and either 'ics' (the intercostal space; its height at that x comes from the rib model) or 'y' (cm below the notch, negative = above). The page converts cm to diagram units with 'unitsPerCm'. Open v2/?landmarks to draw the ribs, sternum, clavicles and lines over the torso for review. Which nodes: the heart areas of the standard rib-cage diagram plus Erb's point; 11 lung nodes placed per docs/LUNG_SITES.md (revised 2026-12-01 from the reference mannequin's layout): trachea, apices, upper chest (2nd ICS MCL), mid-chest (4th ICS MCL: right middle lobe and lingula), axillae (5th ICS mid-axillary line, drawn at 15 cm because the MAL is the outline's edge in a front view) and bases (6th ICS anterior axillary line). 'regions' are the lung lobes under a node (two = boundary node). 'aliases' map old v1 heart/sticker codes and renamed v2 lung codes (RIC, LIC, RLAT, LLAT) to a site (null = retired), so old tags keep working. 'recordingSites' are where lung clips were recorded: a clip plays at the nearest node that shares its lobe; with 'regionFill' true, at every such node.",
+ "sites": {
+  "AO": {
+   "kind": "heart",
+   "short": "AO",
+   "name": "Aortic area",
+   "landmark": "2nd intercostal space, right sternal border",
+   "at": {
+    "x": -2.5,
+    "ics": 2
+   }
+  },
+  "PUL": {
+   "kind": "heart",
+   "short": "PUL",
+   "name": "Pulmonic area",
+   "landmark": "2nd intercostal space, left sternal border",
+   "at": {
+    "x": 2.5,
+    "ics": 2
+   }
+  },
+  "ERB": {
+   "kind": "heart",
+   "short": "ERB",
+   "name": "Erb's point",
+   "landmark": "3rd intercostal space, left sternal border",
+   "at": {
+    "x": 2.6,
+    "ics": 3
+   }
+  },
+  "TRI": {
+   "kind": "heart",
+   "short": "TRI",
+   "name": "Tricuspid area",
+   "landmark": "4th intercostal space, left lower sternal border",
+   "at": {
+    "x": 2.7,
+    "ics": 4
+   }
+  },
+  "MIT": {
+   "kind": "heart",
+   "short": "MIT",
+   "name": "Mitral area (apex)",
+   "landmark": "5th intercostal space, midclavicular line",
+   "at": {
+    "x": 9.0,
+    "ics": 5
+   }
+  },
+  "TRACH": {
+   "kind": "lung",
+   "short": "TR",
+   "name": "Trachea",
+   "landmark": "Over the trachea, above the sternal notch",
+   "at": {
+    "x": 0,
+    "y": -4.0
+   },
+   "regions": [
+    "TRACHEA"
+   ]
+  },
+  "RSC": {
+   "kind": "lung",
+   "short": "SC",
+   "name": "Right apex",
+   "landmark": "Above the right clavicle, over the lung apex",
+   "at": {
+    "x": -5.5,
+    "y": -1.5
+   },
+   "regions": [
+    "RUL"
+   ]
+  },
+  "LSC": {
+   "kind": "lung",
+   "short": "SC",
+   "name": "Left apex",
+   "landmark": "Above the left clavicle, over the lung apex",
+   "at": {
+    "x": 5.5,
+    "y": -1.5
+   },
+   "regions": [
+    "LUL"
+   ]
+  },
+  "RUP": {
+   "kind": "lung",
+   "short": "UP",
+   "name": "Right upper chest",
+   "landmark": "2nd intercostal space, midclavicular line",
+   "at": {
+    "x": -9.0,
+    "ics": 2
+   },
+   "regions": [
+    "RUL"
+   ]
+  },
+  "LUP": {
+   "kind": "lung",
+   "short": "UP",
+   "name": "Left upper chest",
+   "landmark": "2nd intercostal space, midclavicular line",
+   "at": {
+    "x": 9.0,
+    "ics": 2
+   },
+   "regions": [
+    "LUL"
+   ]
+  },
+  "RMID": {
+   "kind": "lung",
+   "short": "MID",
+   "name": "Right mid-chest (middle lobe)",
+   "landmark": "4th intercostal space, midclavicular line, below the horizontal fissure",
+   "at": {
+    "x": -9.0,
+    "ics": 4
+   },
+   "regions": [
+    "RML"
+   ]
+  },
+  "LMID": {
+   "kind": "lung",
+   "short": "MID",
+   "name": "Left mid-chest (lingula)",
+   "landmark": "4th intercostal space, midclavicular line, over the lingula",
+   "at": {
+    "x": 9.0,
+    "ics": 4
+   },
+   "regions": [
+    "LUL"
+   ]
+  },
+  "RAX": {
+   "kind": "lung",
+   "short": "AX",
+   "name": "Right axilla",
+   "landmark": "5th intercostal space, mid-axillary line",
+   "at": {
+    "x": -15.0,
+    "ics": 5
+   },
+   "regions": [
+    "RML",
+    "RLL"
+   ]
+  },
+  "LAX": {
+   "kind": "lung",
+   "short": "AX",
+   "name": "Left axilla",
+   "landmark": "5th intercostal space, mid-axillary line",
+   "at": {
+    "x": 15.0,
+    "ics": 5
+   },
+   "regions": [
+    "LUL",
+    "LLL"
+   ]
+  },
+  "RBASE": {
+   "kind": "lung",
+   "short": "BAS",
+   "name": "Right base",
+   "landmark": "6th intercostal space, just behind the anterior axillary line",
+   "at": {
+    "x": -13.4,
+    "ics": 6
+   },
+   "regions": [
+    "RLL"
+   ]
+  },
+  "LBASE": {
+   "kind": "lung",
+   "short": "BAS",
+   "name": "Left base",
+   "landmark": "6th intercostal space, just behind the anterior axillary line",
+   "at": {
+    "x": 13.4,
+    "ics": 6
+   },
+   "regions": [
+    "LLL"
+   ]
+  }
+ },
+ "aliases": {
+  "RUSB": "AO",
+  "LUSB": "PUL",
+  "LLSB": "TRI",
+  "A": "MIT",
+  "RC": null,
+  "LC": null,
+  "RIC": "RUP",
+  "LIC": "LUP",
+  "RLAT": "RAX",
+  "LLAT": "LAX"
+ },
+ "recordingSites": {
+  "RUA": {
+   "at": {
+    "x": -9,
+    "ics": 2
+   },
+   "regions": [
+    "RUL"
+   ],
+   "landmark": "2nd intercostal space, midclavicular line"
+  },
+  "LUA": {
+   "at": {
+    "x": 9,
+    "ics": 2
+   },
+   "regions": [
+    "LUL"
+   ],
+   "landmark": "2nd intercostal space, midclavicular line"
+  },
+  "RMA": {
+   "at": {
+    "x": -9,
+    "ics": 4
+   },
+   "regions": [
+    "RML"
+   ],
+   "landmark": "4th intercostal space, midclavicular line"
+  },
+  "LMA": {
+   "at": {
+    "x": 9,
+    "ics": 4
+   },
+   "regions": [
+    "LUL"
+   ],
+   "landmark": "4th intercostal space, midclavicular line"
+  },
+  "RLA": {
+   "at": {
+    "x": -9,
+    "ics": 6
+   },
+   "regions": [
+    "RML",
+    "RLL"
+   ],
+   "landmark": "6th intercostal space, midclavicular line"
+  },
+  "LLA": {
+   "at": {
+    "x": 9,
+    "ics": 6
+   },
+   "regions": [
+    "LUL",
+    "LLL"
+   ],
+   "landmark": "6th intercostal space, midclavicular line"
+  }
+ },
+ "regionFill": false,
+ "anatomy": {
+  "_about": "Adult anterior chest, cm. Intercostal space (ICS) heights are at the sternal border; ribs slope down laterally, so an ICS drops by 'dropAtMcl' cm at the midclavicular line, scaled by (|x|/mcl)^1.5 elsewhere. Checked against the reference mannequin (sternal notch to 2nd ICS 6.5 cm, to nipple/4th ICS 12 cm, to apex 16.6 cm, apex 9 cm from the midline). unitsPerCm matches the torso's chest width (about 16 cm half-width). The notch sits about 3 cm below where the neck outline meets the shoulders, because from the front that outline is the trapezius, which is higher than the clavicles (the mannequin shows the same gap).",
+  "notch": [
+   128.5,
+   104.5
+  ],
+  "unitsPerCm": 2.8,
+  "icsAtSternum": {
+   "1": 3.3,
+   "2": 6.4,
+   "3": 9.1,
+   "4": 11.7,
+   "5": 14.2,
+   "6": 16.2,
+   "7": 18.0
+  },
+  "dropAtMcl": {
+   "1": 0.3,
+   "2": 0.5,
+   "3": 0.8,
+   "4": 1.2,
+   "5": 2.0,
+   "6": 3.0,
+   "7": 4.0
+  },
+  "lines": {
+   "sternalBorder": 1.8,
+   "mcl": 9.0,
+   "aal": 12.8,
+   "mal": 15.5
+  },
+  "sternalAngle": 5.0,
+  "xiphisternal": 17.0
+ }
+}

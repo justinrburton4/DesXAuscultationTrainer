@@ -12,7 +12,7 @@ a URL like `…/#/RUSB`. **Testers:** medical students and surgeons.
 | ID | Feedback | Status |
 |----|----------|--------|
 | F1 | Every NFC tap opens a new Chrome tab. This should be avoided. | Planned (R1) |
-| F2 | The current sites don't match what med students learn. Testers pointed to the standard cardiac auscultatory areas (aortic, pulmonic, left sternal border / Erb's point, tricuspid, mitral/apex; see the reference below). | Planned (R2) |
+| F2 | The current sites don't match what med students learn. Testers pointed to the standard cardiac auscultatory areas (aortic, pulmonic, left sternal border / Erb's point, tricuspid, mitral/apex; see the reference below). | Built in v2 (R2) |
 | F3 | In practice, clinicians listen at several sites on one patient with one pathology and look for where the abnormality is. Where it's heard depends on the disease (some are loudest at the aortic area, others elsewhere). | Planned (R3) |
 | F4 | They want to practice with clinical vignettes (related to F3). | Planned (R4) |
 
@@ -44,6 +44,25 @@ Also copyrighted, so not stored here. What it adds:
   trachea, bronchovesicular beside the sternum at the 1st–2nd intercostal spaces, vesicular over the rest of the lung fields.
 - **Bell vs diaphragm:** the bell picks up low-pitched sounds (e.g. some murmurs), the diaphragm picks up
   higher-pitched normal and abnormal sounds.
+
+### Third reference: auscultation pattern infographic (shared 2026-11-30)
+
+The first v2 site layout was "not quite right"; location accuracy matters most to testers. This figure (copyrighted, not
+stored here) is what positions are now matched to:
+- **Lungs, anterior:** 8 points in a stepladder: (1, 2) just below each clavicle, (3, 4) mid-chest close to the sternum,
+  (5, 6) lower chest, (7, 8) out at the sides by the armpits. Hold each point for 2 full breaths, and follow the pattern.
+  There's no trachea or supraclavicular point.
+- **Heart:** aortic, pulmonic, tricuspid, mitral/apex, plus **mitral, mid-axillary**. Listen for 2 heart cycles.
+  Erb's point isn't in this figure, but it stays because the UWorld figure and testers named it.
+
+### Fourth round of references: final site choice (2026-11-30)
+
+The user settled the layout:
+- **Heart:** the four sites in a standard rib-cage diagram (aortic, pulmonic, tricuspid, mitral) are the most important.
+  Keep Erb's point, with **tricuspid just under Erb's point**, as most sources teach.
+- **Lung:** use the blue nodes on the commercial mannequin (trachea, then 5 left/right pairs). This replaces the 8-point infographic layout.
+- **Lobe regions:** a second commercial trainer (a vest) marks lung lobes. A lung recording may play at the nearest node
+  as long as it's in the same lobe.
 
 ### Reference for F2
 

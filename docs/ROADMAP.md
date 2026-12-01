@@ -1,6 +1,6 @@
 # Roadmap: v2
 
-How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1 built** (v2 beta at `/v2/`, awaiting phone tests); the rest is planned.
+How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1 and R2 built** (v2 beta at `/v2/`, awaiting phone tests); the rest is planned.
 Last updated 2026-11-30.
 
 ## Decisions so far
@@ -41,7 +41,7 @@ are limited to what real multi-site recordings support, and that makes sourcing 
             Explore     Quiz      Case       Vignette
              (R4)       (R4b)     (R5)       (R6)
    R1 one tab / audio ─┐
-   R2 new sites ───────┼─► R3 data model ─► R4 ─► R5 ─► R6
+   R2 new sites ✓ ─────┼─► R3 data model ─► R4 ─► R5 ─► R6
    D  sourcing (critical path, runs alongside) ─┘
 ```
 
@@ -60,16 +60,51 @@ are limited to what real multi-site recordings support, and that makes sourcing 
   account, a domain we control, and store review.
 - **First step:** device spike. iPhone on silent with and without the audio-session fix; Android reading stickers in the page.
 
-## R2. Anterior site set
+## R2. Anterior site set (built in v2, 2026-11-30)
 
-| Group | Sites |
-|-------|-------|
-| Heart (5) | Aortic `AO`, Pulmonic `PUL`, Erb's point `ERB`, Tricuspid `TRI`, Mitral/apex `MIT` |
-| Lung (~11) | Trachea, then left/right pairs: above the clavicles, below the clavicles, mid-chest, two lower pairs along the sides |
+Med students and surgeons asked for sites that match the standard auscultatory areas (F2). v2 now uses them.
+Layout and names live in [`v2/sites.json`](../v2/sites.json), so circles can be moved to match the poster without code changes.
 
-- Exact lung landmarks to be confirmed with testers (based on the stepladder teaching and the mannequin reference).
-- Site positions live in a config file, since circles get moved on the poster.
-- Old codes (`RUSB LUSB LLSB A`) stay as aliases for stickers already out there. `RC`/`LC` are retired.
+Positions (revised 2026-11-30 after tester review; location accuracy matters most):
+- **Heart:** the four classic areas from a standard rib-cage diagram, plus Erb's point. Tricuspid sits directly under
+  Erb's point on the left sternal border, as most sources teach. The axillary mitral site is dropped.
+- **Lung:** 11 nodes, first mapped from the commercial mannequin, then re-placed on 2026-12-01 to the standard teaching
+  sites (see the table below and [LUNG_SITES.md](LUNG_SITES.md)).
+- Each lung node has a **lobe** (from the lobe-region vest reference and standard surface anatomy). A lung recording plays at
+  the **nearest node in the same lobe**, and never across a lobe boundary. The readout says where it was actually recorded.
+  `regionFill: true` in `sites.json` would play it at every node in that lobe instead (not on).
+
+**Placement model (2026-12-01).** All nodes are now placed from one anatomical model in `v2/sites.json` (cm from the sternal
+notch, intercostal-space heights at the sternum, ribs sloping down laterally, midclavicular line 9 cm and anterior axillary
+line 12.8 cm from the midline), checked against the mannequin's measured positions. So nodes labeled with the same rib space
+really line up. Open `v2/?landmarks` to see the ribs, sternum, clavicles and lines drawn over the torso.
+
+| Group | Code (sticker URL `…/v2/#/CODE`) | Landmark | Lobe | Clips today |
+|-------|------|----------|------|-------------|
+| Heart | `AO` Aortic | 2nd ICS, right sternal border | | from v1 `RUSB` |
+| | `PUL` Pulmonic | 2nd ICS, left sternal border | | from v1 `LUSB` |
+| | `ERB` Erb's point | 3rd ICS, left sternal border | | **none yet** |
+| | `TRI` Tricuspid | 4th ICS, left lower sternal border | | from v1 `LLSB` |
+| | `MIT` Mitral (apex) | 5th ICS, midclavicular line | | from v1 `A` |
+| Lung | `TRACH` Trachea | Above the sternal notch | trachea | **none yet** |
+| | `RSC` / `LSC` Apex | Above the clavicle | RUL / LUL | **none yet** |
+| | `RUP` / `LUP` Upper chest | 2nd ICS, midclavicular line | RUL / LUL | v1 `RUA` / `LUA` (exact site) |
+| | `RMID` / `LMID` Mid-chest | 4th ICS, midclavicular line | **RML** / **lingula** (LUL) | v1 `RMA` / `LMA` (exact site) |
+| | `RAX` / `LAX` Axilla | 5th ICS, mid-axillary line | RML or RLL / LUL or LLL (boundary) | **none yet** |
+| | `RBASE` / `LBASE` Base | 6th ICS, just behind the anterior axillary line | RLL / LLL | v1 `RLA` / `LLA` (nearest in lobe) |
+
+**Lung nodes revised 2026-12-01** to match OSCE and clinical teaching ([LUNG_SITES.md](LUNG_SITES.md)): the upper chest
+moved from the 1st to the 2nd ICS, the mid-chest from the 3rd to the 4th ICS so the right middle lobe and lingula each
+have a node, and the lower-side nodes moved out to the axilla. Old codes `RIC LIC RLAT LLAT` are aliases, so existing
+tags still open the nearest new node.
+
+- v1 and `sounds.json` are unchanged. v2 remaps clip sites when it loads, so both versions share one sound library.
+- Old stickers still work in v2: `RUSB LUSB LLSB A` map to the heart sites, and `RUA … LLA` follow the same nearest-node-in-lobe rule.
+  `RC`/`LC` are retired and their 10 clips are not used in v2.
+- Sites with no recordings are faded. Tapping one says so and plays nothing, in line with "no simulated site audio".
+  Filling them (Erb's point, trachea, apices, axillae) is part of D.
+- Lobe assignments for the axilla nodes (boundary of the middle/lingula and lower lobes) and for recordings at the 4th–6th ICS are
+  surface-anatomy calls and should be checked by a clinician.
 - New torso artwork that we draw ourselves. Reference figures are copyrighted.
 
 ## R3. Shared data model
@@ -126,7 +161,9 @@ localized crackles/wheezes. We have permission to use every clip we have access 
 available, not licensing. **The case catalog follows the data, not the textbook.** Pathologies without real
 recordings at several sites appear only in Explore, labeled as recorded at one site.
 
-Do first: download BMD-HS, HF_Lung_V1 and RespiratoryDatabase@TR, and build an attributions page.
+The per-site plan, the rules for when a recording may play at a node it wasn't recorded at, and the order of work are in
+[DATA_PLAN.md](DATA_PLAN.md) (2026-12-01). Do first: re-import ICBHI with its true locations (trachea and side of chest
+included), then HF_Lung_V1, RespiratoryDatabase@TR and BMD-HS, and build an attributions page.
 
 ## Open questions
 
@@ -134,4 +171,4 @@ Do first: download BMD-HS, HF_Lung_V1 and RespiratoryDatabase@TR, and build an a
 2. Can a case combine sites recorded from **different** patients if a clinician approves it, or must it be one patient?
 3. Who owns the clinical findings matrix, and who reviews vignettes?
 4. Which pathologies come first?
-5. Exact anterior lung landmarks.
+5. ~~Exact anterior lung landmarks.~~ Settled 2026-11-30: the 11 mannequin nodes (see R2).
