@@ -398,6 +398,21 @@ labels for the sounds in each recording, and its front channels (L4/R4, L6/R6) h
 or labeled without guessing. Still missing (DATA_PLAN section 6 has the full list): the ICBHI metadata files, real recordings
 at Erb's point, focal findings at the apices, stridor recorded at the neck, and posterior sites.
 
+## Alignment with DXWP-96028-2026 (added 2026-12-02)
+
+Checked against the DesX paper *Auscultation Trainer: Research & Development*. Nothing built contradicts it. These are the gaps.
+Owners, order and whether each is in scope for the 05 MAR 2027 deadline are not decided.
+
+| # | Gap | Paper says | Today | Possible next step |
+|---|-----|-----------|-------|--------------------|
+| A1 | Audience | Health workers in LMICs, including non-physician primary workers | Medical and nursing students (PRODUCT.md) | Add the user group, write real personas and a journey map, test with a primary-care worker |
+| A2 | Offline use | Resource-constrained settings | Static site, online only, NFC phone needed, iPhone opens a tab per tag | Service worker to cache the page and clips (~15 MB), or a native wrapper (see R1) |
+| A3 | Lung coverage | Respiratory disease equal to heart; crackles, rhonchi, wheeze, stridor | No lung cases or vignettes; axillae and apices normal only; no stridor recording | See R2a gap-filling pass, R5 lungs, R6 lung vignettes |
+| A4 | Cost and hours | Under $300 to manufacture, 300 development hours, by 05 MAR 2027 | Not tracked | Keep a bill of materials and an hours log in `docs/` |
+| A5 | Posterior sites | Prior art (MATT) covers anterior and posterior | Anterior only, by choice | Revisit once anterior is settled (basal crackles are best heard from the back) |
+| A6 | Referral | Know when further investigation or referral is needed | Only the school-screening child vignette ends in "refer for echo" | Add a refer / don't refer question to more vignettes |
+| A7 | AI stethoscopes | Prepare learners for conventional and AI-enabled stethoscopes | No placement feedback or recording practice | Decide whether this is in scope |
+
 ## Open questions
 
 1. ~~Explore mode: the six questions in R4.~~ Settled 2026-11-30 (see R4 and R4b).

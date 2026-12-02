@@ -15,6 +15,12 @@ settings, and every mode must work in all of them (confirmed 2026-12-01):
 - **Solo self-study:** one student on their own phone, with or without the poster.
 - **Instructor-led class:** an instructor drives from a phone or projector while the class listens and answers aloud.
 
+The DesX paper (DXWP-96028-2026, *Auscultation Trainer: Research & Development*) names a further target group that
+the app is not yet designed for (added 2026-12-02):
+- **Primary health workers in low- and middle-income countries**, including non-physician staff, who rarely use
+  auscultation today. The paper's goal is to build local capacity to recognize abnormal findings and know when to refer.
+  Its only persona so far (Max Smith, a Chicago resident) is a placeholder, and the second persona and journey map are blank.
+
 ## Product Purpose
 
 Teach students to recognize auscultation findings, localize them (where a finding is loudest), and interpret them, using
@@ -44,6 +50,16 @@ it loudest?" is rare among apps.
   rhythm come from the recording, not the story.
 - Terminology: timing-based murmur names, "best heard at", with UK/US dual labels where they differ.
 - Undecided: scoring beyond a light counter, lung vignettes (waiting for data), and the native-app wrapper.
+
+## Project Targets (from DXWP-96028-2026)
+
+- Build and test a device costing **under $300 to manufacture**, within **300 development hours**, by **05 MAR 2027**.
+  Nothing in the repo tracks the bill of materials (poster, NFC stickers, phone) or hours yet: see `docs/ROADMAP.md` → "Alignment with DXWP-96028-2026".
+- Respiratory disease has equal weight to heart disease in the paper (COPD, asthma, pneumonia, effusion; crackles, rhonchi,
+  wheeze, stridor). Today lung coverage is much thinner than heart coverage.
+- The paper wants learners prepared for AI-enabled stethoscopes (placement, acquiring recordings) and for referral decisions.
+  Neither is covered yet.
+- Offline or low-connectivity use is implied by the LMIC setting. The app is online-only today.
 
 ## Brand Commitments
 
