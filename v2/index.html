@@ -105,7 +105,7 @@
   .site.heart .dot { fill:var(--heart); } .site.lung .dot { fill:var(--lung); }
   .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; }
   .site.heart .ring { stroke:var(--heart); } .site.lung .ring { stroke:var(--lung); }
-  .site text { font:700 3px var(--font); fill:#fff; text-anchor:middle; pointer-events:none; letter-spacing:0; }
+  .site text { font:700 3.4px var(--font); fill:#fff; text-anchor:middle; pointer-events:none; letter-spacing:0; }
   @media (hover:hover) { .site:hover .dot { transform:scale(1.08); } }
   .site:active .dot { transform:scale(.96); }
   .site:focus-visible .dot { stroke:var(--on); stroke-width:2; }
@@ -330,8 +330,8 @@ let SITES = {}, ALIAS = {}, REC = {}, FILL = false, ANAT;
 const icsY = (n, x) => ANAT.icsAtSternum[n] + ANAT.dropAtMcl[n] * Math.pow(Math.abs(x) / ANAT.lines.mcl, 1.5);
 const toU = (x, y) => ({ x: ANAT.notch[0] + x * ANAT.unitsPerCm, y: ANAT.notch[1] + y * ANAT.unitsPerCm });
 const place = at => toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
-const R = 3.6;   // marker radius: as large as possible without overlap. Erb's point and tricuspid are one rib space (about 2.7 cm, 7.5 units) apart, so
-                 // markers and their tap areas (R + 0.15) stay under half that. Labels are sized to fit 3 letters inside.
+const R = 4.2;   // marker radius. Pulmonic, Erb's point and tricuspid are staggered (x 2.5, 4.0, 2.0 cm) so that neighbours are >= 3 cm (8.4 units) apart.
+                 // Labels are sized to fit 3 letters inside.
 const KIND = s => SITES[s].kind;
 // The nearest node that shares a lobe with recording site r, never across a lobe boundary (all of them with regionFill).
 function nearestInLobe(r) {
@@ -411,7 +411,7 @@ function init() {
     g.setAttribute('tabindex', 0); g.setAttribute('role', 'button');
     g.setAttribute('aria-label', SITES[id].name + ', ' + SITES[id].landmark);
     g.innerHTML = `<circle class="ring" cx="${x}" cy="${y}" r="${R}"/><circle class="dot" cx="${x}" cy="${y}" r="${R}"/>` +
-                  `<circle class="hit" cx="${x}" cy="${y}" r="${R+0.15}"/><text x="${x}" y="${y+1.05}">${short}</text>`;
+                  `<circle class="hit" cx="${x}" cy="${y}" r="${R+0.15}"/><text x="${x}" y="${y+1.2}">${short}</text>`;
     g.addEventListener('click', () => tap(id));
     g.addEventListener('mouseenter', () => showTip(g, id)); g.addEventListener('mouseleave', hideTip);
     g.addEventListener('focus', () => { if (g.matches(':focus-visible')) showTip(g, id); }); g.addEventListener('blur', hideTip);

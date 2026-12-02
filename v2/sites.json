@@ -27,7 +27,7 @@
    "name": "Erb's point",
    "landmark": "3rd intercostal space, left sternal border",
    "at": {
-    "x": 2.6,
+    "x": 4.0,
     "ics": 3
    }
   },
@@ -37,7 +37,7 @@
    "name": "Tricuspid area",
    "landmark": "4th intercostal space, left lower sternal border",
    "at": {
-    "x": 2.7,
+    "x": 2.0,
     "ics": 4
    }
   },
