@@ -1,0 +1,238 @@
+{
+  "_about": "Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignette is tied to one real recorded patient ('patient', a clip patient id in clips.json) whose sex, age band and diagnosis match the story; build_v2.py checks that. The story itself (complaint, history, exam, vitals) is fictional and written to fit the recorded diagnosis. Heart rate and rhythm are deliberately left out of the vitals: the student counts them from the recording, so the story can never contradict what they hear. Stories should not describe lung findings, because Case mode fills the lung sites with normal recordings. 'loudest' and 'findings' are the answer key; for the BMD-HS adults they follow clinical expectation for the echo lesion (cases.json), for CirCor children they are what the examining clinician recorded. Lung vignettes wait for the ICBHI diagnosis file, which brings real asthma, COPD and pneumonia patients.",
+
+  "vignettes": [
+    {
+      "id": "aortic-stenosis",
+      "title": "Aortic stenosis: exertional near-syncope",
+      "patient": "bmdhs:015", "condition": "Aortic stenosis",
+      "stem": {
+        "age": 57, "sex": "male",
+        "complaint": "Chest tightness and light-headedness when climbing stairs for three months. He nearly fainted once while carrying heavy shopping.",
+        "history": "Told he had a murmur at a work medical ten years ago, never followed up. Hypertension on amlodipine. Ex-smoker.",
+        "exam": "Slow-rising, low-volume carotid pulse. Heaving, non-displaced apex beat.",
+        "vitals": { "BP": "124/96 mmHg", "RR": "16/min", "SpO2": "97% on air", "Temp": "36.8 °C" }
+      },
+      "findings": ["ejection-systolic-murmur"],
+      "auscultation": "A harsh crescendo-decrescendo (ejection) systolic murmur, loudest at the aortic area and heard across the precordium, radiating to the carotids. S2 may be soft.",
+      "loudest": ["AO"],
+      "diagnosis": "Aortic stenosis (echo-confirmed).",
+      "questions": [
+        { "q": "Which feature most strongly suggests the stenosis is severe?", "options": ["Exertional chest tightness and near-fainting", "How loud the murmur is", "His hypertension", "His age"], "answer": "Exertional chest tightness and near-fainting" },
+        { "q": "Where does this murmur classically radiate?", "options": ["The carotid arteries", "The left axilla", "Between the shoulder blades", "It does not radiate"], "answer": "The carotid arteries" }
+      ],
+      "teach": "Angina, syncope and breathlessness on exertion mark severe aortic stenosis and the need for valve replacement. Loudness tracks severity poorly: a failing ventricle can make the murmur quieter. A narrow pulse pressure and a slow-rising pulse support the diagnosis."
+    },
+    {
+      "id": "aortic-regurgitation",
+      "title": "Aortic regurgitation: a pounding heart at night",
+      "patient": "bmdhs:074", "condition": "Aortic regurgitation",
+      "stem": {
+        "age": 24, "sex": "male",
+        "complaint": "Breathless on exertion for six months, and aware of his heart pounding when he lies on his left side at night.",
+        "history": "Rheumatic fever at age 11 with painful, swollen knees and ankles. Had monthly penicillin injections for a few years, then stopped.",
+        "exam": "Collapsing (water-hammer) pulse. Visible pulsation in the neck. Apex beat displaced laterally.",
+        "vitals": { "BP": "150/50 mmHg", "RR": "18/min", "SpO2": "98% on air", "Temp": "36.7 °C" }
+      },
+      "findings": ["early-diastolic-murmur"],
+      "auscultation": "A soft, high-pitched early diastolic decrescendo murmur beginning immediately after S2, best heard at the left sternal border with the patient sitting forward in held expiration.",
+      "loudest": ["ERB", "AO"],
+      "diagnosis": "Aortic regurgitation (echo-confirmed).",
+      "questions": [
+        { "q": "Why is his pulse pressure so wide?", "options": ["Regurgitation in diastole lowers diastolic pressure and raises stroke volume", "The aortic valve is narrowed", "The mitral valve leaks", "He is anxious"], "answer": "Regurgitation in diastole lowers diastolic pressure and raises stroke volume" },
+        { "q": "In which position is this murmur easiest to hear?", "options": ["Sitting forward in held expiration", "Turned onto the left side", "Standing", "Lying flat"], "answer": "Sitting forward in held expiration" }
+      ],
+      "teach": "The early diastolic murmur of aortic regurgitation is soft and easy to miss. Sit the patient forward and listen at the left sternal border in held expiration. Wide pulse pressure and a collapsing pulse are clues before you listen.",
+      "review": "Loudest at Erb's point, which has no recording on the poster yet. The BMD-HS recording was made lying flat, not sitting forward, so the murmur may be fainter than in the classic position."
+    },
+    {
+      "id": "mitral-regurgitation",
+      "title": "Mitral regurgitation: tired and breathless",
+      "patient": "bmdhs:086", "condition": "Mitral regurgitation",
+      "stem": {
+        "age": 46, "sex": "male",
+        "complaint": "More tired than usual and breathless walking uphill over the past year.",
+        "history": "Rheumatic fever as a child. No chest pain. Takes no medicines.",
+        "exam": "Apex beat displaced to the anterior axillary line. No ankle swelling.",
+        "vitals": { "BP": "118/74 mmHg", "RR": "18/min", "SpO2": "96% on air", "Temp": "36.9 °C" }
+      },
+      "findings": ["holosystolic-murmur"],
+      "auscultation": "A blowing holosystolic murmur, loudest at the apex, running from S1 right up to S2 and radiating to the left axilla. S1 may be soft.",
+      "loudest": ["MIT"],
+      "diagnosis": "Mitral regurgitation (echo-confirmed).",
+      "questions": [
+        { "q": "Where does this murmur radiate?", "options": ["The left axilla", "The carotid arteries", "The right upper sternal border", "It does not radiate"], "answer": "The left axilla" },
+        { "q": "Which other lesion also gives a holosystolic murmur?", "options": ["Ventricular septal defect", "Aortic stenosis", "Aortic regurgitation", "Mitral stenosis"], "answer": "Ventricular septal defect" }
+      ],
+      "teach": "Holosystolic murmurs (mitral regurgitation, tricuspid regurgitation, VSD) keep the same loudness from S1 to S2. Where it is loudest and where it radiates tell them apart: apex to axilla for mitral regurgitation, left lower sternal border for VSD and tricuspid regurgitation."
+    },
+    {
+      "id": "mitral-stenosis",
+      "title": "Mitral stenosis: breathless after pregnancy",
+      "patient": "bmdhs:024", "condition": "Mitral stenosis",
+      "stem": {
+        "age": 26, "sex": "female",
+        "complaint": "Breathless on exertion and bouts of palpitations. One episode of blood-streaked sputum last week.",
+        "history": "Frequent sore throats and painful joints as a child. Her breathlessness got much worse during her pregnancy two years ago.",
+        "exam": "Malar flush. Tapping, non-displaced apex beat.",
+        "vitals": { "BP": "110/70 mmHg", "RR": "20/min", "SpO2": "95% on air", "Temp": "36.8 °C" }
+      },
+      "findings": ["mid-diastolic-murmur"],
+      "auscultation": "A low-pitched mid-diastolic rumble localized to the apex, after a loud S1 and possibly an opening snap. Best with the bell, with the patient turned onto her left side.",
+      "loudest": ["MIT"],
+      "diagnosis": "Mitral stenosis (echo-confirmed).",
+      "questions": [
+        { "q": "How do you make this murmur easiest to hear?", "options": ["Turn her onto her left side and use the bell at the apex", "Sit her forward in held expiration", "Stand her up", "Listen at the aortic area with the diaphragm"], "answer": "Turn her onto her left side and use the bell at the apex" },
+        { "q": "What is the commonest cause worldwide?", "options": ["Rheumatic heart disease", "A congenital valve defect", "Age-related calcification", "Infective endocarditis"], "answer": "Rheumatic heart disease" }
+      ],
+      "teach": "Mitral stenosis is quiet, low-pitched and stays at the apex, so it is the murmur most often missed. Pregnancy raises cardiac output and often unmasks it. Listen for the loud S1 and opening snap as well.",
+      "review": "The recording was made lying flat with the diaphragm (Littmann 3200), not with the bell in the left lateral position, so the low-pitched rumble may be faint. A clinician should confirm it is audible."
+    },
+    {
+      "id": "mitral-valve-prolapse",
+      "title": "Mitral valve prolapse: palpitations and sharp chest pain",
+      "patient": "bmdhs:022", "condition": "Mitral valve prolapse",
+      "stem": {
+        "age": 33, "sex": "male",
+        "complaint": "Intermittent fluttering palpitations and occasional brief, sharp chest pains at rest, never on exertion.",
+        "history": "Otherwise well. No family history of heart disease or sudden death.",
+        "exam": "Slender build, long limbs.",
+        "vitals": { "BP": "116/72 mmHg", "RR": "14/min", "SpO2": "99% on air", "Temp": "36.6 °C" }
+      },
+      "findings": ["midsystolic-click", "late-systolic-murmur"],
+      "auscultation": "A mid-systolic click at the apex, followed by a late systolic murmur. Standing makes the click come earlier and the murmur longer; squatting does the opposite.",
+      "loudest": ["MIT"],
+      "diagnosis": "Mitral valve prolapse (echo-confirmed).",
+      "questions": [
+        { "q": "What happens to the click when he stands up?", "options": ["It moves earlier in systole", "It moves later in systole", "It disappears", "It moves into diastole"], "answer": "It moves earlier in systole" }
+      ],
+      "teach": "Standing reduces left ventricular volume, so the valve prolapses sooner: the click moves earlier and the murmur gets longer. Squatting does the reverse.",
+      "review": "Only one MVP patient is in our BMD-HS set. A clinician should check that the click and murmur are audible in this recording."
+    },
+    {
+      "id": "aortic-stenosis-regurgitation",
+      "title": "Aortic stenosis and regurgitation: a murmur at a sports physical",
+      "patient": "bmdhs:003", "condition": "Aortic stenosis and regurgitation",
+      "stem": {
+        "age": 17, "sex": "male",
+        "complaint": "No symptoms. A murmur was heard at his pre-participation sports physical.",
+        "history": "Plays football. Gets more breathless than his teammates in sprints. His father had valve surgery in his forties.",
+        "exam": "Brisk carotid upstroke.",
+        "vitals": { "BP": "134/56 mmHg", "RR": "14/min", "SpO2": "99% on air", "Temp": "36.7 °C" }
+      },
+      "findings": ["ejection-systolic-murmur", "early-diastolic-murmur"],
+      "auscultation": "Two murmurs with a gap at S2: an ejection systolic murmur loudest at the aortic area and radiating to the carotids, and an early diastolic murmur along the left sternal border. An ejection click may be heard.",
+      "loudest": ["AO", "ERB"],
+      "diagnosis": "Aortic stenosis and regurgitation (echo-confirmed), likely from a bicuspid aortic valve.",
+      "questions": [
+        { "q": "How do you tell this from a continuous murmur?", "options": ["There is a gap at S2 between the two murmurs", "It is louder in systole", "It radiates to the carotids", "It is heard at the apex"], "answer": "There is a gap at S2 between the two murmurs" },
+        { "q": "What is the most likely cause at his age?", "options": ["Bicuspid aortic valve", "Age-related calcification", "Mitral valve prolapse", "An innocent flow murmur"], "answer": "Bicuspid aortic valve" }
+      ],
+      "teach": "A bicuspid aortic valve is the commonest congenital heart lesion in adults and often both narrows and leaks. A to-and-fro murmur has a pause at S2; a continuous murmur (such as a PDA) runs through it."
+    },
+    {
+      "id": "mitral-stenosis-regurgitation",
+      "title": "Mitral stenosis and regurgitation: known rheumatic heart disease",
+      "patient": "bmdhs:029", "condition": "Mitral stenosis and regurgitation",
+      "stem": {
+        "age": 55, "sex": "female",
+        "complaint": "Breathless climbing one flight of stairs, worse over the past six months, with occasional palpitations.",
+        "history": "Told she had rheumatic heart disease in her twenties. Stopped going to follow-up appointments years ago.",
+        "exam": "Jugular venous pressure not raised. No ankle swelling.",
+        "vitals": { "BP": "108/70 mmHg", "RR": "18/min", "SpO2": "96% on air", "Temp": "36.8 °C" }
+      },
+      "findings": ["holosystolic-murmur", "mid-diastolic-murmur"],
+      "auscultation": "Both murmurs are loudest at the apex: a blowing holosystolic murmur radiating to the axilla, and a low-pitched mid-diastolic rumble that stays at the apex.",
+      "loudest": ["MIT"],
+      "diagnosis": "Mitral stenosis and regurgitation (echo-confirmed).",
+      "questions": [
+        { "q": "Which lesion makes the low-pitched rumble?", "options": ["Mitral stenosis", "Mitral regurgitation", "Aortic stenosis", "Aortic regurgitation"], "answer": "Mitral stenosis" }
+      ],
+      "teach": "Rheumatic disease often leaves the mitral valve both narrowed and leaking. Time each murmur against S1 and S2: the blowing one fills systole, the rumble sits in diastole.",
+      "review": "Recorded lying flat with the diaphragm, so the diastolic rumble may be faint."
+    },
+    {
+      "id": "normal-adult",
+      "title": "Normal heart: a pre-employment check",
+      "patient": "bmdhs:106", "condition": "Normal",
+      "stem": {
+        "age": 22, "sex": "female",
+        "complaint": "None. Pre-employment health check before starting work as a nurse.",
+        "history": "Fit and well. Takes no medicines. Runs twice a week.",
+        "exam": "Normal pulse character. Apex beat not displaced.",
+        "vitals": { "BP": "112/70 mmHg", "RR": "14/min", "SpO2": "99% on air", "Temp": "36.6 °C" }
+      },
+      "findings": ["normal-heart-sounds"],
+      "auscultation": "Normal S1 and S2 with no added sounds or murmurs. S1 is louder at the apex and S2 louder at the base.",
+      "loudest": [],
+      "diagnosis": "Normal heart (no valve disease on echo).",
+      "questions": [
+        { "q": "Which heart sound is louder at the aortic area?", "options": ["S2", "S1", "They are equal", "Neither is heard there"], "answer": "S2" }
+      ],
+      "teach": "Learn the normal pattern first: S1 (mitral and tricuspid closure) is loudest at the apex, S2 (aortic and pulmonic closure) at the base. Calling a heart normal still means listening at every site."
+    },
+    {
+      "id": "multiple-valve-disease",
+      "title": "Multiple valve disease: rheumatic, never followed up",
+      "patient": "bmdhs:001", "condition": "Multiple valve disease",
+      "stem": {
+        "age": 38, "sex": "male",
+        "complaint": "Breathless on climbing stairs and tiring easily for two years.",
+        "history": "Rheumatic fever at age 9. Lives in a rural area and has never had cardiac follow-up.",
+        "exam": "Apex beat displaced laterally.",
+        "vitals": { "BP": "112/62 mmHg", "RR": "18/min", "SpO2": "96% on air", "Temp": "36.8 °C" }
+      },
+      "findings": ["ejection-systolic-murmur", "early-diastolic-murmur", "holosystolic-murmur", "mid-diastolic-murmur"],
+      "auscultation": "Murmurs at several areas: an ejection systolic murmur at the aortic area and an early diastolic murmur at the left sternal border; at the apex, a holosystolic murmur radiating to the axilla and a mid-diastolic rumble.",
+      "loudest": ["AO", "ERB", "MIT"],
+      "diagnosis": "Aortic and mitral stenosis and regurgitation (echo-confirmed).",
+      "questions": [
+        { "q": "Which disease most often damages several valves at once?", "options": ["Rheumatic heart disease", "Bicuspid aortic valve", "Mitral valve prolapse", "Age-related calcification"], "answer": "Rheumatic heart disease" }
+      ],
+      "teach": "With several lesions, work site by site: what is in systole and diastole at the aortic area, the left sternal border and the apex. Each lesion is loudest at its own area.",
+      "review": "An advanced case: four overlapping murmurs. Consider using it only after the single-lesion vignettes."
+    },
+    {
+      "id": "child-holosystolic",
+      "title": "Child with a murmur at school screening",
+      "patient": "circor:57706", "condition": "Holosystolic murmur",
+      "stem": {
+        "age": 7, "sex": "male",
+        "complaint": "None. A murmur was heard at a school health screening.",
+        "history": "Born at term. Growing well (height 126 cm, weight 24.7 kg). Plays normally, with no breathlessness, poor feeding or blue spells.",
+        "exam": "Well, pink, not breathless.",
+        "vitals": { "BP": "98/60 mmHg", "RR": "20/min", "SpO2": "99% on air", "Temp": "36.7 °C" }
+      },
+      "findings": ["holosystolic-murmur"],
+      "auscultation": "A grade 2/6, medium-pitched, blowing holosystolic (plateau) murmur, loudest at the mitral area, also heard at the pulmonic and tricuspid areas, and not heard at the aortic area.",
+      "loudest": ["MIT"],
+      "diagnosis": "Abnormal on screening; no diagnosis recorded. Refer for echocardiography to look for mitral regurgitation or a ventricular septal defect.",
+      "questions": [
+        { "q": "Could this be an innocent murmur?", "options": ["No: a holosystolic murmur is never innocent; refer for echocardiography", "Yes: soft murmurs in children are innocent", "Yes, if it disappears when he lies down", "Only if he is under 5"], "answer": "No: a holosystolic murmur is never innocent; refer for echocardiography" }
+      ],
+      "teach": "Innocent murmurs are soft, short, systolic (never holosystolic or diastolic), change with position and have normal heart sounds. A holosystolic murmur in a child needs an echo whatever its grade.",
+      "review": "The site-by-site answer (heard, not heard, loudest), grade, pitch and quality come from the CirCor annotation. Height and weight are the patient's own; the rest of the story is invented."
+    },
+    {
+      "id": "child-normal",
+      "title": "Normal child heart: worried parent",
+      "patient": "circor:85212", "condition": "Normal",
+      "stem": {
+        "age": 8, "sex": "female",
+        "complaint": "Seen for a cold. Her parent asks you to check her heart because a cousin has a heart condition.",
+        "history": "Born at term. Growing well (height 126 cm, weight 27.1 kg). Active, no fainting or chest pain.",
+        "exam": "Mild runny nose.",
+        "vitals": { "BP": "100/62 mmHg", "RR": "20/min", "SpO2": "99% on air", "Temp": "37.4 °C" }
+      },
+      "findings": ["normal-heart-sounds"],
+      "auscultation": "Normal S1 and S2, no murmur. S2 splits on inspiration and closes on expiration at the pulmonic area. The rate is faster than in an adult.",
+      "loudest": [],
+      "diagnosis": "Normal heart (normal on screening).",
+      "questions": [
+        { "q": "Which finding at the pulmonic area is normal in a child?", "options": ["S2 that splits on inspiration and closes on expiration", "A fixed split S2", "A diastolic murmur", "An ejection click"], "answer": "S2 that splits on inspiration and closes on expiration" }
+      ],
+      "teach": "Physiological splitting of S2 is normal and easiest to hear in children. A split that stays fixed through the breathing cycle suggests an atrial septal defect.",
+      "review": "Height and weight are the patient's own; the rest of the story is invented."
+    }
+  ]
+}

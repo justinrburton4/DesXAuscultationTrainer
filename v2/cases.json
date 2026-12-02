@@ -1,93 +1,129 @@
 {
-  "_about": "Case mode (docs/ROADMAP.md R5). DRAFT for clinician review. For each condition: what a clinician would expect at each site (loudest / heard / normal / unknown), the answer, and a short teaching line. A case plays the main patient's own recordings wherever they were recorded. A site with no recording from that patient gets a normal recording from another person ONLY if the map says 'normal' there and a fill source of the same age group has one. Anything else stays dimmed. Heart sites are never filled from another person (heart rate would not match).",
-
+  "_about": "Case mode (docs/ROADMAP.md R5). DRAFT for clinician review. For each condition: its findings (ids from findings.json) and, for each finding, what a clinician would expect at each heart site (loudest / heard / normal / unknown; 'expect'). A site's overall level is the strongest of its findings (loudest > heard > unknown > normal). Lung sites follow 'otherKind' (normal breath sounds) in every heart case. Each condition also has the answer ('finding', 'lesion', 'loudest') and a short teaching line. A case plays the main patient's own recordings wherever they were recorded. A site with no recording from that patient gets a normal recording from another person ONLY if the map says 'normal' there and a fill source of the same age group has one. Anything else stays dimmed. Heart sites are never filled from another person (heart rate would not match).",
   "sources": ["bmdhs", "circor"],
-  "fill": {
-    "_note": "Which sources may supply normal recordings for each age group. ICBHI normals are left out because their ages are unknown. There are no child lung normals yet, so child cases have no lung fills.",
-    "adult": { "lung": ["hflung", "hls"], "heart": [] },
-    "child": { "lung": [], "heart": [] }
-  },
+  "fill": {"_note": "Which sources may supply normal recordings for each age group. A clip is used only if its own age group matches the case (ICBHI clips carry one only when the ICBHI demographics file was present at build time; with no age they are never used). Child lung fills therefore come only from ICBHI children.", "adult": {"lung": ["hflung", "hls", "icbhi"], "heart": []}, "child": {"lung": ["icbhi"], "heart": []}},
   "otherKind": "normal",
-
   "findings": ["Normal", "Systolic murmur", "Diastolic murmur", "Systolic and diastolic murmurs"],
   "lesions": ["No valve disease", "Aortic stenosis", "Aortic regurgitation", "Mitral stenosis", "Mitral regurgitation", "Mitral valve prolapse", "Aortic stenosis + regurgitation", "Mitral stenosis + regurgitation", "Several valves"],
-
   "conditions": {
     "Aortic stenosis": {
-      "finding": "Systolic murmur", "lesion": "Aortic stenosis",
+      "finding": "Systolic murmur",
+      "findings": ["ejection-systolic-murmur"],
+      "lesion": "Aortic stenosis",
       "timing": "Mid-systolic ejection murmur (crescendo-decrescendo)",
-      "sites": { "AO": "loudest", "PUL": "heard", "ERB": "heard", "TRI": "heard", "MIT": "heard" },
+      "expect": {
+        "ejection-systolic-murmur": {"AO": "loudest", "PUL": "heard", "ERB": "heard", "TRI": "heard", "MIT": "heard"}
+      },
       "loudest": ["AO"],
       "teach": "Loudest at the aortic area (2nd ICS, right sternal border) and radiates to the carotids. Often heard across the precordium and at the apex."
     },
     "Aortic regurgitation": {
-      "finding": "Diastolic murmur", "lesion": "Aortic regurgitation",
+      "finding": "Diastolic murmur",
+      "findings": ["early-diastolic-murmur"],
+      "lesion": "Aortic regurgitation",
       "timing": "Early diastolic decrescendo murmur, high-pitched",
-      "sites": { "AO": "heard", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "unknown" },
+      "expect": {
+        "early-diastolic-murmur": {"AO": "heard", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "unknown"}
+      },
       "loudest": ["ERB", "AO"],
       "teach": "Best at the left sternal border (Erb's point) with the patient sitting forward, breath held after expiration. With aortic root dilation it is loudest at the right upper sternal border instead."
     },
     "Mitral regurgitation": {
-      "finding": "Systolic murmur", "lesion": "Mitral regurgitation",
+      "finding": "Systolic murmur",
+      "findings": ["holosystolic-murmur"],
+      "lesion": "Mitral regurgitation",
       "timing": "Holosystolic murmur, blowing",
-      "sites": { "AO": "unknown", "PUL": "unknown", "ERB": "heard", "TRI": "heard", "MIT": "loudest" },
+      "expect": {
+        "holosystolic-murmur": {"AO": "unknown", "PUL": "unknown", "ERB": "heard", "TRI": "heard", "MIT": "loudest"}
+      },
       "loudest": ["MIT"],
       "teach": "Loudest at the apex and radiates to the left axilla. Runs from S1 through to S2."
     },
     "Mitral stenosis": {
-      "finding": "Diastolic murmur", "lesion": "Mitral stenosis",
+      "finding": "Diastolic murmur",
+      "findings": ["mid-diastolic-murmur"],
+      "lesion": "Mitral stenosis",
       "timing": "Mid-diastolic rumble, low-pitched, after an opening snap",
-      "sites": { "AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "unknown", "MIT": "loudest" },
+      "expect": {
+        "mid-diastolic-murmur": {"AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "unknown", "MIT": "loudest"}
+      },
       "loudest": ["MIT"],
       "teach": "Localized to the apex and easy to miss. Best with the bell, patient turned onto the left side. Listen for a loud S1 and an opening snap."
     },
     "Mitral valve prolapse": {
-      "finding": "Systolic murmur", "lesion": "Mitral valve prolapse",
+      "finding": "Systolic murmur",
+      "findings": ["midsystolic-click", "late-systolic-murmur"],
+      "lesion": "Mitral valve prolapse",
       "timing": "Mid-systolic click, then a late systolic murmur",
-      "sites": { "AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "heard", "MIT": "loudest" },
+      "expect": {
+        "midsystolic-click": {"AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "heard", "MIT": "loudest"},
+        "late-systolic-murmur": {"AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "heard", "MIT": "loudest"}
+      },
       "loudest": ["MIT"],
       "teach": "Best at the apex. The click moves earlier when the patient stands or strains (less blood in the ventricle)."
     },
     "Aortic stenosis and regurgitation": {
-      "finding": "Systolic and diastolic murmurs", "lesion": "Aortic stenosis + regurgitation",
+      "finding": "Systolic and diastolic murmurs",
+      "findings": ["ejection-systolic-murmur", "early-diastolic-murmur"],
+      "lesion": "Aortic stenosis + regurgitation",
       "timing": "Systolic ejection murmur and an early diastolic murmur",
-      "sites": { "AO": "loudest", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "heard" },
+      "expect": {
+        "ejection-systolic-murmur": {"AO": "loudest", "PUL": "heard", "ERB": "heard", "TRI": "heard", "MIT": "heard"},
+        "early-diastolic-murmur": {"AO": "heard", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "unknown"}
+      },
       "loudest": ["AO", "ERB"],
       "teach": "The systolic part is loudest at the aortic area and the diastolic part along the left sternal border. Not to be confused with a continuous murmur: there is a gap at S2."
     },
     "Mitral stenosis and regurgitation": {
-      "finding": "Systolic and diastolic murmurs", "lesion": "Mitral stenosis + regurgitation",
+      "finding": "Systolic and diastolic murmurs",
+      "findings": ["holosystolic-murmur", "mid-diastolic-murmur"],
+      "lesion": "Mitral stenosis + regurgitation",
       "timing": "Holosystolic murmur and a mid-diastolic rumble",
-      "sites": { "AO": "unknown", "PUL": "unknown", "ERB": "heard", "TRI": "heard", "MIT": "loudest" },
+      "expect": {
+        "holosystolic-murmur": {"AO": "unknown", "PUL": "unknown", "ERB": "heard", "TRI": "heard", "MIT": "loudest"},
+        "mid-diastolic-murmur": {"AO": "unknown", "PUL": "unknown", "ERB": "unknown", "TRI": "unknown", "MIT": "loudest"}
+      },
       "loudest": ["MIT"],
       "teach": "Both parts are loudest at the apex: the systolic murmur radiates to the axilla, the diastolic rumble stays at the apex."
     },
     "Multiple valve disease": {
-      "finding": "Systolic and diastolic murmurs", "lesion": "Several valves",
+      "finding": "Systolic and diastolic murmurs",
+      "findings": ["systolic-murmur", "diastolic-murmur"],
+      "lesion": "Several valves",
       "timing": "Murmurs from more than one valve",
-      "sites": { "AO": "loudest", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "loudest" },
+      "expect": {
+        "systolic-murmur": {"AO": "loudest", "PUL": "heard", "ERB": "heard", "TRI": "heard", "MIT": "loudest"},
+        "diastolic-murmur": {"AO": "heard", "PUL": "heard", "ERB": "loudest", "TRI": "heard", "MIT": "loudest"}
+      },
       "loudest": ["AO", "ERB", "MIT"],
       "teach": "Each lesion is loudest at its own area, so compare the aortic area, the left sternal border and the apex. The echo diagnosis lists which valves are involved."
     },
     "Normal": {
-      "finding": "Normal", "lesion": "No valve disease",
+      "finding": "Normal",
+      "findings": ["normal-heart-sounds"],
+      "lesion": "No valve disease",
       "timing": "Normal S1 and S2, no murmur",
-      "sites": { "AO": "normal", "PUL": "normal", "ERB": "normal", "TRI": "normal", "MIT": "normal" },
+      "expect": {
+        "normal-heart-sounds": {"AO": "normal", "PUL": "normal", "ERB": "normal", "TRI": "normal", "MIT": "normal"}
+      },
       "loudest": [],
       "teach": "S2 is louder at the base (aortic and pulmonic areas) and S1 is louder at the apex. A normal finding still needs every site listened to."
     },
     "Early systolic murmur": {
       "finding": "Systolic murmur",
+      "findings": ["early-systolic-murmur"],
       "timing": "Early systolic murmur",
       "teach": "Starts with S1 and fades well before S2. In children it is often an innocent murmur or a small VSD."
     },
     "Mid systolic murmur": {
       "finding": "Systolic murmur",
+      "findings": ["ejection-systolic-murmur"],
       "timing": "Mid-systolic murmur (crescendo-decrescendo)",
       "teach": "Rises and falls between S1 and S2, with a gap before S2. Flow murmurs (often innocent in children), aortic and pulmonic stenosis sound like this."
     },
     "Holosystolic murmur": {
       "finding": "Systolic murmur",
+      "findings": ["holosystolic-murmur"],
       "timing": "Holosystolic murmur",
       "teach": "Same loudness from S1 all the way to S2. Mitral regurgitation, tricuspid regurgitation and VSD sound like this. Where it is loudest tells them apart."
     }

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and credits · Auscultation Trainer v2</title>
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../assets/desx-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Same tokens as v2/index.html */
+  :root {
+    --bg:#f7f7f5; --surface:#fff; --ink:#16191d; --mute:#5f6670; --line:#e3e4e1;
+    --heart:#cf3350; --lung:#2a6fd0; --accent:#E26314;
+    --font:"proxima-nova","Proxima Nova",Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111418; --surface:#181c22; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 var(--font);
+         -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  main { max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+  /* Link orange sampled from design.byu.edu/all-publications-2 */
+  a { color:#E06315; text-decoration-color:currentColor; text-underline-offset:2px; }
+  a:hover { text-decoration-thickness:2px; }
+  .back { display:inline-block; font-size:14px; color:var(--mute); margin-bottom:14px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; }
+  .lede { color:var(--mute); margin:0 0 24px; max-width:60ch; }
+  h2 { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:32px 0 10px; }
+  .src { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 16px 14px; margin:0 0 12px; }
+  .src h3 { margin:0; font-size:18px; line-height:1.3; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .kind { font-size:12px; font-weight:600; padding:1px 8px; border-radius:99px; border:1px solid currentColor; }
+  .kind.heart { color:var(--heart); } .kind.lung { color:var(--lung); }
+  .src p { margin:8px 0 0; }
+  .src dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0 0; font-size:14px; }
+  .src dt { color:var(--mute); }
+  .src dd { margin:0; overflow-wrap:anywhere; }
+  .cite { font-size:14px; color:var(--mute); }
+  .count { font-variant-numeric:tabular-nums; }
+  ul.plain { padding-left:1.1em; margin:8px 0 0; } ul.plain li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Back to the trainer</a>
+  <h1>Sources and credits</h1>
+  <p class="lede">Every sound in this trainer is a real recording from one of the datasets below. Nothing is synthesized or
+    simulated. Thank you to the patients, clinicians and researchers who made these recordings and shared them.</p>
+
+  <h2>How the clips were made</h2>
+  <div class="src">
+    <ul class="plain">
+      <li>Each clip is a short excerpt (a few whole heartbeats or breaths) cut from one original recording, with the end
+        cross-faded into the start (40–80 ms) so it loops without a click.</li>
+      <li>Converted to mono, resampled to 4 kHz where the original rate differed, mean-centred, and peak-normalized to −1 dBFS.
+        No filtering, mixing or other changes to the sound.</li>
+      <li>Each clip keeps where it was really recorded. Where a site has no real recording, it stays faded and plays nothing.</li>
+    </ul>
+  </div>
+
+  <h2>Heart</h2>
+
+  <section class="src" id="bmdhs">
+    <h3>BUET Multi-disease Heart Sound Dataset (BMD-HS) <span class="kind heart">Heart</span></h3>
+    <p>Adults with echo-confirmed valve disease (aortic stenosis and regurgitation, mitral stenosis and regurgitation, mitral
+      valve prolapse, multi-valve disease) and normal controls, each recorded at the aortic, pulmonic, tricuspid and mitral areas.</p>
+    <dl>
+      <dt>Credit</dt><dd>BUET Multi-disease Heart Sound Dataset © 2024 mHealth Lab</dd>
+      <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Trimmed and normalized clips are used with permission from the authors.</dd>
+      <dt>In this app</dt><dd class="count" data-src="bmdhs">—</dd>
+    </dl>
+    <p class="cite">Ali SN, Zahin A, Shuvo SB, Nizam NB, Nuhash SISK, Razin SS, Sani SMS, Rahman F, Nizam NB, Azam FB, Hossen R, Ohab S,
+      Noor N, Hasan T. BUET multi-disease heart sound dataset: A comprehensive auscultation dataset for developing computer-aided
+      diagnostic systems. <i>Computer Methods and Programs in Biomedicine Update</i> 9 (2026) 100237.
+      <a href="https://doi.org/10.1016/j.cmpbup.2026.100237">doi:10.1016/j.cmpbup.2026.100237</a></p>
+  </section>
+
+  <section class="src" id="circor">
+    <h3>The CirCor DigiScope Phonocardiogram Dataset, v1.0.3 <span class="kind heart">Heart</span></h3>
+    <p>Children recorded at the four valve areas, with annotations of where a murmur is heard and where it is loudest.</p>
+    <dl>
+      <dt>License</dt><dd><a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License v1.0</a></dd>
+      <dt>Source</dt><dd><a href="https://physionet.org/content/circor-heart-sound/1.0.3/">PhysioNet</a></dd>
+      <dt>In this app</dt><dd class="count" data-src="circor">—</dd>
+    </dl>
+    <p class="cite">Oliveira J, Renna F, Costa P, Nogueira M, Oliveira AC, Elola A, Ferreira C, Jorge A, Bahrami Rad A, Reyna M, Sameni R,
+      Clifford G, Coimbra M. The CirCor DigiScope Phonocardiogram Dataset (version 1.0.3). PhysioNet (2022).
+      <a href="https://doi.org/10.13026/tshs-mw03">doi:10.13026/tshs-mw03</a></p>
+    <p class="cite">Oliveira J, et al. The CirCor DigiScope Dataset: From Murmur Detection to Murmur Classification. <i>IEEE Journal of
+      Biomedical and Health Informatics</i> 26(6) (2022) 2524–2535. <a href="https://doi.org/10.1109/JBHI.2021.3137048">doi:10.1109/JBHI.2021.3137048</a></p>
+    <p class="cite">Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. <i>Circulation</i> 101(23) (2000) e215–e220.</p>
+  </section>
+
+  <h2>Lung</h2>
+
+  <section class="src" id="hflung">
+    <h3>HF_Lung_V1 <span class="kind lung">Lung</span></h3>
+    <p>Adult hospital patients recorded with a multichannel device at logged chest positions (2nd and 5th intercostal spaces,
+      midclavicular line; 10th intercostal space, side), with labeled crackles, wheeze and rhonchi.</p>
+    <dl>
+      <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd>
+      <dt>Source</dt><dd><a href="https://gitlab.com/techsupportHF/HF_Lung_V1">gitlab.com/techsupportHF/HF_Lung_V1</a>. Includes recordings
+        from the Taiwan Smart Emergency and Critical Care (TSECC) 2020 datathon database, provided by the Taiwan Society of Emergency
+        and Critical Care Medicine (CC BY 4.0).</dd>
+      <dt>In this app</dt><dd class="count" data-src="hflung">—</dd>
+    </dl>
+    <p class="cite">Hsu F-S, Huang S-R, Huang C-W, et al. Benchmarking of eight recurrent neural network variants for breath phase and
+      adventitious sound detection on a self-developed open-access lung sound database—HF_Lung_V1. <i>PLoS ONE</i> 16(7) (2021) e0254134.
+      <a href="https://doi.org/10.1371/journal.pone.0254134">doi:10.1371/journal.pone.0254134</a></p>
+  </section>
+
+  <section class="src" id="icbhi">
+    <h3>ICBHI 2017 Respiratory Sound Database <span class="kind lung">Lung</span></h3>
+    <p>Adults and children recorded over the trachea and the front and side of the chest, with crackles and wheezes marked per breath.</p>
+    <dl>
+      <dt>License</dt><dd>Released freely for research; no named license. Used with permission.</dd>
+      <dt>Source</dt><dd><a href="https://bhichallenge.med.auth.gr/ICBHI_2017_Challenge">bhichallenge.med.auth.gr</a></dd>
+      <dt>In this app</dt><dd class="count" data-src="icbhi">—</dd>
+    </dl>
+    <p class="cite">Rocha BM, Filos D, Mendes L, et al. An open access database for the evaluation of respiratory sound classification
+      algorithms. <i>Physiological Measurement</i> 40(3) (2019) 035001.
+      <a href="https://doi.org/10.1088/1361-6579/ab03ea">doi:10.1088/1361-6579/ab03ea</a></p>
+  </section>
+
+  <h2>Heart and lung (manikin)</h2>
+
+  <section class="src" id="hls">
+    <h3>Heart and Lung Sounds Dataset Recorded from a Clinical Manikin (HLS-CMDS) <span class="kind heart">Heart</span> <span class="kind lung">Lung</span></h3>
+    <p>Recorded with a digital stethoscope on a clinical teaching manikin, not a patient. The only labeled pleural rub we have.</p>
+    <dl>
+      <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd>
+      <dt>Source</dt><dd><a href="https://archive.ics.uci.edu/dataset/1202">UCI Machine Learning Repository</a></dd>
+      <dt>In this app</dt><dd class="count" data-src="hls">—</dd>
+    </dl>
+    <p class="cite">Torabi Y, Shirani S, Reilly JP. <i>IEEE Data Descriptions</i> (2025).
+      <a href="https://doi.org/10.1109/IEEEDATA.2025.3566012">doi:10.1109/IEEEDATA.2025.3566012</a></p>
+  </section>
+
+  <h2>Reviewed, not used yet</h2>
+  <div class="src">
+    <p><b>RespiratoryDatabase@TR</b> (Altan et al., CC BY 4.0,
+      <a href="https://data.mendeley.com/datasets/p9z4h98s6j/2">Mendeley Data</a>). No clips in the app yet: it gives one COPD grade per
+      patient but doesn't label which sounds are in each recording, and most channels are on the back. It will be credited here
+      once any of it is used.</p>
+  </div>
+</main>
+<script>
+// Clip counts come straight from the app's own manifest, so this page can't drift from what actually plays.
+fetch('clips.json').then(r => r.json()).then(d => {
+  const n = {}; for (const c of d.clips) n[c.src] = (n[c.src] || 0) + 1;
+  document.querySelectorAll('.count').forEach(el => { const k = n[el.dataset.src] || 0; el.textContent = k + (k === 1 ? ' clip' : ' clips'); });
+}).catch(() => {});
+</script>
+</body>
+</html>

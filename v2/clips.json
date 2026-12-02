@@ -11,7 +11,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_053_TRI.wav",
@@ -23,7 +29,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_053_PUL.wav",
@@ -35,7 +47,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_053_AO.wav",
@@ -47,7 +65,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_074_MIT.wav",
@@ -59,7 +83,13 @@
    "age": "20-29",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_074_TRI.wav",
@@ -71,7 +101,13 @@
    "age": "20-29",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_074_PUL.wav",
@@ -83,7 +119,13 @@
    "age": "20-29",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_074_AO.wav",
@@ -95,7 +137,13 @@
    "age": "20-29",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_034_MIT.wav",
@@ -107,7 +155,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_034_TRI.wav",
@@ -119,7 +173,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_034_PUL.wav",
@@ -131,7 +191,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_034_AO.wav",
@@ -143,7 +209,13 @@
    "age": "40-49",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_058_MIT.wav",
@@ -155,7 +227,13 @@
    "age": "30-39",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_058_TRI.wav",
@@ -167,7 +245,13 @@
    "age": "30-39",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_058_PUL.wav",
@@ -179,7 +263,13 @@
    "age": "30-39",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_058_AO.wav",
@@ -191,7 +281,13 @@
    "age": "30-39",
    "dx": "aortic regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AR"
+   ],
+   "findings": [
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_015_MIT.wav",
@@ -203,7 +299,13 @@
    "age": "50-59",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_015_TRI.wav",
@@ -215,7 +317,13 @@
    "age": "50-59",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_015_PUL.wav",
@@ -227,7 +335,13 @@
    "age": "50-59",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_015_AO.wav",
@@ -239,7 +353,13 @@
    "age": "50-59",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_060_MIT.wav",
@@ -251,7 +371,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_060_TRI.wav",
@@ -263,7 +389,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_060_PUL.wav",
@@ -275,7 +407,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_060_AO.wav",
@@ -287,7 +425,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_056_MIT.wav",
@@ -299,7 +443,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_056_TRI.wav",
@@ -311,7 +461,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_056_PUL.wav",
@@ -323,7 +479,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_056_AO.wav",
@@ -335,7 +497,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_064_MIT.wav",
@@ -347,7 +515,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_064_TRI.wav",
@@ -359,7 +533,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_064_PUL.wav",
@@ -371,7 +551,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_064_AO.wav",
@@ -383,7 +569,13 @@
    "age": "40-49",
    "dx": "aortic stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_003_MIT.wav",
@@ -395,7 +587,15 @@
    "age": "10-19",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_003_TRI.wav",
@@ -407,7 +607,15 @@
    "age": "10-19",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_003_PUL.wav",
@@ -419,7 +627,15 @@
    "age": "10-19",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_003_AO.wav",
@@ -431,7 +647,15 @@
    "age": "10-19",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_031_MIT.wav",
@@ -443,7 +667,15 @@
    "age": "40-49",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_031_TRI.wav",
@@ -455,7 +687,15 @@
    "age": "40-49",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_031_PUL.wav",
@@ -467,7 +707,15 @@
    "age": "40-49",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_031_AO.wav",
@@ -479,7 +727,15 @@
    "age": "40-49",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_065_MIT.wav",
@@ -491,7 +747,15 @@
    "age": "60-69",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_065_TRI.wav",
@@ -503,7 +767,15 @@
    "age": "60-69",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_065_PUL.wav",
@@ -515,7 +787,15 @@
    "age": "60-69",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_065_AO.wav",
@@ -527,7 +807,15 @@
    "age": "60-69",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_042_MIT.wav",
@@ -539,7 +827,15 @@
    "age": "30-39",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_042_TRI.wav",
@@ -551,7 +847,15 @@
    "age": "30-39",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_042_PUL.wav",
@@ -563,7 +867,15 @@
    "age": "30-39",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_042_AO.wav",
@@ -575,7 +887,15 @@
    "age": "30-39",
    "dx": "aortic stenosis and aortic regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_059_MIT.wav",
@@ -587,7 +907,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_059_TRI.wav",
@@ -599,7 +925,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_059_PUL.wav",
@@ -611,7 +943,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_059_AO.wav",
@@ -623,7 +961,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_061_MIT.wav",
@@ -635,7 +979,13 @@
    "age": "10-19",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_061_TRI.wav",
@@ -647,7 +997,13 @@
    "age": "10-19",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_061_PUL.wav",
@@ -659,7 +1015,13 @@
    "age": "10-19",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_061_AO.wav",
@@ -671,7 +1033,13 @@
    "age": "10-19",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_067_MIT.wav",
@@ -683,7 +1051,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_067_TRI.wav",
@@ -695,7 +1069,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_067_PUL.wav",
@@ -707,7 +1087,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_067_AO.wav",
@@ -719,7 +1105,13 @@
    "age": "30-39",
    "dx": "mitral regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_086_MIT.wav",
@@ -731,7 +1123,13 @@
    "age": "40-49",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_086_TRI.wav",
@@ -743,7 +1141,13 @@
    "age": "40-49",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_086_PUL.wav",
@@ -755,7 +1159,13 @@
    "age": "40-49",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_086_AO.wav",
@@ -767,7 +1177,13 @@
    "age": "40-49",
    "dx": "mitral regurgitation",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR"
+   ],
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_038_MIT.wav",
@@ -779,7 +1195,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_038_TRI.wav",
@@ -791,7 +1213,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_038_PUL.wav",
@@ -803,7 +1231,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_038_AO.wav",
@@ -815,7 +1249,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_047_MIT.wav",
@@ -827,7 +1267,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_047_TRI.wav",
@@ -839,7 +1285,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_047_PUL.wav",
@@ -851,7 +1303,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_047_AO.wav",
@@ -863,7 +1321,13 @@
    "age": "40-49",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_014_MIT.wav",
@@ -875,7 +1339,13 @@
    "age": "70-79",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_014_TRI.wav",
@@ -887,7 +1357,13 @@
    "age": "70-79",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_014_PUL.wav",
@@ -899,7 +1375,13 @@
    "age": "70-79",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_014_AO.wav",
@@ -911,7 +1393,13 @@
    "age": "70-79",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_024_MIT.wav",
@@ -923,7 +1411,13 @@
    "age": "20-29",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_024_TRI.wav",
@@ -935,7 +1429,13 @@
    "age": "20-29",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_024_PUL.wav",
@@ -947,7 +1447,13 @@
    "age": "20-29",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_024_AO.wav",
@@ -959,7 +1465,13 @@
    "age": "20-29",
    "dx": "mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MS"
+   ],
+   "findings": [
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_029_MIT.wav",
@@ -971,7 +1483,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_029_TRI.wav",
@@ -983,7 +1503,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_029_PUL.wav",
@@ -995,7 +1523,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_029_AO.wav",
@@ -1007,7 +1543,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_079_MIT.wav",
@@ -1019,7 +1563,15 @@
    "age": "20-29",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_079_TRI.wav",
@@ -1031,7 +1583,15 @@
    "age": "20-29",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_079_PUL.wav",
@@ -1043,7 +1603,15 @@
    "age": "20-29",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_079_AO.wav",
@@ -1055,7 +1623,15 @@
    "age": "20-29",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_085_MIT.wav",
@@ -1067,7 +1643,15 @@
    "age": "30-39",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_085_TRI.wav",
@@ -1079,7 +1663,15 @@
    "age": "30-39",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_085_PUL.wav",
@@ -1091,7 +1683,15 @@
    "age": "30-39",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_085_AO.wav",
@@ -1103,7 +1703,15 @@
    "age": "30-39",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_008_MIT.wav",
@@ -1115,7 +1723,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_008_TRI.wav",
@@ -1127,7 +1743,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_008_PUL.wav",
@@ -1139,7 +1763,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_008_AO.wav",
@@ -1151,7 +1783,15 @@
    "age": "50-59",
    "dx": "mitral regurgitation and mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_022_MIT.wav",
@@ -1163,7 +1803,11 @@
    "age": "30-39",
    "dx": "mitral valve prolapse",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "midsystolic-click",
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_022_TRI.wav",
@@ -1175,7 +1819,11 @@
    "age": "30-39",
    "dx": "mitral valve prolapse",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "midsystolic-click",
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_022_PUL.wav",
@@ -1187,7 +1835,11 @@
    "age": "30-39",
    "dx": "mitral valve prolapse",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "midsystolic-click",
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_022_AO.wav",
@@ -1199,7 +1851,11 @@
    "age": "30-39",
    "dx": "mitral valve prolapse",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "midsystolic-click",
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_069_MIT.wav",
@@ -1211,7 +1867,15 @@
    "age": "20-29",
    "dx": "aortic regurgitation, mitral regurgitation",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AR",
+    "MR"
+   ],
+   "findings": [
+    "early-diastolic-murmur",
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_069_TRI.wav",
@@ -1223,7 +1887,15 @@
    "age": "20-29",
    "dx": "aortic regurgitation, mitral regurgitation",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AR",
+    "MR"
+   ],
+   "findings": [
+    "early-diastolic-murmur",
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_069_PUL.wav",
@@ -1235,7 +1907,15 @@
    "age": "20-29",
    "dx": "aortic regurgitation, mitral regurgitation",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AR",
+    "MR"
+   ],
+   "findings": [
+    "early-diastolic-murmur",
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_069_AO.wav",
@@ -1247,7 +1927,15 @@
    "age": "20-29",
    "dx": "aortic regurgitation, mitral regurgitation",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AR",
+    "MR"
+   ],
+   "findings": [
+    "early-diastolic-murmur",
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_001_MIT.wav",
@@ -1259,7 +1947,19 @@
    "age": "30-39",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_001_TRI.wav",
@@ -1271,7 +1971,19 @@
    "age": "30-39",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_001_PUL.wav",
@@ -1283,7 +1995,19 @@
    "age": "30-39",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_001_AO.wav",
@@ -1295,7 +2019,19 @@
    "age": "30-39",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_013_MIT.wav",
@@ -1307,7 +2043,17 @@
    "age": "20-29",
    "dx": "aortic stenosis, aortic regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_013_TRI.wav",
@@ -1319,7 +2065,17 @@
    "age": "20-29",
    "dx": "aortic stenosis, aortic regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_013_PUL.wav",
@@ -1331,7 +2087,17 @@
    "age": "20-29",
    "dx": "aortic stenosis, aortic regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_013_AO.wav",
@@ -1343,7 +2109,17 @@
    "age": "20-29",
    "dx": "aortic stenosis, aortic regurgitation, mitral stenosis",
    "pos": "sitting",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_072_MIT.wav",
@@ -1355,7 +2131,19 @@
    "age": "40-49",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_072_TRI.wav",
@@ -1367,7 +2155,19 @@
    "age": "40-49",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_072_PUL.wav",
@@ -1379,7 +2179,19 @@
    "age": "40-49",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_072_AO.wav",
@@ -1391,7 +2203,19 @@
    "age": "40-49",
    "dx": "aortic stenosis, aortic regurgitation, mitral regurgitation, mitral stenosis",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "lesions": [
+    "AS",
+    "AR",
+    "MR",
+    "MS"
+   ],
+   "findings": [
+    "ejection-systolic-murmur",
+    "early-diastolic-murmur",
+    "holosystolic-murmur",
+    "mid-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/B_097_MIT.wav",
@@ -1403,7 +2227,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_097_TRI.wav",
@@ -1415,7 +2242,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_097_PUL.wav",
@@ -1427,7 +2257,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_097_AO.wav",
@@ -1439,7 +2272,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_100_MIT.wav",
@@ -1451,7 +2287,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_100_TRI.wav",
@@ -1463,7 +2302,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_100_PUL.wav",
@@ -1475,7 +2317,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_100_AO.wav",
@@ -1487,7 +2332,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_106_MIT.wav",
@@ -1499,7 +2347,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_106_TRI.wav",
@@ -1511,7 +2362,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_106_PUL.wav",
@@ -1523,7 +2377,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_106_AO.wav",
@@ -1535,7 +2392,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_108_MIT.wav",
@@ -1547,7 +2407,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_108_TRI.wav",
@@ -1559,7 +2422,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_108_PUL.wav",
@@ -1571,7 +2437,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/B_108_AO.wav",
@@ -1583,7 +2452,10 @@
    "age": "20-29",
    "dx": "no valve disease on echo",
    "pos": "lying flat",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_50326_AO.wav",
@@ -1595,7 +2467,10 @@
    "age": "Child",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50326_PUL.wav",
@@ -1607,7 +2482,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50326_TRI.wav",
@@ -1619,7 +2497,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": false,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50326_MIT.wav",
@@ -1631,7 +2512,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_68306_AO.wav",
@@ -1643,7 +2527,10 @@
    "age": "Child",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_68306_PUL.wav",
@@ -1655,7 +2542,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_68306_TRI.wav",
@@ -1667,7 +2557,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_68306_MIT.wav",
@@ -1679,7 +2572,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49691_AO.wav",
@@ -1691,7 +2587,10 @@
    "age": "Child",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49691_PUL.wav",
@@ -1703,7 +2602,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49691_TRI.wav",
@@ -1715,7 +2617,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49691_MIT.wav",
@@ -1727,7 +2632,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_57706_AO.wav",
@@ -1739,7 +2647,10 @@
    "age": "Child",
    "at": "AO",
    "heard": false,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_57706_PUL.wav",
@@ -1751,7 +2662,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_57706_TRI.wav",
@@ -1763,7 +2677,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_57706_MIT.wav",
@@ -1775,7 +2692,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50734_AO.wav",
@@ -1787,7 +2707,10 @@
    "age": "",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50734_PUL.wav",
@@ -1799,7 +2722,10 @@
    "age": "",
    "at": "PUL",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50734_TRI.wav",
@@ -1811,7 +2737,10 @@
    "age": "",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_50734_MIT.wav",
@@ -1823,7 +2752,10 @@
    "age": "",
    "at": "MIT",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85207_AO.wav",
@@ -1835,7 +2767,10 @@
    "age": "Adolescent",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85207_PUL.wav",
@@ -1847,7 +2782,10 @@
    "age": "Adolescent",
    "at": "PUL",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85207_TRI.wav",
@@ -1859,7 +2797,10 @@
    "age": "Adolescent",
    "at": "TRI",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85207_MIT.wav",
@@ -1871,7 +2812,10 @@
    "age": "Adolescent",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "holosystolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49712_AO.wav",
@@ -1883,7 +2827,10 @@
    "age": "Child",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49712_PUL.wav",
@@ -1895,7 +2842,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49712_TRI.wav",
@@ -1907,7 +2857,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_49712_MIT.wav",
@@ -1919,7 +2872,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85002_AO.wav",
@@ -1931,7 +2887,10 @@
    "age": "Child",
    "at": "AO",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85002_PUL.wav",
@@ -1943,7 +2902,10 @@
    "age": "Child",
    "at": "PUL",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85002_TRI.wav",
@@ -1955,7 +2917,10 @@
    "age": "Child",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85002_MIT.wav",
@@ -1967,7 +2932,10 @@
    "age": "Child",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_40840_AO.wav",
@@ -1979,7 +2947,10 @@
    "age": "Adolescent",
    "at": "AO",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_40840_PUL.wav",
@@ -1991,7 +2962,10 @@
    "age": "Adolescent",
    "at": "PUL",
    "heard": true,
-   "loudest": true
+   "loudest": true,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_40840_TRI.wav",
@@ -2003,7 +2977,10 @@
    "age": "Adolescent",
    "at": "TRI",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_40840_MIT.wav",
@@ -2015,7 +2992,10 @@
    "age": "Adolescent",
    "at": "MIT",
    "heard": true,
-   "loudest": false
+   "loudest": false,
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/v2/C_85212_AO.wav",
@@ -2025,7 +3005,10 @@
    "patient": "circor:85212",
    "gender": "F",
    "age": "Child",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85212_PUL.wav",
@@ -2035,7 +3018,10 @@
    "patient": "circor:85212",
    "gender": "F",
    "age": "Child",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85212_TRI.wav",
@@ -2045,7 +3031,10 @@
    "patient": "circor:85212",
    "gender": "F",
    "age": "Child",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85212_MIT.wav",
@@ -2055,7 +3044,10 @@
    "patient": "circor:85212",
    "gender": "F",
    "age": "Child",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_68213_AO.wav",
@@ -2065,7 +3057,10 @@
    "patient": "circor:68213",
    "gender": "F",
    "age": "Adolescent",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_68213_PUL.wav",
@@ -2075,7 +3070,10 @@
    "patient": "circor:68213",
    "gender": "F",
    "age": "Adolescent",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_68213_TRI.wav",
@@ -2085,7 +3083,10 @@
    "patient": "circor:68213",
    "gender": "F",
    "age": "Adolescent",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_68213_MIT.wav",
@@ -2095,7 +3096,10 @@
    "patient": "circor:68213",
    "gender": "F",
    "age": "Adolescent",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85124_AO.wav",
@@ -2105,7 +3109,10 @@
    "patient": "circor:85124",
    "gender": "M",
    "age": "Adolescent",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85124_PUL.wav",
@@ -2115,7 +3122,10 @@
    "patient": "circor:85124",
    "gender": "M",
    "age": "Adolescent",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85124_TRI.wav",
@@ -2125,7 +3135,10 @@
    "patient": "circor:85124",
    "gender": "M",
    "age": "Adolescent",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/C_85124_MIT.wav",
@@ -2135,7 +3148,10 @@
    "patient": "circor:85124",
    "gender": "M",
    "age": "Adolescent",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/v2/H_190623103254_L1.wav",
@@ -2144,7 +3160,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-10-32-54",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190516142313_L1.wav",
@@ -2153,7 +3172,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-16-14-23-13",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623100249_L1.wav",
@@ -2162,7 +3184,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-10-02-49",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190516142313_L1.wav",
@@ -2171,7 +3196,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-16-14-23-13",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190516145346_L1.wav",
@@ -2180,7 +3208,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-16-14-53-46",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L1.wav",
@@ -2189,7 +3220,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190507153230_L1.wav",
@@ -2198,7 +3232,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-15-32-30",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190731102016_L1.wav",
@@ -2207,7 +3244,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-31-10-20-16",
    "gender": "",
-   "at": "HF_L1"
+   "at": "HF_L1",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190717103518_L2.wav",
@@ -2216,7 +3256,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-10-35-18",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190507160302_L2.wav",
@@ -2225,7 +3268,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-16-03-02",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623110258_L2.wav",
@@ -2234,7 +3280,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190821100500_L2.wav",
@@ -2243,7 +3292,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-21-10-05-00",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190821103506_L2.wav",
@@ -2252,7 +3304,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-21-10-35-06",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L2.wav",
@@ -2261,7 +3316,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190531140730_L2.wav",
@@ -2270,7 +3328,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-31-14-07-30",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190507160405_L2.wav",
@@ -2279,7 +3340,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-16-04-05",
    "gender": "",
-   "at": "HF_L2"
+   "at": "HF_L2",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190507160302_L4.wav",
@@ -2288,7 +3352,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-16-03-02",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623103254_L4.wav",
@@ -2297,7 +3364,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-10-32-54",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623110258_L4.wav",
@@ -2306,7 +3376,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190507153211_L4.wav",
@@ -2315,7 +3388,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-15-32-11",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L4.wav",
@@ -2324,7 +3400,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190716104127_L4.wav",
@@ -2333,7 +3412,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-10-41-27",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190731102016_L4.wav",
@@ -2342,7 +3424,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-31-10-20-16",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190630100835_L4.wav",
@@ -2351,7 +3436,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-30-10-08-35",
    "gender": "",
-   "at": "HF_L4"
+   "at": "HF_L4",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190507150052_L5.wav",
@@ -2360,7 +3448,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-15-00-52",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190507153230_L5.wav",
@@ -2369,7 +3460,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-15-32-30",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623113316_L5.wav",
@@ -2378,7 +3472,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-33-16",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190623110258_L5.wav",
@@ -2387,7 +3484,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L5.wav",
@@ -2396,7 +3496,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190716104127_L5.wav",
@@ -2405,7 +3508,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-10-41-27",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190531140730_L5.wav",
@@ -2414,7 +3520,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-31-14-07-30",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190531143749_L5.wav",
@@ -2423,7 +3532,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-31-14-37-49",
    "gender": "",
-   "at": "HF_L5"
+   "at": "HF_L5",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190717103518_L6.wav",
@@ -2432,7 +3544,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-10-35-18",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190717110606_L6.wav",
@@ -2441,7 +3556,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-11-06-06",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190623113316_L6.wav",
@@ -2450,7 +3568,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-33-16",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190623110258_L6.wav",
@@ -2459,7 +3580,10 @@
    "src": "hflung",
    "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L6.wav",
@@ -2468,7 +3592,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190821100500_L6.wav",
@@ -2477,7 +3604,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-21-10-05-00",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190731102016_L6.wav",
@@ -2486,7 +3616,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-31-10-20-16",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190808103720_L6.wav",
@@ -2495,7 +3628,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-08-10-37-20",
    "gender": "",
-   "at": "HF_L6"
+   "at": "HF_L6",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190717110606_L8.wav",
@@ -2504,7 +3640,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-11-06-06",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190717100439_L8.wav",
@@ -2513,7 +3652,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-10-04-39",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/H_190717113908_L8.wav",
@@ -2522,7 +3664,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-17-11-39-08",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190507160302_L8.wav",
@@ -2531,7 +3676,10 @@
    "src": "hflung",
    "patient": "hflung:2019-05-07-16-03-02",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/H_190821100500_L8.wav",
@@ -2540,7 +3688,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-21-10-05-00",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190716114652_L8.wav",
@@ -2549,7 +3700,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-16-11-46-52",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/v2/H_190731102016_L8.wav",
@@ -2558,7 +3712,10 @@
    "src": "hflung",
    "patient": "hflung:2019-07-31-10-20-16",
    "gender": "",
-   "at": "HF_L8"
+   "at": "HF_L8",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/H_190808110800_L8.wav",
@@ -2567,16 +3724,10 @@
    "src": "hflung",
    "patient": "hflung:2019-08-08-11-08-00",
    "gender": "",
-   "at": "HF_L8"
-  },
-  {
-   "file": "sounds/v2/I_198_Al_N.wav",
-   "kind": "lung",
-   "condition": "Normal",
-   "src": "icbhi",
-   "patient": "icbhi:198",
-   "gender": "",
-   "at": "ICBHI_Al"
+   "at": "HF_L8",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/I_204_Al_N.wav",
@@ -2585,61 +3736,94 @@
    "src": "icbhi",
    "patient": "icbhi:204",
    "gender": "",
-   "at": "ICBHI_Al"
+   "at": "ICBHI_Al",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_162_Ar_N.wav",
+   "file": "sounds/v2/I_163_Al_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:162",
+   "patient": "icbhi:163",
    "gender": "",
-   "at": "ICBHI_Ar"
+   "at": "ICBHI_Al",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_200_Ar_N.wav",
+   "file": "sounds/v2/I_170_Ar_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:200",
+   "patient": "icbhi:170",
    "gender": "",
-   "at": "ICBHI_Ar"
+   "at": "ICBHI_Ar",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_146_Ll_N.wav",
+   "file": "sounds/v2/I_163_Ar_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:146",
+   "patient": "icbhi:163",
    "gender": "",
-   "at": "ICBHI_Ll"
+   "at": "ICBHI_Ar",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_147_Ll_N.wav",
+   "file": "sounds/v2/I_204_Ll_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:147",
+   "patient": "icbhi:204",
    "gender": "",
-   "at": "ICBHI_Ll"
+   "at": "ICBHI_Ll",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_151_Lr_N.wav",
+   "file": "sounds/v2/I_170_Ll_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:151",
+   "patient": "icbhi:170",
    "gender": "",
-   "at": "ICBHI_Lr"
+   "at": "ICBHI_Ll",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
-   "file": "sounds/v2/I_200_Lr_N.wav",
+   "file": "sounds/v2/I_163_Lr_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:200",
+   "patient": "icbhi:163",
    "gender": "",
-   "at": "ICBHI_Lr"
+   "at": "ICBHI_Lr",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:204",
+   "gender": "",
+   "at": "ICBHI_Lr",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/v2/I_200_Tc_C.wav",
@@ -2648,7 +3832,10 @@
    "src": "icbhi",
    "patient": "icbhi:200",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/I_176_Tc_C.wav",
@@ -2657,7 +3844,10 @@
    "src": "icbhi",
    "patient": "icbhi:176",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "crackles"
+   ]
   },
   {
    "file": "sounds/v2/I_130_Tc_CW.wav",
@@ -2666,7 +3856,11 @@
    "src": "icbhi",
    "patient": "icbhi:130",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/I_107_Tc_CW.wav",
@@ -2675,25 +3869,35 @@
    "src": "icbhi",
    "patient": "icbhi:107",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
   },
   {
-   "file": "sounds/v2/I_116_Tc_N.wav",
+   "file": "sounds/v2/I_204_Tc_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:116",
+   "patient": "icbhi:204",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "tracheal"
+   ]
   },
   {
-   "file": "sounds/v2/I_213_Tc_N.wav",
+   "file": "sounds/v2/I_170_Tc_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:213",
+   "patient": "icbhi:170",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "tracheal"
+   ]
   },
   {
    "file": "sounds/v2/I_151_Tc_W.wav",
@@ -2702,7 +3906,10 @@
    "src": "icbhi",
    "patient": "icbhi:151",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/v2/I_130_Tc_W.wav",
@@ -2711,7 +3918,10 @@
    "src": "icbhi",
    "patient": "icbhi:130",
    "gender": "",
-   "at": "ICBHI_Tc"
+   "at": "ICBHI_Tc",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/F_AF_A.wav",
@@ -2719,7 +3929,10 @@
    "condition": "Atrial fibrillation",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "atrial-fibrillation"
+   ]
   },
   {
    "file": "sounds/F_AF_LUSB.wav",
@@ -2727,7 +3940,10 @@
    "condition": "Atrial fibrillation",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "atrial-fibrillation"
+   ]
   },
   {
    "file": "sounds/F_ESM_LLSB.wav",
@@ -2735,7 +3951,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_ESM_LUSB.wav",
@@ -2743,7 +3962,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_ESM_RUSB.wav",
@@ -2751,7 +3973,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LDM_A.wav",
@@ -2759,7 +3984,10 @@
    "condition": "Late diastolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "late-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LDM_LLSB.wav",
@@ -2767,7 +3995,10 @@
    "condition": "Late diastolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "late-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LDM_LUSB.wav",
@@ -2775,7 +4006,10 @@
    "condition": "Late diastolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "late-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LSM_A.wav",
@@ -2783,7 +4017,10 @@
    "condition": "Late systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LSM_LLSB.wav",
@@ -2791,7 +4028,10 @@
    "condition": "Late systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_LSM_LUSB.wav",
@@ -2799,7 +4039,10 @@
    "condition": "Late systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_MSM_A.wav",
@@ -2807,7 +4050,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_MSM_LLSB.wav",
@@ -2815,7 +4061,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_MSM_LUSB.wav",
@@ -2823,7 +4072,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/F_N_A.wav",
@@ -2831,7 +4083,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/F_N_LLSB.wav",
@@ -2839,7 +4094,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/F_N_LUSB.wav",
@@ -2847,7 +4105,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/F_N_RUSB.wav",
@@ -2855,7 +4116,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/F_S3_A.wav",
@@ -2863,7 +4127,10 @@
    "condition": "Third heart sound (S3)",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "s3"
+   ]
   },
   {
    "file": "sounds/F_S3_LLSB.wav",
@@ -2871,7 +4138,10 @@
    "condition": "Third heart sound (S3)",
    "src": "hls",
    "gender": "F",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "s3"
+   ]
   },
   {
    "file": "sounds/F_T_A.wav",
@@ -2879,7 +4149,10 @@
    "condition": "Tachycardia",
    "src": "hls",
    "gender": "F",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "tachycardia"
+   ]
   },
   {
    "file": "sounds/M_AF_RUSB.wav",
@@ -2887,7 +4160,10 @@
    "condition": "Atrial fibrillation",
    "src": "hls",
    "gender": "M",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "atrial-fibrillation"
+   ]
   },
   {
    "file": "sounds/M_AVB_A.wav",
@@ -2895,7 +4171,10 @@
    "condition": "AV block",
    "src": "hls",
    "gender": "M",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "av-block"
+   ]
   },
   {
    "file": "sounds/M_AVB_LLSB.wav",
@@ -2903,7 +4182,10 @@
    "condition": "AV block",
    "src": "hls",
    "gender": "M",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "av-block"
+   ]
   },
   {
    "file": "sounds/M_ESM_A.wav",
@@ -2911,7 +4193,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_ESM_LUSB.wav",
@@ -2919,7 +4204,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_ESM_RUSB.wav",
@@ -2927,7 +4215,10 @@
    "condition": "Early systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "early-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_LDM_LLSB.wav",
@@ -2935,7 +4226,10 @@
    "condition": "Late diastolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "late-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_LDM_LUSB.wav",
@@ -2943,7 +4237,10 @@
    "condition": "Late diastolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "late-diastolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_LSM_LUSB.wav",
@@ -2951,7 +4248,10 @@
    "condition": "Late systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_LSM_RUSB.wav",
@@ -2959,7 +4259,10 @@
    "condition": "Late systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "late-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_MSM_A.wav",
@@ -2967,7 +4270,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "MIT"
+   "at": "MIT",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_MSM_LUSB.wav",
@@ -2975,7 +4281,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_MSM_RUSB.wav",
@@ -2983,7 +4292,10 @@
    "condition": "Mid systolic murmur",
    "src": "hls",
    "gender": "M",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "ejection-systolic-murmur"
+   ]
   },
   {
    "file": "sounds/M_N_LLSB.wav",
@@ -2991,7 +4303,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/M_N_RUSB.wav",
@@ -2999,7 +4314,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "AO"
+   "at": "AO",
+   "findings": [
+    "normal-heart-sounds"
+   ]
   },
   {
    "file": "sounds/M_S3_LLSB.wav",
@@ -3007,7 +4325,10 @@
    "condition": "Third heart sound (S3)",
    "src": "hls",
    "gender": "M",
-   "at": "TRI"
+   "at": "TRI",
+   "findings": [
+    "s3"
+   ]
   },
   {
    "file": "sounds/M_S3_LUSB.wav",
@@ -3015,7 +4336,10 @@
    "condition": "Third heart sound (S3)",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "s3"
+   ]
   },
   {
    "file": "sounds/M_S4_LUSB.wav",
@@ -3023,7 +4347,10 @@
    "condition": "Fourth heart sound (S4)",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "s4"
+   ]
   },
   {
    "file": "sounds/M_T_LUSB.wav",
@@ -3031,7 +4358,10 @@
    "condition": "Tachycardia",
    "src": "hls",
    "gender": "M",
-   "at": "PUL"
+   "at": "PUL",
+   "findings": [
+    "tachycardia"
+   ]
   },
   {
    "file": "sounds/F_CC_LLA.wav",
@@ -3039,7 +4369,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "F",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/F_CC_LMA.wav",
@@ -3047,7 +4380,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "F",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/F_CC_LUA.wav",
@@ -3055,7 +4391,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "F",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/F_CC_RLA.wav",
@@ -3063,7 +4402,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "F",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/F_CC_RMA.wav",
@@ -3071,7 +4413,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "F",
-   "at": "RMA"
+   "at": "RMA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/F_FC_LUA.wav",
@@ -3079,7 +4424,10 @@
    "condition": "Fine crackles",
    "src": "hls",
    "gender": "F",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "fine-crackles"
+   ]
   },
   {
    "file": "sounds/F_FC_RLA.wav",
@@ -3087,7 +4435,10 @@
    "condition": "Fine crackles",
    "src": "hls",
    "gender": "F",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "fine-crackles"
+   ]
   },
   {
    "file": "sounds/F_N_LLA.wav",
@@ -3095,7 +4446,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_N_LMA.wav",
@@ -3103,7 +4457,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_N_LUA.wav",
@@ -3111,7 +4468,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_N_RLA.wav",
@@ -3119,7 +4479,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_N_RMA.wav",
@@ -3127,7 +4490,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "RMA"
+   "at": "RMA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_N_RUA.wav",
@@ -3135,7 +4501,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "F",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/F_PR_LLA.wav",
@@ -3143,7 +4512,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "F",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/F_PR_LMA.wav",
@@ -3151,7 +4523,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "F",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/F_PR_LUA.wav",
@@ -3159,7 +4534,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "F",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/F_R_LMA.wav",
@@ -3167,7 +4545,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "F",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/F_R_LUA.wav",
@@ -3175,7 +4556,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "F",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/F_R_RLA.wav",
@@ -3183,7 +4567,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "F",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/F_W_RUA.wav",
@@ -3191,7 +4578,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "F",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_CC_LLA.wav",
@@ -3199,7 +4589,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "M",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/M_CC_LMA.wav",
@@ -3207,7 +4600,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "M",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/M_CC_LUA.wav",
@@ -3215,7 +4611,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/M_CC_RLA.wav",
@@ -3223,7 +4622,10 @@
    "condition": "Coarse crackles",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "coarse-crackles"
+   ]
   },
   {
    "file": "sounds/M_FC_LUA.wav",
@@ -3231,7 +4633,10 @@
    "condition": "Fine crackles",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "fine-crackles"
+   ]
   },
   {
    "file": "sounds/M_FC_RLA.wav",
@@ -3239,7 +4644,10 @@
    "condition": "Fine crackles",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "fine-crackles"
+   ]
   },
   {
    "file": "sounds/M_FC_RUA.wav",
@@ -3247,7 +4655,10 @@
    "condition": "Fine crackles",
    "src": "hls",
    "gender": "M",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "fine-crackles"
+   ]
   },
   {
    "file": "sounds/M_N_LLA.wav",
@@ -3255,7 +4666,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_N_LMA.wav",
@@ -3263,7 +4677,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_N_LUA.wav",
@@ -3271,7 +4688,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_N_RLA.wav",
@@ -3279,7 +4699,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_N_RMA.wav",
@@ -3287,7 +4710,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "RMA"
+   "at": "RMA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_N_RUA.wav",
@@ -3295,7 +4721,10 @@
    "condition": "Normal",
    "src": "hls",
    "gender": "M",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "vesicular"
+   ]
   },
   {
    "file": "sounds/M_PR_LLA.wav",
@@ -3303,7 +4732,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_PR_LMA.wav",
@@ -3311,7 +4743,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_PR_LUA.wav",
@@ -3319,7 +4754,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_PR_RLA.wav",
@@ -3327,7 +4765,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_PR_RMA.wav",
@@ -3335,7 +4776,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "RMA"
+   "at": "RMA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_PR_RUA.wav",
@@ -3343,7 +4787,10 @@
    "condition": "Pleural rub",
    "src": "hls",
    "gender": "M",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "pleural-rub"
+   ]
   },
   {
    "file": "sounds/M_R_LLA.wav",
@@ -3351,7 +4798,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "M",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/M_R_LMA.wav",
@@ -3359,7 +4809,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "M",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/M_R_LUA.wav",
@@ -3367,7 +4820,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/M_R_RLA.wav",
@@ -3375,7 +4831,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/M_R_RUA.wav",
@@ -3383,7 +4842,10 @@
    "condition": "Rhonchi",
    "src": "hls",
    "gender": "M",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "rhonchi"
+   ]
   },
   {
    "file": "sounds/M_W_LLA.wav",
@@ -3391,7 +4853,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "LLA"
+   "at": "LLA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_W_LMA.wav",
@@ -3399,7 +4864,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "LMA"
+   "at": "LMA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_W_LUA.wav",
@@ -3407,7 +4875,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "LUA"
+   "at": "LUA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_W_RLA.wav",
@@ -3415,7 +4886,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "RLA"
+   "at": "RLA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_W_RMA.wav",
@@ -3423,7 +4897,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "RMA"
+   "at": "RMA",
+   "findings": [
+    "wheeze"
+   ]
   },
   {
    "file": "sounds/M_W_RUA.wav",
@@ -3431,7 +4908,10 @@
    "condition": "Wheezing",
    "src": "hls",
    "gender": "M",
-   "at": "RUA"
+   "at": "RUA",
+   "findings": [
+    "wheeze"
+   ]
   }
  ]
 }

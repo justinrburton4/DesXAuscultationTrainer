@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vignettes · Auscultation Trainer v2</title>
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../assets/desx-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Vignette mode (docs/ROADMAP.md R6). Reached from the Vignette button in v2/index.html; Explore and Case link back there.
+  Flow (manikin-lab / OSCE order, reports/Auscultation trainer UX conventions.md):
+    Choose patient -> History (story, vitals, predict) -> Examine (this patient's recordings) ->
+    Answer (finding -> best heard at -> diagnosis -> follow-ups, every step skippable) -> Reveal.
+  Stickers: index.html sends #/SITE here while the shared session's mode is "vignette", and the run is kept in
+  localStorage so the tab a sticker opens carries on with the same patient. Web NFC, audio unlock and the iPhone
+  silent-switch fix are copied from index.html.
+-->
+<style>
+  :root {
+    --bg:#f7f7f5; --surface:#fff; --ink:#16191d; --mute:#5f6670; --line:#e3e4e1;
+    --body:#e4e2dc; --heart:#cf3350; --lung:#2a6fd0; --on:#16191d; --chev:#8a9099;
+    --ok:#1f8a57; --ease:cubic-bezier(.2,0,0,1);
+    --accent:#E26314; --byu:#002e5d; --on-accent:#16191d;
+    --font:"proxima-nova","Proxima Nova",Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; --ok:#3cc283; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; color-scheme:light dark; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 var(--font);
+         -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100dvh; }
+  ::selection { background:color-mix(in oklab, var(--accent) 30%, transparent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* Header: same as v2 */
+  .site-header { border-bottom:1px solid var(--line); }
+  header { max-width:480px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:14px; }
+  .brand { display:block; line-height:0; flex:none; border-radius:3px; }
+  .byu { display:block; width:92px; height:26px; background:var(--byu);
+         -webkit-mask:url(../assets/byu-white.png) no-repeat left center / contain; mask:url(../assets/byu-white.png) no-repeat left center / contain; }
+  .desx { display:block; height:40px; width:auto; }
+  .rule { width:1px; height:32px; background:var(--line); flex:none; }
+  h1 { margin:0 0 0 auto; font-size:15px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; line-height:1.25; text-align:right; text-wrap:balance; }
+  @media (max-width:389px) { h1 { font-size:14px; letter-spacing:.08em; } }
+  .ver { display:block; font-size:11px; letter-spacing:.08em; color:var(--accent); }
+
+  .top { max-width:480px; margin:0 auto; padding:10px 16px 0; }
+  .top:has(#nfcBar[hidden]) { display:none; }
+  #nfcBar { display:flex; align-items:center; gap:12px; border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 12px 10px 16px; }
+  #nfcBar[hidden] { display:none; }
+  #nfcStatus { flex:1; min-width:0; font-size:14px; color:var(--mute); text-wrap:pretty; }
+  #nfcBar.on #nfcStatus { color:var(--ink); }
+  #nfcBar.on #nfcStatus::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#2fa36b; margin-right:8px; vertical-align:1px; }
+  #unlock { display:none; position:fixed; inset:0; background:rgb(0 0 0 / .55); z-index:9; align-items:center; justify-content:center; }
+  #unlock.show { display:flex; }
+  #unlock button { height:auto; font-size:18px; padding:16px 28px; border-radius:14px; }
+  main { width:100%; max-width:480px; margin:0 auto; padding:10px 16px 28px; display:flex; flex-direction:column; gap:14px; }
+
+  button { font:inherit; font-size:15px; font-weight:500; height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line);
+           background:var(--surface); color:var(--ink); cursor:pointer; touch-action:manipulation;
+           transition:transform .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+  button:hover { border-color:var(--chev); }
+  button:active { transform:scale(.96); }
+  button[hidden] { display:none; }
+  .primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
+  .primary:hover { border-color:var(--accent); filter:brightness(1.06); }
+  .link { height:44px; padding:0 4px; border:0; background:transparent; color:var(--mute); font-weight:500; }
+  .link:hover { color:var(--ink); }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .bar .primary { min-width:132px; }
+
+  /* Mode switch: v2's Explore / Case control with Vignette added */
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+  .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
+  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .modes button:hover { color:var(--ink); }
+
+  /* Step rail: where the group is in the case. Plain text, it carries real information (and lets a facilitator jump back). */
+  .steps { display:flex; gap:4px; margin:0; padding:0; list-style:none; font-size:13px; color:var(--mute); }
+  .steps li { flex:1; min-width:0; }
+  .steps button { width:100%; height:auto; min-height:40px; padding:6px 0 10px; border:0; border-top:3px solid var(--line); border-radius:0; background:none;
+                  color:inherit; font-size:13px; font-weight:500; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .steps button:disabled { cursor:default; }
+  .steps .is-done button { border-top-color:var(--chev); color:var(--ink); }
+  .steps .is-now button { border-top-color:var(--accent); color:var(--ink); font-weight:600; }
+
+  h2 { margin:0; font-size:22px; line-height:1.2; font-weight:600; letter-spacing:-.015em; text-wrap:balance; }
+  .lede { margin:0; color:var(--mute); font-size:14px; text-wrap:pretty; }
+  .label { margin:0 0 6px; font-size:13px; font-weight:600; color:var(--mute); }
+
+  /* Patient list */
+  .plist { margin:0; padding:0; list-style:none; border:1px solid var(--line); border-radius:12px; background:var(--surface); overflow:hidden; }
+  .plist li + li { border-top:1px solid var(--line); }
+  .plist button { width:100%; height:auto; min-height:64px; padding:10px 14px; border:0; border-radius:0; background:none; display:grid;
+                  grid-template-columns:28px 1fr auto; align-items:center; gap:12px; text-align:left; }
+  .plist button:hover { background:color-mix(in oklab, var(--ink) 3%, transparent); }
+  .plist b { display:block; font-weight:600; font-size:15px; }
+  .plist span { display:block; color:var(--mute); font-size:13px; line-height:1.35; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  .plist .tick { width:20px; height:20px; color:var(--ok); }
+  .who { width:24px; height:24px; color:var(--mute); fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* History */
+  .chart { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:16px; display:grid; gap:14px; }
+  .pt { display:flex; align-items:center; gap:10px; }
+  .pt .who { width:28px; height:28px; }
+  .pt h2 { font-size:21px; }
+  .complaint { margin:0; font-size:18px; line-height:1.4; font-weight:500; letter-spacing:-.005em; text-wrap:pretty; }
+  .chart p { margin:0; text-wrap:pretty; }
+  .vitals { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin:0; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .vitals div { background:var(--surface); padding:8px 10px; }
+  .vitals dt { font-size:12px; color:var(--mute); }
+  .vitals dd { margin:0; font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .vitals dd small { font-size:12px; font-weight:500; color:var(--mute); }
+  .vitals .listen dd { color:var(--accent); font-weight:600; font-size:14px; }
+  .predict { display:grid; gap:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { height:40px; padding:0 14px; border-radius:20px; font-size:14px; }
+  .chip[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+
+  /* Compact patient strip on the exam and answer steps: the story stays one tap away */
+  .strip { border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+  .strip > button { width:100%; height:auto; min-height:52px; border:0; background:none; padding:8px 12px; display:flex; align-items:center; gap:10px; text-align:left; }
+  .strip .who { width:22px; height:22px; flex:none; }
+  .strip .sum { flex:1; min-width:0; font-size:14px; line-height:1.35; }
+  .strip .sum b { font-weight:600; }
+  .strip .sum span { color:var(--mute); }
+  .strip .chev { width:18px; height:18px; flex:none; color:var(--mute); fill:none; stroke:currentColor; stroke-width:2; transition:transform .2s var(--ease); }
+  .strip[open] .chev { transform:rotate(180deg); }
+  .strip .more { padding:0 14px 14px; font-size:14px; display:grid; gap:8px; }
+  .strip .more p { margin:0; text-wrap:pretty; }
+  .strip:not([open]) .more { display:none; }
+
+  /* Chest map: same torso and sites as v2 */
+  .map { position:relative; }
+  .map svg { width:100%; height:auto; max-height:56vh; display:block; margin:0 auto; }
+  .torso { fill:var(--body); }
+  .sternum { stroke:var(--bg); stroke-width:1; stroke-dasharray:2 4; stroke-linecap:round; }
+  .side { font:600 8px var(--font); fill:var(--mute); }
+  .site { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+  .site .hit { fill:transparent; }
+  .site .dot { transition:transform .15s var(--ease), opacity .2s var(--ease); transform-box:fill-box; transform-origin:center; }
+  .site.heart .dot { fill:var(--heart); } .site.lung .dot { fill:var(--lung); }
+  .site text { font:700 3px var(--font); fill:#fff; text-anchor:middle; pointer-events:none; }
+  .site.none .dot { opacity:.28; } .site.none text { opacity:.7; }
+  .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; }
+  .site.heart .ring { stroke:var(--heart); } .site.lung .ring { stroke:var(--lung); }
+  .site.active .ring { animation:ring 1.8s var(--ease) infinite; }
+  @keyframes ring { 0% { opacity:.55; transform:scale(1); } 100% { opacity:0; transform:scale(1.7); } }
+  .site.done .dot { stroke:var(--surface); stroke-width:.7; }
+  .site:focus-visible .dot { stroke:var(--on); stroke-width:2; }
+  @media (hover:hover) { .site:hover .dot { transform:scale(1.08); } }
+  .site .key { fill:none; pointer-events:none; }
+  .picking .site.lung, .picking .site.off { opacity:.22; pointer-events:none; }
+  .site.picked .key { stroke:var(--ink); stroke-width:.9; }
+  /* Reveal key on the chest */
+  .site.k-loudest .key { stroke:var(--ok); stroke-width:1.1; }
+  .site.k-heard .key { stroke:var(--ink); stroke-width:.5; }
+  .site.k-notheard .key { stroke:var(--mute); stroke-width:.5; stroke-dasharray:1 1; }
+  .site.unheard .dot { opacity:.45; }
+  .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; font-size:12px; color:var(--mute); margin-top:6px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1.5px solid; }
+
+  /* Readout card: v2's fixed-size card */
+  .now { border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:12px 14px 12px 16px;
+         display:flex; align-items:center; gap:12px; min-height:72px; }
+  .now .r { flex:1; min-width:0; }
+  .now .s { font-size:13px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .now .l { font-size:17px; font-weight:600; letter-spacing:-.01em; }
+  .now .l.quiet { color:var(--mute); font-weight:500; }
+  .now.idle { justify-content:center; text-align:center; }
+  .now.idle .l { font-size:16px; color:var(--mute); font-weight:500; }
+  .now button { height:40px; padding:0 12px; font-size:14px; border-radius:9px; }
+
+  .prompt { margin:0; font-size:14px; color:var(--mute); text-align:center; text-wrap:balance; }
+  .count { font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums; }
+
+  /* Answer step */
+  .q { display:grid; gap:10px; }
+  .q h2 { font-size:21px; }
+  a { color:#E06315; }
+  .qmeta { display:flex; justify-content:space-between; font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  .opts { border:1px solid var(--line); border-radius:12px; background:var(--surface); overflow:hidden; }
+  .opts label { display:flex; align-items:center; gap:12px; min-height:50px; padding:9px 14px; font-size:15px; cursor:pointer;
+                border-top:1px solid var(--line); -webkit-tap-highlight-color:transparent; text-wrap:pretty; }
+  .opts label:first-child { border-top:0; }
+  .opts label:hover { background:color-mix(in oklab, var(--ink) 3%, transparent); }
+  .opts input { width:18px; height:18px; margin:0; flex:none; accent-color:var(--ink); }
+  .opts small { display:block; font-size:12px; color:var(--mute); }
+  fieldset { border:0; margin:0; padding:0; min-width:0; }
+  legend { padding:0; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Reveal */
+  .verdict { display:grid; gap:6px; }
+  .verdict .osce { margin:0; font-size:20px; line-height:1.35; font-weight:600; letter-spacing:-.01em; text-wrap:pretty; }
+  .verdict .dx { margin:0; font-size:15px; color:var(--mute); text-wrap:pretty; }
+  .score { font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  .answers { margin:0; display:grid; }
+  .answers > div { display:grid; grid-template-columns:7.2em 1fr 20px; gap:10px; padding:10px 0; border-top:1px solid var(--line); align-items:start; }
+  .answers > div:last-child { border-bottom:1px solid var(--line); }
+  .answers dt { font-size:13px; color:var(--mute); padding-top:1px; }
+  .answers dd { margin:0; font-size:15px; }
+  .answers dd small { display:block; font-size:13px; color:var(--mute); }
+  .mark { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .mark.ok { color:var(--ok); } .mark.no { color:var(--heart); }
+  .teach { margin:0; font-size:15px; text-wrap:pretty; }
+  .fu { display:grid; gap:4px; padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
+  .fu b { font-weight:600; }
+  .fu .a { color:var(--mute); }
+  .legend a { color:inherit; }
+  .stack { display:grid; gap:12px; }
+
+  /* Instructor / projector: two columns, story and questions left, chest right */
+  @media (min-width:960px) {
+    header, main, .top { max-width:1080px; }
+    main.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:20px 40px; align-items:start; }
+    main.two > .full { grid-column:1 / -1; }
+    main.two > .aside { grid-column:2; grid-row:span 6; position:sticky; top:16px; display:grid; gap:12px; }
+    main.two > :not(.full):not(.aside) { grid-column:1; }
+    .complaint { font-size:24px; } .chart p, .teach { font-size:17px; } h2 { font-size:28px; } .verdict .osce { font-size:26px; }
+    .map svg { max-height:62vh; }
+    /* Projected: the story stays open beside the chest so the class can read it while listening */
+    .strip:not([open]) .more { display:grid; } .strip .chev { display:none; } .strip > button { pointer-events:none; }
+    .strip .more { font-size:17px; gap:12px; padding:0 18px 18px; }
+  }
+  /* Phones: the chest shows on the answer step only when the question is answered on it */
+  @media (max-width:959px) { .wide-only { display:none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <header>
+    <a class="brand" href="https://www.byu.edu" target="_blank" rel="noopener" aria-label="Brigham Young University"><span class="byu"></span></a>
+    <span class="rule" aria-hidden="true"></span>
+    <a class="brand" href="https://design.byu.edu" target="_blank" rel="noopener" aria-label="Design Exploration Research Group (DesX)"><img class="desx" src="../assets/desx-x.png" alt="" width="40" height="40"></a>
+    <h1>Auscultation Trainer <span class="ver">v2 beta</span></h1>
+  </header>
+</div>
+<div class="top"><div id="nfcBar" hidden>
+  <div id="nfcStatus" aria-live="polite">Tap Start, then hold the phone to a sticker.</div>
+  <button type="button" id="nfcBtn" class="primary">Start</button>
+</div></div>
+<main id="app"></main>
+<div id="unlock"><button type="button" id="unlockBtn">Tap to play</button></div>
+
+<script>
+const $ = s => document.querySelector(s), app = $('#app'), ROOT = '../';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let V, CLIPS, SITES, ANAT, CASES, FIND, FL, ALIAS = {}, REC = {}, FILL = false;
+
+// Same placement model as v2/index.html (cm from the sternal notch -> diagram units).
+const icsY = (n, x) => ANAT.icsAtSternum[n] + ANAT.dropAtMcl[n] * Math.pow(Math.abs(x) / ANAT.lines.mcl, 1.5);
+const toU = (x, y) => ({ x: ANAT.notch[0] + x * ANAT.unitsPerCm, y: ANAT.notch[1] + y * ANAT.unitsPerCm });
+const place = at => toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
+const R = 3.6;
+// Lung sites for an adult case play a normal HF_Lung recording made at that exact spot (rule P1), as Case mode does.
+const LUNG_FILL = { HF_L1: 'RUP', HF_L5: 'LUP', HF_L2: 'RMID', HF_L6: 'LMID', HF_L4: 'RBASE', HF_L8: 'LBASE' };
+
+const ICON = {
+  male: '<svg class="who" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3M15 3h6v6"/></svg>',
+  female: '<svg class="who" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg>',
+  tick: '<svg class="tick mark ok" viewBox="0 0 24 24" aria-label="Done" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ok: '<svg class="mark ok" viewBox="0 0 24 24" role="img" aria-label="Correct"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  no: '<svg class="mark no" viewBox="0 0 24 24" role="img" aria-label="Not quite"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+};
+
+// ---------- state ----------
+let v = null, st = null;   // the vignette, and this run of it
+const DONE_KEY = 'auscTrain.v2.vignettesDone';
+const done = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '[]'); } catch (e) { return []; } };
+const STEPS = ['History', 'Examine', 'Answer', 'Reveal'];
+
+Promise.all(['vignettes', 'clips', 'sites', 'cases', 'findings'].map(f => fetch(`${f}.json`).then(r => r.json())))
+  .then(([vg, cl, si, ca, fi]) => {
+    V = vg.vignettes; CLIPS = cl.clips; SITES = si.sites; ANAT = si.anatomy; CASES = ca; FIND = fi;
+    ALIAS = si.aliases || {}; REC = si.recordingSites || {}; FILL = !!si.regionFill;
+    FL = Object.fromEntries(fi.findings.map(f => [f.id, f.label]));
+    for (const s of [...Object.values(SITES), ...Object.values(REC)]) if (s.at) Object.assign(s, place(s.at));
+    markMode('vignette');
+    if (!restore()) showList();
+    setupNfc();
+    addEventListener('hashchange', route);
+    route();
+  });
+
+// ---------- stickers and the shared session ----------
+// Same sticker codes as index.html: a v2 code, an alias (v1 heart codes, renamed lung codes) or a v1 lung recording site.
+function nearestInLobe(r) {
+  const same = Object.keys(SITES).filter(k => (SITES[k].regions || []).some(g => r.regions.includes(g)));
+  if (FILL || !same.length) return same;
+  const d = k => Math.hypot(SITES[k].x - r.x, SITES[k].y - r.y);
+  return [same.reduce((a, b) => d(b) < d(a) ? b : a)];
+}
+function resolve(code) {
+  code = String(code).toUpperCase();
+  if (SITES[code]) return code;
+  if (code in ALIAS) return ALIAS[code] || null;
+  const r = REC[code]; return r && r.at ? nearestInLobe(r)[0] || null : null;
+}
+let curTap = null;   // what a tap on a site (chest or sticker) does on the current screen
+function route() {
+  const m = location.hash.match(/^#\/?([A-Za-z]+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);   // so the same sticker works twice in this tab
+  const site = resolve(m[1]);
+  if (site && curTap) curTap(site);
+}
+// index.html reads this to send stickers here, and Explore / Case back there.
+const SKEY = 'auscTrain.v2.session', VKEY = 'auscTrain.v2.vignetteRun', STALE_MS = 2 * 60 * 60 * 1000;
+function markMode(m) {
+  try { let s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+    if (!s || Date.now() - s.t > STALE_MS) s = {};
+    s.mode = m; s.t = Date.now(); localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {}
+}
+function leave(m) { stopAudio(); markMode(m); location.href = './?mode=' + m; }
+function save() {
+  markMode('vignette');
+  try { localStorage.setItem(VKEY, JSON.stringify({ t: Date.now(), id: v && v.id, st: v ? st : null })); } catch (e) {}
+}
+function restore() {
+  try { const r = JSON.parse(localStorage.getItem(VKEY) || 'null');
+    if (!r || !r.id || Date.now() - r.t > STALE_MS) return false;
+    const x = V.find(x => x.id === r.id); if (!x || !r.st) return false;
+    v = x; st = r.st; [showHistory, showExam, showAnswer, showReveal][st.step]();
+    return true; } catch (e) { return false; }
+}
+app.addEventListener('click', e => { const b = e.target.closest('.modes button'); if (!b) return;
+  if (b.dataset.mode === 'vignette') showList(); else leave(b.dataset.mode); });
+
+const who = s => (s.age < 18 ? (s.sex === 'male' ? 'boy' : 'girl') : (s.sex === 'male' ? 'man' : 'woman'));
+const aOrAn = n => (String(n).startsWith('8') || n === 11 || n === 18) ? 'An' : 'A';
+const lc = n => /^Erb/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
+const the = n => /^Erb/.test(n) ? n : 'the ' + n;     // "the aortic area", but "Erb's point"
+const firstSentence = t => (t.match(/^[^.]*\./) || [t])[0];
+// Deterministic shuffle so options don't always put the answer first, and stay put across re-renders.
+function shuffled(arr, seed) {
+  let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return arr.map((x, i) => [x, ((h ^ (i * 2654435761)) >>> 0) % 997]).sort((a, b) => a[1] - b[1]).map(p => p[0]);
+}
+
+// ---------- screen 0: choose a patient ----------
+// Rows show only what a clinician knows at the door: age, sex and the presenting complaint. Never the diagnosis or title.
+function showList() {
+  stopAudio(); v = null; app.className = ''; curTap = null; save();
+  const d = done();
+  app.innerHTML = modes() + `
+    <div class="stack">
+      <h2>Choose a patient</h2>
+      <p class="lede">Look at the background, auscultate, then diagnose.</p>
+    </div>
+    <ul class="plist">${V.map((x, i) => `<li><button type="button" data-i="${i}">${ICON[x.stem.sex]}
+      <div><b>${aOrAn(x.stem.age)} ${x.stem.age}-year-old ${who(x.stem)}</b><span>${esc(x.stem.complaint)}</span></div>
+      ${d.includes(x.id) ? ICON.tick : '<span></span>'}</button></li>`).join('')}</ul>
+    <div class="bar"><span class="count">${d.length} of ${V.length} completed</span><button type="button" class="primary" id="rnd">Random patient</button></div>`;
+  app.querySelectorAll('.plist button').forEach(b => b.onclick = () => start(V[+b.dataset.i]));
+  $('#rnd').onclick = () => { const left = V.filter(x => !d.includes(x.id)); const pool = left.length ? left : V; start(pool[Math.floor(Math.random() * pool.length)]); };
+}
+const modes = () => `<div class="modes full" role="group" aria-label="Mode"><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="case" aria-pressed="false">Case</button><button type="button" data-mode="vignette" aria-pressed="true">Vignette</button></div>`;
+
+function start(x) {
+  v = x;
+  const own = CLIPS.filter(c => c.patient === v.patient);
+  const map = {};
+  for (const c of own) map[c.at] = c;                                  // this patient's own recording at each heart site
+  const adult = v.patient.startsWith('bmdhs:');
+  if (adult) for (const [at, s] of Object.entries(LUNG_FILL)) {          // lungs: normal recording from another adult, same sex
+    const c = CLIPS.find(c => c.src === 'hflung' && c.condition === 'Normal' && c.at === at);
+    if (c) map[s] = c;
+  }
+  st = { step: 0, map, tapped: [], predict: null, a: { finding: [], loudest: null, lesion: null, fu: {} }, q: 0 };
+  showHistory();
+}
+
+const rail = () => `<ol class="steps full" aria-label="Progress">${STEPS.map((s, i) => `<li class="${i < st.step ? 'is-done' : i === st.step ? 'is-now' : ''}">
+  <button type="button" data-go="${i}" ${i < st.step && st.step < 3 ? '' : 'disabled'} ${i === st.step ? 'aria-current="step"' : ''}>${s}</button></li>`).join('')}</ol>`;
+function wireRail() { app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => [showHistory, showExam, showAnswer][+b.dataset.go]()); }
+
+const vitals = s => `<dl class="vitals">${Object.entries(s.vitals).map(([k, x]) => {
+    const [n, ...u] = x.split(' '); return `<div><dt>${k === 'SpO2' ? 'SpO₂' : esc(k)}</dt><dd>${esc(n)} <small>${esc(u.join(' '))}</small></dd></div>`; }).join('')}
+  <div class="listen"><dt>HR</dt><dd>Count</dd></div><div class="listen"><dt>Rhythm</dt><dd>Listen</dd></div></dl>`;
+
+// ---------- screen 1: history ----------
+// "Listen before you auscultate": the story and a prediction come first, so listening tests a hypothesis.
+function showHistory() {
+  stopAudio(); st.step = 0; app.className = ''; save();
+  curTap = s => { showExam(); curTap(s); };   // a sticker tapped while reading the history starts the exam
+  const s = v.stem;
+  app.innerHTML = modes() + rail() + `
+    <article class="chart">
+      <div class="pt">${ICON[s.sex]}<h2>${aOrAn(s.age)} ${s.age}-year-old ${who(s)}</h2></div>
+      <p class="complaint">${esc(s.complaint)}</p>
+      <div><p class="label">History</p><p>${esc(s.history)}</p></div>
+      ${s.exam ? `<div><p class="label">Examination</p><p>${esc(s.exam)}</p></div>` : ''}
+      ${vitals(s)}
+    </article>
+    <div class="predict">
+      <p class="label">What do you expect to hear?</p>
+      <div class="chips" role="group" aria-label="Prediction">${['Normal', 'Systolic murmur', 'Diastolic murmur', 'Systolic and diastolic', 'Not sure'].map(p =>
+        `<button type="button" class="chip" aria-pressed="${st.predict === p}" data-p="${p}">${p}</button>`).join('')}</div>
+    </div>
+    <div class="bar"><button type="button" class="link" onclick="showList()">All patients</button><button type="button" class="primary" id="go">Examine</button></div>`;
+  wireRail();
+  app.querySelectorAll('.chip').forEach(b => b.onclick = () => { st.predict = st.predict === b.dataset.p ? null : b.dataset.p; showHistory(); });
+  $('#go').onclick = () => showExam();
+}
+
+const strip = () => { const s = v.stem;
+  return `<div class="strip" id="strip"><button type="button" aria-expanded="false" aria-controls="stripMore" aria-label="Show full history" id="stripBtn">${ICON[s.sex]}
+    <span class="sum"><b>${s.age} ${s.sex === 'male' ? 'M' : 'F'}</b> · ${esc(firstSentence(s.complaint))} <span>${esc(s.vitals.BP || '')}${s.vitals.SpO2 ? ' · SpO₂ ' + esc(s.vitals.SpO2.split(' ')[0]) : ''}</span></span>${ICON.chev}</button>
+    <div class="more" id="stripMore"><p>${esc(s.complaint)}</p><p>${esc(s.history)}</p>${s.exam ? `<p>${esc(s.exam)}</p>` : ''}</div></div>`; };
+function wireStrip() { const el = $('#strip'), b = $('#stripBtn'); if (!b) return;
+  b.onclick = () => { const open = !el.hasAttribute('open'); el.toggleAttribute('open', open); b.setAttribute('aria-expanded', open); }; }
+
+// ---------- chest map ----------
+function chest(opts = {}) {
+  const ids = Object.keys(SITES);
+  return `<div class="map ${opts.picking ? 'picking' : ''}"><svg viewBox="35.7 21 185.6 193" role="group" aria-label="Chest sites">
+    <path class="torso" d="M84.916,202.34C85.139,199.357 85.312,188.207 85.393,185.497C85.693,174.897 84.764,166 82.764,157.6C81.864,164.7 71.648,162.87 64.448,162.87C56.048,162.87 53.126,162.3 53.126,153.1L53.126,141.2C53.126,127.8 57.477,116.251 69.377,112.251L89.416,106.251C99.016,102.951 112.076,97.448 112.076,95.915C112.076,89.115 110.4,82.5 109.3,72.9C105.2,74.1 102.8,69.6 102.2,63.4C101.6,58.2 102.5,55.8 105,56.9L105,49.4C105,33.7 114.4,22 128.5,22L128.506,22L128.506,202.34L84.916,202.34Z"/>
+    <path class="torso" d="M171.096,202.34L127.507,202.34L127.507,22L127.513,22C141.613,22 151.013,33.7 151.013,49.4L151.013,56.9C153.513,55.8 154.413,58.2 153.813,63.4C153.213,69.6 150.813,74.1 146.713,72.9C145.613,82.5 143.937,89.115 143.937,95.915C143.937,97.448 156.997,102.951 166.597,106.251L186.636,112.251C198.536,116.251 202.887,127.8 202.887,141.2L202.887,153.1C202.887,162.3 199.965,162.87 191.565,162.87C184.365,162.87 174.149,164.7 173.249,157.6C171.249,166 170.32,174.897 170.62,185.497C170.701,188.207 170.873,199.357 171.096,202.34Z"/>
+    <path class="torso" transform="translate(0.697,-63.343)" d="M127.809,261.899L128.506,275.206C106.96,275.213 85.49,272.263 84.204,265.956L84.204,265.683L127.809,261.899Z"/>
+    <path class="torso" transform="translate(0,-63.343)" d="M171.165,265.683C167.227,271.033 147.399,275.213 127.507,275.206L127.507,261.899L171.165,265.683Z"/>
+    <line class="sternum" x1="128.5" y1="100" x2="128.5" y2="205"/>
+    <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text>
+    ${ids.map(id => { const s = SITES[id], cls = [s.kind, st.map[id] ? '' : 'none', st.tapped.includes(id) ? 'done' : '', (opts.cls || {})[id] || ''].join(' ');
+      return `<g class="site ${cls}" data-site="${id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.landmark)}">
+        <circle class="key" cx="${s.x}" cy="${s.y}" r="${R + 1.7}"/><circle class="ring" cx="${s.x}" cy="${s.y}" r="${R}"/>
+        <circle class="dot" cx="${s.x}" cy="${s.y}" r="${R}"/><circle class="hit" cx="${s.x}" cy="${s.y}" r="${R + .15}"/>
+        <text x="${s.x}" y="${s.y + 1.05}">${s.short}</text></g>`; }).join('')}
+  </svg>${opts.legend || ''}</div>`;
+}
+function wireChest(onTap) {
+  curTap = onTap;
+  app.querySelectorAll('.site').forEach(g => {
+    g.onclick = () => onTap(g.dataset.site);
+    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(g.dataset.site); } };
+  });
+}
+
+// ---------- audio (Web Audio, looping, like v2) ----------
+let actx, gainNode, src, playing = null, silentEl; const bufs = {};
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// iPhone: the ring/silent switch mutes Web Audio unless the page's audio session is "playback" (see index.html).
+function ensureAudio() {
+  if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
+  else if (IOS && !silentEl) {
+    silentEl = document.createElement('audio');
+    silentEl.setAttribute('playsinline', ''); silentEl.setAttribute('x-webkit-airplay', 'deny');
+    silentEl.loop = true; silentEl.preload = 'auto'; silentEl.src = silentWav();
+    silentEl.play().catch(() => { silentEl = null; });
+  }
+  if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = actx.createGain(); gainNode.gain.value = 1; gainNode.connect(actx.destination); }
+  if (actx.state !== 'running') actx.resume().catch(() => {});
+}
+// 0.5 s of 8 kHz 8-bit silence as a data URL (no extra file to deploy).
+function silentWav() {
+  const n = 4000, b = new Uint8Array(44 + n), d = new DataView(b.buffer), w = (o, t) => [...t].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true);
+  b.fill(128, 44);
+  let bin = ''; b.forEach(x => bin += String.fromCharCode(x));
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function buf(file) { ensureAudio();
+  return bufs[file] ||= fetch(ROOT + file).then(r => r.arrayBuffer()).then(ab => new Promise((ok, no) => actx.decodeAudioData(ab, ok, no))); }
+function play(site) {
+  stopAudio(); const c = st.map[site]; if (!c) return;
+  playing = site; buf(c.file).then(b => { if (playing !== site) return;
+    src = actx.createBufferSource(); src.buffer = b; src.loop = true; src.connect(gainNode); src.start();
+    $('#unlock').classList.toggle('show', actx.state !== 'running');   // blocked until a tap, e.g. in a tab a sticker opened
+  }).catch(() => $('#unlock').classList.add('show'));
+}
+function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src = null; } playing = null; }
+$('#unlockBtn').onclick = () => { $('#unlock').classList.remove('show'); const s = playing; ensureAudio(); if (s) play(s); };
+addEventListener('pagehide', stopAudio);
+// A sticker on iPhone opens a new tab: stop this one so two recordings never overlap.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { if (actx && actx.state === 'suspended') actx.resume().catch(() => {}); return; }
+  if (!playing) return;
+  stopAudio();
+  if (v && st.step === 1) showExam(); else app.querySelectorAll('.site.active').forEach(g => g.classList.remove('active'));
+});
+
+// ---------- Android: read stickers inside the page (Web NFC), as index.html does ----------
+let nfcAbort;
+function setupNfc() {
+  if (!('NDEFReader' in window)) return;
+  $('#nfcBar').hidden = false;
+  $('#nfcBtn').onclick = () => nfcAbort ? stopNfc() : startNfc();
+}
+async function startNfc() {
+  ensureAudio();   // this tap also unlocks audio for every sticker read that follows
+  const status = $('#nfcStatus');
+  try {
+    const reader = new NDEFReader(); nfcAbort = new AbortController();
+    reader.onreading = e => {
+      const site = siteFromTag(e.message);
+      if (!site) { status.textContent = 'That sticker has no trainer site on it.'; return; }
+      status.textContent = v ? 'NFC on. Hold the phone to a sticker.' : 'Choose a patient first.';
+      if (curTap) curTap(site);
+    };
+    reader.onreadingerror = () => { status.textContent = "Couldn't read that sticker. Hold the phone still over it."; };
+    await reader.scan({ signal: nfcAbort.signal });
+    $('#nfcBar').classList.add('on');
+    status.textContent = 'NFC on. Hold the phone to a sticker.';
+    $('#nfcBtn').textContent = 'Stop';
+  } catch (err) {
+    nfcAbort = null;
+    status.textContent = err && err.name === 'NotAllowedError' ? 'NFC permission was blocked. Allow it in site settings, then try again.'
+      : err && err.name === 'NotSupportedError' ? 'NFC is off or not available. Turn on NFC in Android settings, then try again.'
+      : "Couldn't start NFC: " + (err && err.message || err);
+  }
+}
+function stopNfc() {
+  if (nfcAbort) nfcAbort.abort();
+  nfcAbort = null;
+  $('#nfcBar').classList.remove('on');
+  $('#nfcStatus').textContent = 'NFC off. Stickers will open new tabs.';
+  $('#nfcBtn').textContent = 'Start';
+}
+// Accepts URL records like https://host/path/#/AO (or an old #/RUSB), or a text record that is just the site code.
+function siteFromTag(message) {
+  for (const r of message.records) {
+    if (!['url', 'absolute-url', 'text'].includes(r.recordType) || !r.data) continue;
+    let text; try { text = new TextDecoder(r.encoding || 'utf-8').decode(r.data); } catch (e) { text = new TextDecoder().decode(r.data); }
+    text = text.trim();
+    const m = text.match(/#\/?([A-Za-z]+)$/) || text.match(/^([A-Za-z]+)$/);
+    if (m && resolve(m[1])) return resolve(m[1]);
+  }
+  return null;
+}
+
+// ---------- screen 2: examine ----------
+function showExam(site) {
+  st.step = 1; app.className = 'two'; save();
+  const heart = Object.keys(SITES).filter(s => SITES[s].kind === 'heart' && st.map[s]);
+  const heardN = heart.filter(s => st.tapped.includes(s)).length;
+  const c = site && st.map[site], S = site && SITES[site];
+  app.innerHTML = modes() + rail() + strip() + `
+    <div class="aside">
+      ${chest()}
+      <div class="now ${site ? '' : 'idle'}" aria-live="polite">${site ? `<div class="r"><div class="s">${esc(S.name)}${c ? (c.pos ? ' · recorded ' + esc(c.pos) : '') : ''}</div>
+        <div class="l ${c ? 'quiet' : ''}">${c ? 'Listening…' : 'No recording at this site'}</div></div>${c ? '<button type="button" id="stop">Stop</button>' : ''}`
+        : '<div class="r"><div class="l">Tap a sticker or site to listen</div></div>'}</div>
+    </div>
+    <p class="prompt">Systolic or diastolic? Where is it loudest? Does it radiate?</p>
+    <div class="bar"><span class="count">${heardN} of ${heart.length} heart sites</span><button type="button" class="primary" id="go">Answer</button></div>`;
+  wireRail(); wireStrip();
+  if (site) app.querySelector(`.site[data-site="${site}"]`)?.classList.add('active');
+  wireChest(s => { if (!st.tapped.includes(s) && st.map[s]) st.tapped.push(s); play(s); showExam(s); });
+  $('#stop') && ($('#stop').onclick = () => { stopAudio(); showExam(); });
+  $('#go').onclick = () => { stopAudio(); st.q = 0; showAnswer(); };
+}
+
+// ---------- screen 3: answer (staged, every step skippable) ----------
+const FINDING_OPTS = [['normal-heart-sounds', 'Normal S1 and S2', 'No murmurs or added sounds'], ['ejection-systolic-murmur', 'Ejection systolic murmur', 'Mid-systolic, crescendo-decrescendo'],
+  ['holosystolic-murmur', 'Pansystolic (holosystolic) murmur', 'Plateau from S1 to S2'], ['late-systolic-murmur', 'Late systolic murmur', ''],
+  ['midsystolic-click', 'Mid-systolic click', ''], ['early-diastolic-murmur', 'Early diastolic murmur', 'Decrescendo, begins at S2'],
+  ['mid-diastolic-murmur', 'Mid-diastolic murmur', 'Low-pitched rumble']];
+const lesionOf = () => (CASES.conditions[v.condition] || {}).lesion || null;
+function questions() {
+  const qs = [{ k: 'finding' }, { k: 'loudest' }];
+  if (lesionOf()) qs.push({ k: 'lesion' });
+  v.questions.forEach((q, i) => qs.push({ k: 'fu', i }));
+  return qs;
+}
+function showAnswer() {
+  st.step = 2; app.className = 'two'; save();
+  const qs = questions(), q = qs[st.q], n = `Question ${st.q + 1} of ${qs.length}`;
+  let body = '', picking = false;
+  if (q.k === 'finding') body = `<fieldset class="q"><legend class="vh">Finding</legend><div class="qmeta"><span>${n}</span><span>Select all that apply</span></div>
+    <h2>What do you hear?</h2><div class="opts">${FINDING_OPTS.map(([id, t, sub]) => `<label><input type="checkbox" value="${id}" ${st.a.finding.includes(id) ? 'checked' : ''}><span>${t}${sub ? `<small>${sub}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+  else if (q.k === 'loudest') { picking = true; const l = st.a.loudest;
+    body = `<div class="q"><div class="qmeta"><span>${n}</span><span>Tap the chest</span></div><h2>Where is it best heard?</h2>
+      ${l && l !== 'none' ? `<p class="lede">Best heard at ${esc(the(lc(SITES[l].name)))}.</p>` : ''}
+      <div class="chips"><button type="button" class="chip" id="none" aria-pressed="${l === 'none'}">No murmur</button></div></div>`; }
+  else if (q.k === 'lesion') body = `<fieldset class="q"><legend class="vh">Diagnosis</legend><div class="qmeta"><span>${n}</span></div><h2>What is the diagnosis?</h2>
+    <div class="opts">${CASES.lesions.map(l => `<label><input type="radio" name="les" value="${esc(l)}" ${st.a.lesion === l ? 'checked' : ''}><span>${esc(l === 'No valve disease' ? 'Normal (no valve disease)' : l)}</span></label>`).join('')}</div></fieldset>`;
+  else { const f = v.questions[q.i];
+    body = `<fieldset class="q"><legend class="vh">Follow-up</legend><div class="qmeta"><span>${n}</span><span>Follow-up</span></div><h2>${esc(f.q)}</h2>
+    <div class="opts">${shuffled(f.options, v.id + q.i).map(o => `<label><input type="radio" name="fu" value="${esc(o)}" ${st.a.fu[q.i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`; }
+  const last = st.q === qs.length - 1;
+  app.innerHTML = modes() + rail() + strip() + `<div class="aside ${picking ? '' : 'wide-only'}">${chest({ picking, cls: picking && st.a.loudest && st.a.loudest !== 'none' ? { [st.a.loudest]: 'picked' } : {} })}</div>` + body + `
+    <div class="bar"><button type="button" class="link" id="back">${st.q ? 'Back' : 'Listen again'}</button>
+      <span><button type="button" class="link" id="skip">${last ? '' : 'Skip'}</button> <button type="button" class="primary" id="next">${last ? 'Reveal' : 'Next'}</button></span></div>
+    <button type="button" class="link" id="reveal" style="justify-self:start">${last ? '' : 'Skip to reveal'}</button>`;
+  wireRail(); wireStrip();
+  // Off-question sites stay visible but quiet while the chest is a picker; it still plays on other questions.
+  if (picking) { app.querySelectorAll('.site.heart').forEach(g => g.classList.remove('none'));
+    wireChest(s => { if (SITES[s].kind !== 'heart') return; st.a.loudest = s; showAnswer(); });
+    $('#none').onclick = () => { st.a.loudest = 'none'; showAnswer(); }; }
+  else wireChest(s => { play(s); app.querySelectorAll('.site').forEach(g => g.classList.toggle('active', g.dataset.site === s)); });
+  app.querySelectorAll('.opts input').forEach(i => i.onchange = () => {
+    if (q.k === 'finding') st.a.finding = [...app.querySelectorAll('.opts input:checked')].map(x => x.value);
+    else if (q.k === 'lesion') st.a.lesion = i.value; else st.a.fu[q.i] = i.value; save(); });
+  $('#back').onclick = () => { if (st.q) { st.q--; showAnswer(); } else showExam(); };
+  $('#next').onclick = () => { if (last) showReveal(); else { st.q++; showAnswer(); } };
+  if (!last) { $('#skip').onclick = () => { st.q++; showAnswer(); }; $('#reveal').onclick = () => showReveal(); }
+  else { $('#skip').remove(); $('#reveal').remove(); }
+}
+
+// ---------- screen 4: reveal ----------
+const LEVELS = ['loudest', 'heard', 'unknown', 'normal'];
+function siteKey() {   // what each heart site is in this patient: measured (CirCor) or clinical expectation (BMD-HS, cases.json)
+  const k = {}, spec = CASES.conditions[v.condition] || {};
+  for (const s of Object.keys(SITES).filter(s => SITES[s].kind === 'heart')) {
+    const c = st.map[s];
+    if (v.patient.startsWith('circor:') && c && c.heard != null) k[s] = c.loudest ? 'loudest' : c.heard ? 'heard' : 'notheard';
+    else if (v.loudest.includes(s)) k[s] = 'loudest';
+    else { const ls = Object.values(spec.expect || {}).map(m => m[s] || 'unknown'); k[s] = ls.length ? ls.reduce((a, b) => LEVELS.indexOf(b) < LEVELS.indexOf(a) ? b : a) : 'unknown'; }
+  }
+  return k;
+}
+function showReveal() {
+  stopAudio(); st.step = 3; app.className = 'two'; save();
+  const d = done(); if (!d.includes(v.id)) localStorage.setItem(DONE_KEY, JSON.stringify([...d, v.id]));
+  const key = siteKey(), names = v.loudest.map(s => lc(SITES[s].name));
+  const fl = v.findings.map(f => FL[f]);
+  const osce = v.loudest.length
+    ? `${fl.map((f, i) => i ? lc(f) : f).join(' and ')}, best heard at ${names.map(the).join(' and ')}.`.replace(/^./, c => c.toUpperCase())
+    : 'Normal S1 and S2, no murmurs or added sounds.';
+  // Grade only what was answered. Unanswered steps show the answer without a mark (a group that just discussed isn't "wrong").
+  const rows = [], marks = [];
+  const fset = new Set(st.a.finding), want = new Set(v.findings);
+  const fOk = st.a.finding.length ? fset.size === want.size && [...want].every(x => fset.has(x)) : null;
+  rows.push(['Finding', fl.join(', '), st.a.finding.length ? 'You: ' + st.a.finding.map(f => FL[f]).join(', ') : '', fOk]);
+  const lOk = st.a.loudest ? (st.a.loudest === 'none' ? !v.loudest.length : v.loudest.includes(st.a.loudest)) : null;
+  rows.push(['Best heard at', v.loudest.length ? v.loudest.map(s => SITES[s].name).join(', ') : 'Nowhere (no murmur)', st.a.loudest ? 'You: ' + (st.a.loudest === 'none' ? 'no murmur' : SITES[st.a.loudest].name) : '', lOk]);
+  if (lesionOf()) { const ok = st.a.lesion ? st.a.lesion === lesionOf() : null; rows.push(['Diagnosis', lesionOf(), st.a.lesion ? 'You: ' + st.a.lesion : '', ok]); }
+  for (const r of rows) if (r[3] != null) marks.push(r[3]);
+  v.questions.forEach((q, i) => { if (st.a.fu[i]) marks.push(st.a.fu[i] === q.answer); });
+  const never = Object.keys(SITES).filter(s => SITES[s].kind === 'heart' && st.map[s] && !st.tapped.includes(s));
+  const cls = {}; for (const [s, k] of Object.entries(key)) cls[s] = 'k-' + k + (never.includes(s) ? ' unheard' : '');
+  app.innerHTML = modes() + rail() + `
+    <div class="verdict"><p class="osce">${esc(osce)}</p><p class="dx">${esc(v.diagnosis)}</p>
+      ${marks.length ? `<span class="score">${marks.filter(Boolean).length} of ${marks.length} correct${st.predict ? ` · Predicted: ${esc(st.predict.toLowerCase())}` : ''}</span>` : st.predict ? `<span class="score">Predicted: ${esc(st.predict.toLowerCase())}</span>` : ''}</div>
+    <div class="aside">${chest({ cls, legend: `<div class="legend"><span><i style="border-color:var(--ok)"></i>Loudest</span><span><i style="border-color:var(--ink)"></i>Heard</span><span><i style="border-color:var(--mute);border-style:dotted"></i>Not heard</span>${never.length ? '<span>Faded: skipped</span>' : ''}<a href="attributions.html">Sources</a></div>` })}</div>
+    <dl class="answers">${rows.map(([t, a, you, ok]) => `<div><dt>${t}</dt><dd>${esc(a)}${you ? `<small>${esc(you)}</small>` : ''}</dd>${ok == null ? '<span></span>' : ok ? ICON.ok : ICON.no}</div>`).join('')}</dl>
+    <div class="stack"><p class="label">On auscultation</p><p class="teach">${esc(v.auscultation)}</p><p class="teach">${esc(v.teach)}</p></div>
+    <div>${v.questions.map((q, i) => `<div class="fu"><b>${esc(q.q)}</b><span>${esc(q.answer)}</span>${st.a.fu[i] ? `<span class="a">${st.a.fu[i] === q.answer ? 'Correct' : 'You: ' + esc(st.a.fu[i])}</span>` : ''}</div>`).join('')}</div>
+    <div class="bar"><button type="button" class="link" id="again">Listen again</button><button type="button" class="primary" id="next">Next patient</button></div>`;
+  wireChest(s => { play(s); app.querySelectorAll('.site').forEach(g => g.classList.toggle('active', g.dataset.site === s)); });
+  $('#again').onclick = () => showExam();
+  $('#next').onclick = () => { const d = done(), left = V.filter(x => !d.includes(x.id) && x.id !== v.id); const pool = left.length ? left : V.filter(x => x.id !== v.id); start(pool[Math.floor(Math.random() * pool.length)]); };
+}
+</script>
+</body>
+</html>

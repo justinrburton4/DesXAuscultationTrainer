@@ -32,6 +32,8 @@
          display:flex; flex-direction:column; height:100vh; height:100dvh; }
   .site-header { flex:none; }
   ::selection { background:color-mix(in oklab, var(--accent) 30%, transparent); }
+  /* Link orange sampled from design.byu.edu/all-publications-2 */
+  a { color:#E06315; }
   main { width:100%; max-width:480px; margin:0 auto; padding:6px 16px 12px; display:flex; flex-direction:column; gap:12px; flex:1 1 auto; min-height:0; }
   main > * { flex:none; }
 
@@ -160,12 +162,10 @@
 
   .ver { display:block; font-size:11px; letter-spacing:.08em; color:var(--accent); }
   /* NFC session bar (Android Chrome only) and the iPhone sound hint */
-  #nfcBar { display:flex; align-items:center; gap:12px; border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 12px 10px 16px; }
+  #nfcBar { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:32px; background:rgb(0 0 0 / .6); text-align:center; }
   #nfcBar[hidden], #iosHint[hidden] { display:none; }
-  #nfcStatus { flex:1; min-width:0; font-size:14px; color:var(--mute); text-wrap:pretty; }
-  #nfcBar.on #nfcStatus { color:var(--ink); }
-  #nfcBar.on #nfcStatus::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#2fa36b; margin-right:8px; vertical-align:1px; }
-  #nfcBtn { flex:none; background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
+  #nfcStatus { max-width:320px; font-size:18px; line-height:1.4; color:#fff; text-wrap:balance; }
+  #nfcBtn { flex:none; height:auto; font-size:18px; padding:16px 36px; border-radius:14px; background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
   #nfcBtn:hover { border-color:var(--accent); filter:brightness(1.06); }
   #iosHint { margin:-6px 0 0; text-align:center; }
   #unlock { display:none; position:fixed; inset:0; background:rgb(0 0 0 / .55); z-index:9; align-items:center; justify-content:center; }
@@ -173,7 +173,7 @@
   #unlock button { height:auto; font-size:18px; padding:16px 28px; border-radius:14px; }
 
   /* Explore / Case switch and the case panel (roadmap R5) */
-  .modes { display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
   .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
   .modes button:hover { color:var(--ink); }
   .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
@@ -241,13 +241,14 @@
 </div>
 <main>
   <div id="nfcBar" hidden>
-    <div id="nfcStatus" aria-live="polite">Tap Start, then hold the phone to a sticker. Sounds play here, with no new tabs.</div>
+    <div id="nfcStatus" aria-live="polite">Tap Start to enable NFC, then hold the phone to a sticker to listen to that location</div>
     <button type="button" id="nfcBtn">Start</button>
   </div>
 
   <div class="modes" role="group" aria-label="Mode">
     <button type="button" data-mode="explore" aria-pressed="true">Explore</button>
     <button type="button" data-mode="case" aria-pressed="false">Case</button>
+    <button type="button" data-mode="vignette" aria-pressed="false">Vignette</button>
   </div>
 
   <div id="caseHead" hidden><span id="caseTitle"></span><span id="caseWho"></span><button type="button" class="cs-link" id="nextCase">New case</button></div>
@@ -306,8 +307,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle class="idot" cx="12" cy="7.8" r=".6"/></svg>
       </button>
       <div id="infoTip" role="tooltip" hidden>
-        <p>Practice listening to heart and lung sounds. Tap a spot on the chest to hear a recording from that site, then name what you hear. Search for a finding such as "systolic murmur" or "crackles" and every site that has one plays it; tap New patient for a different person, or Normal to compare with a normal recording at the same site. Case mode gives you an unnamed patient to examine, like a real exam.</p>
-        <p>Recordings come from BMD-HS, CirCor DigiScope, HF_Lung, ICBHI 2017 and HLS-CMDS (a clinical manikin).</p>
+        <p>Practice listening to heart and lung sounds. Tap a spot on the chest to hear a recording from that site, then name what you hear. Search for a finding such as "systolic murmur" or "crackles" and every site that has one plays it; tap New patient for a different person, or Normal to compare with a normal recording at the same site. Case mode gives you an unnamed patient to examine, like a real exam. Vignette mode adds a history and questions.</p>
+        <p>Recordings come from BMD-HS, CirCor DigiScope, HF_Lung, ICBHI 2017 and HLS-CMDS (a clinical manikin). <a href="attributions.html">Sources and credits</a></p>
       </div>
   </div>
 </main>
@@ -315,6 +316,13 @@
 <div id="unlock"><button id="unlockBtn">Tap to play</button></div>
 
 <script>
+// Vignette mode is its own page (vignette.html). While it is the session's mode, send sticker taps (#/SITE) there.
+// ?mode=explore or ?mode=case (from vignette.html's mode buttons) skips this.
+(() => { try {
+  const s = JSON.parse(localStorage.getItem('auscTrain.v2.session') || 'null');
+  if (!new URLSearchParams(location.search).has('mode') && s && s.mode === 'vignette' && Date.now() - s.t < 2 * 60 * 60 * 1000)
+    location.replace('vignette.html' + location.hash);
+} catch (e) {} })();
 // Site layout lives in sites.json (roadmap R2: the five standard cardiac areas plus 11 anterior lung sites),
 // so circles can be moved to match the poster without touching this code. Old v1 site codes are aliases.
 let SITES = {}, ALIAS = {}, REC = {}, FILL = false, ANAT;
@@ -339,15 +347,20 @@ function isExact(k, r) {
   return Math.hypot(SITES[k].x - r.x, SITES[k].y - r.y) <= 3 * ANAT.unitsPerCm;
 }
 // Where a clip may play, worked out from where it was really recorded (rules in sites.json, docs/DATA_PLAN.md).
-// Returns [[site, rule]]: 'exact' (recorded here), 'lobe' (nearest node in the same lobe) or 'zone' (normal sound, side only).
+// Returns [[site, rule]]: 'exact' (recorded here), 'lobe' (nearest node in the same lobe), 'diffuse' (P3: a finding that is
+// diffuse in this patient's diagnosis, e.g. wheeze in asthma, fills its lobe or, if only the side is known, that side)
+// or 'zone' (normal sound, side only).
 function placeClip(c) {
   if (c.kind === 'heart') return SITES[c.at] ? [[c.at, 'exact']] : [];
   const r = REC[c.at]; if (!r) return [];
   const trach = !!(r.regions && r.regions.includes('TRACHEA'));
   if (c.condition === 'Stridor' || trach) return trach ? [['TRACH', 'exact']] : [];   // tracheal stays tracheal; stridor only there
-  if (!r.at) return c.condition !== 'Normal' ? [] : Object.keys(SITES)                // side known, spot not: normals only
+  const diffuse = c.spread === 'diffuse' && c.condition !== 'Normal';
+  if (!r.at) return c.condition !== 'Normal' && !diffuse ? [] : Object.keys(SITES)   // side known, spot not: normals and P3 only
     .filter(k => SITES[k].zone === 'vesicular' && SITES[k].aspect === r.aspect && (SITES[k].x < ANAT.notch[0] ? 'R' : 'L') === r.side)
-    .map(k => [k, 'zone']);
+    .map(k => [k, diffuse ? 'diffuse' : 'zone']);
+  if (diffuse) return Object.keys(SITES).filter(k => (SITES[k].regions || []).some(g => r.regions.includes(g)))
+    .map(k => [k, isExact(k, r) ? 'exact' : 'diffuse']);
   return nearestInLobe(r).map(k => [k, isExact(k, r) ? 'exact' : 'lobe']);
 }
 // Where a sticker code points: a v2 code, an alias (v1 heart codes, renamed lung codes) or a v1 lung recording site.
@@ -417,6 +430,8 @@ function init() {
   $('nextCase').onclick = newCase;
   wireCasePanel();
   if (!loadSession()) { rollPatient(); rollLock('heart'); rollLock('lung'); }
+  const qm = new URLSearchParams(location.search).get('mode');
+  if (qm === 'explore' || qm === 'case') { mode = qm; history.replaceState(null, '', location.pathname + location.hash); }
   applyMode();
   if (mode === 'case' && !kase) newCase();
   markCoverage(); saveSession();
@@ -478,20 +493,29 @@ function showTip(g, id) {
 function hideTip() { $('tip').classList.remove('show'); }
 
 // ---- Explore: search for a finding (docs/ROADMAP.md R4) ----
-// One picker for heart and lung. A finding ("Systolic murmur") covers every recorded condition that has it, a specific
-// condition ("Aortic stenosis") covers one. sel is the choice: only its recordings play, and the other kind's sites dim.
+// One picker for heart and lung, built from the fixed findings list (findings.json) and each clip's finding tags
+// (clip.findings, written by build_v2.py). A finding matches clips tagged with it or with a more specific finding under it
+// ("Systolic murmur" finds ejection, holosystolic, ... murmurs). Each recorded condition ("Aortic stenosis") is also an entry.
+// sel is the choice: sel.match(clip) says which recordings play, and the other kind's sites dim.
 let FIND = null, sel = null, ENTRIES = [], shown = [], act = -1, typed = false;
-const wantOf = kind => sel && sel.kind === kind ? sel.conds : null;
+const wantOf = kind => sel && sel.kind === kind ? sel.match : null;
 function buildFind() {
+  const byId = Object.fromEntries(FIND.findings.map(f => [f.id, f])), cat = Object.fromEntries(FIND.categories.map(c => [c.id, c]));
+  const under = id => new Set(FIND.findings.filter(f => { for (let g = f; g; g = byId[g.parent]) if (g.id === id) return true; }).map(f => f.id));
+  for (const f of FIND.findings) {
+    const k = cat[f.category].kind, ids = under(f.id), match = c => c.kind === k && (c.findings || []).some(x => ids.has(x));
+    const conds = new Set(data.clips.filter(match).map(c => c.condition));
+    if (conds.size) ENTRIES.push({ id: k + '|' + f.id, kind: k, label: f.label, match, normal: [...conds].every(c => c === 'Normal'),
+                                   group: cat[f.category].label, words: [f.label, ...(f.aliases || [])] });
+  }
   const have = k => [...new Set(data.clips.filter(c => c.kind === k).map(c => c.condition))].sort();
   for (const k of ['heart', 'lung']) {
-    const h = new Set(have(k)), K = k === 'heart' ? 'Heart' : 'Lung';
-    for (const f of FIND.findings.filter(f => f.kind === k)) {
-      const conds = f.conditions.filter(c => h.has(c));
-      if (conds.length) ENTRIES.push({ id: k + '|' + f.label, kind: k, label: f.label, conds, group: K + ' findings', words: [f.label, K, ...(f.aliases || [])] });
-    }
-    for (const c of have(k)) if (c !== 'Normal' && !ENTRIES.some(e => e.kind === k && e.label === c))
-      ENTRIES.push({ id: k + '|' + c, kind: k, label: c, conds: [c], group: K + ': specific', words: [c, K, ...(FIND.aliases[c] || [])] });
+    const K = k === 'heart' ? 'Heart' : 'Lung';
+    // A condition named after a finding ("Wheezing", "Mid systolic murmur") is already covered by that finding's entry.
+    const named = c => ENTRIES.some(e => e.kind === k && e.words.some(w => w.toLowerCase() === c.toLowerCase()));
+    for (const c of have(k)) if (c !== 'Normal' && !named(c))
+      ENTRIES.push({ id: k + '|' + c, kind: k, label: c, match: x => x.kind === k && x.condition === c, normal: false,
+                     group: K + ': specific', words: [c, K, ...(FIND.aliases[c] || [])] });
   }
   const inp = $('findIn'), list = $('findList');
   const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', on); if (!on) { act = -1; inp.removeAttribute('aria-activedescendant'); } };
@@ -531,9 +555,10 @@ function syncFind() { $('findIn').value = sel ? sel.label : ''; $('findClear').h
 
 // Pick a recorded patient for the chosen case: someone recorded with it at two or more sites, of the chosen sex.
 function rollLock(kind) {
-  const want = wantOf(kind), was = lock[kind];
-  const pts = want ? [...new Set(data.clips.filter(c => c.kind === kind && want.includes(c.condition) && c.patient &&
-    PT[c.patient + '|' + c.condition].size > 1 && (!sex || !c.gender || c.gender === sex)).map(c => c.patient))] : [];
+  const want = wantOf(kind), was = lock[kind], at = {};
+  if (want) for (const c of data.clips) if (c.kind === kind && c.patient && want(c) && (!sex || !c.gender || c.gender === sex))
+    (at[c.patient] ||= new Set()).add(c.site);
+  const pts = Object.keys(at).filter(p => at[p].size > 1);
   const fresh = pts.filter(p => p !== was);
   lock[kind] = pts.length ? pick(fresh.length ? fresh : pts) : null;
 }
@@ -568,7 +593,7 @@ function markCoverage() {
     g.classList.toggle('other', !!(pk && !own));
     if (inCase) return g.classList.toggle('none', !kase.map[id]);
     const fits = c => c.site === id && (!sex || !c.gender || c.gender === sex);
-    g.classList.toggle('none', !!(sel && sel.kind !== kind) || !data.clips.some(c => fits(c) && (!want || want.includes(c.condition))));
+    g.classList.toggle('none', !!(sel && sel.kind !== kind) || !data.clips.some(c => fits(c) && (!want || want(c))));
   });
 }
 
@@ -595,7 +620,7 @@ function tap(site, opt = {}) {
     clip = prefer(from.filter(c => c.condition === cond));
   } else {
     // Only a real recording of the chosen finding plays. No normal stand-in: that would suggest the finding is absent here.
-    const hit = pool.filter(c => want.includes(c.condition));
+    const hit = pool.filter(want);
     if (!hit.length) return empty(site, sel.label);
     const mine = hit.filter(c => c.patient && c.patient === lock[kind]);
     if (mine.length) clip = pick(mine);
@@ -641,7 +666,7 @@ function empty(site, want, inCase, other) {
 // Short source note, v1 style. How a clip was placed stays in sites.json and the docs, not on screen.
 function whoWhere(c) {
   if (c.src === 'circor') return 'Recorded from a child.' + (c.heard === false ? ' Murmur not heard here.' : c.loudest ? ' Loudest here.' : '');
-  return '';
+  return AGE(c) === 'child' ? 'Recorded from a child.' : '';
 }
 
 const gIcon = g => !g ? '' : `<svg class="gicon" viewBox="0 0 24 24" role="img" aria-label="${g === 'M' ? 'Male' : 'Female'} patient">` +
@@ -669,7 +694,7 @@ function render() {
   $('newPt').hidden = !(wantOf(kind) && lock[kind]);
   // Normal button: this site's normal recording and back. Hidden when the chosen finding is itself normal or the site has none.
   const hasNormal = data.clips.some(c => c.kind === kind && c.site === site && c.condition === 'Normal' && (!sex || !c.gender || c.gender === sex));
-  $('normalBtn').hidden = !hasNormal || !!(sel && sel.conds.every(c => c === 'Normal'));
+  $('normalBtn').hidden = !hasNormal || !!(sel && sel.normal);
   $('normalBtn').textContent = isNormal ? 'Back' : 'Normal';   // short on purpose: the card is a fixed size
   $('normalBtn').title = isNormal ? (sel ? 'Back to ' + sel.label.toLowerCase() : 'Back to an abnormal sound') : 'Same site, a normal recording';
   $('normalBtn').setAttribute('aria-label', $('normalBtn').title);
@@ -716,7 +741,9 @@ function silentWav() {
 // A site they weren't recorded at gets a normal recording from another person only if a normal sound is expected
 // there clinically (e.g. the lungs in a valve case) and a source of the same age group has one. Otherwise it's dimmed.
 let CASES = null, mode = 'explore', kase = null, seen = [];
-const AGE = c => c.src === 'circor' ? 'child' : 'adult';
+// Age group of the recorded person: from the clip when the dataset gives an age (ICBHI with its demographics file),
+// else from the dataset. '' = unknown, which is never used to fill a case.
+const AGE = c => c.ageGroup || { circor: 'child', bmdhs: 'adult', hflung: 'adult', hls: 'adult' }[c.src] || '';
 const EXP = { loudest: 'Loudest', heard: 'Heard', notheard: 'Not heard', normal: 'Normal', unknown: 'Varies' };
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
@@ -734,6 +761,14 @@ function newCase() {
   stop(); current = null; resetReadout(); showCase(); saveSession();
 }
 
+// cases.json gives, per finding, what to expect at each site. A site's level is the strongest across the case's findings
+// (AS + AR: aortic area loudest for the systolic murmur, Erb's point loudest for the diastolic one). Missing = unknown.
+const LEVELS = ['loudest', 'heard', 'unknown', 'normal'];
+function siteLevel(spec, s) {
+  const ls = Object.values(spec.expect || {}).map(m => m[s] || 'unknown');
+  return ls.length ? ls.reduce((a, b) => LEVELS.indexOf(b) < LEVELS.indexOf(a) ? b : a) : 'unknown';
+}
+
 function buildCase(pid, n) {
   const main = data.clips.filter(c => c.patient === pid), c0 = main[0];
   const kind = c0.kind, age = AGE(c0), spec = CASES.conditions[c0.condition];
@@ -744,7 +779,7 @@ function buildCase(pid, n) {
     if (own.length) map[s] = { file: pick(own).file, own: true };
     if (KIND(s) !== kind) exp[s] = CASES.otherKind;
     else if (measured) exp[s] = !own.length || own[0].heard == null ? 'unknown' : own[0].loudest ? 'loudest' : own[0].heard ? 'heard' : 'notheard';
-    else exp[s] = (spec.sites || {})[s] || 'unknown';
+    else exp[s] = siteLevel(spec, s);
   }
   const loudest = measured ? main.filter(c => c.loudest).map(c => c.site) : spec.loudest || [];
   // Fill expected-normal sites, taking as many as possible from one person so the filled sounds belong together too.
@@ -753,7 +788,7 @@ function buildCase(pid, n) {
     const srcs = (CASES.fill[age] || {})[k] || [];
     const groups = {};
     for (const c of data.clips) if (c.kind === k && c.condition === 'Normal' && srcs.includes(c.src) && need.has(c.site) &&
-      (!c.gender || !c0.gender || c.gender === c0.gender)) (groups[c.patient || c.src + ':' + c.gender] ||= []).push(c);
+      AGE(c) === age && (!c.gender || !c0.gender || c.gender === c0.gender)) (groups[c.patient || c.src + ':' + c.gender] ||= []).push(c);
     const cover = g => new Set(groups[g].filter(c => need.has(c.site)).map(c => c.site)).size;
     while (need.size) {
       const best = Math.max(0, ...Object.keys(groups).map(cover)); if (!best) break;
@@ -782,6 +817,7 @@ function resetReadout() {
 // Switch modes from the buttons. applyMode only redraws, for when the mode comes from a saved session.
 function setMode(m) {
   if (m === mode) return;
+  if (m === 'vignette') { stop(); mode = m; saveSession(); location.href = 'vignette.html'; return; }
   mode = m; stop(); current = null;
   applyMode(); resetReadout();
   if (mode === 'case' && !kase) newCase();
@@ -930,7 +966,7 @@ function loadSession() {
     patient = sex || (s.patient === 'M' || s.patient === 'F' ? s.patient : null);
     for (const k of ['heart', 'lung']) {   // keep the same recorded patient across tabs while it still fits the case
       const p = s.lock && s.lock[k], want = wantOf(k);
-      lock[k] = p && want && want.some(w => PT[p + '|' + w]) ? p : null;
+      lock[k] = p && want && data.clips.some(c => c.patient === p && want(c)) ? p : null;
       if (!lock[k]) rollLock(k);
     }
     // The case and its fixed site -> clip map carry over, so a sticker opening a new tab examines the same patient.
@@ -973,6 +1009,7 @@ async function startNfc() {
     reader.onreadingerror = () => { status.textContent = "Couldn't read that sticker. Hold the phone still over it."; };
     await reader.scan({ signal: nfcAbort.signal });
     $('nfcBar').classList.add('on');
+    $('nfcBar').hidden = true;   // started: dismiss the overlay
     status.textContent = 'NFC on. Hold the phone to a sticker.';
     $('nfcBtn').textContent = 'Stop';
   } catch (err) {

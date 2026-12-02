@@ -441,7 +441,8 @@
   "_about": "Where a recording may play (docs/DATA_PLAN.md section 2). The first rule that matches wins, and the readout always says where it was really recorded.",
   "exact": "P1. Recorded at the node: same vertical line (within 1.5 cm) and within one intercostal space, or within 3 cm. Plays at that node.",
   "lobe": "P2. Spot known but not at a node: plays at the nearest node in the same lobe, never across a lobe boundary.",
-  "zone": "P4. Only the side (front or lateral) is known: normal breath sounds only, at every vesicular node on that side and aspect. Adventitious sounds with no known spot are not used.",
+  "diffuse": "P3. A finding that is diffuse in the recorded patient's diagnosis (wheeze in asthma or COPD, crackles in COPD; marked spread: diffuse by build_v2.py) plays at every node in its lobe, or, if only the side is known, at every vesicular node on that side and aspect.",
+  "zone": "P4. Only the side (front or lateral) is known: normal breath sounds only, at every vesicular node on that side and aspect. Other adventitious sounds with no known spot are not used.",
   "tracheal": "Tracheal recordings play only at TRACH, and chest recordings never play there.",
   "stridor": "P6. Stridor plays only at TRACH."
  }

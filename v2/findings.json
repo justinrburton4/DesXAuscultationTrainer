@@ -1,25 +1,96 @@
 {
-  "_about": "Explore search (docs/ROADMAP.md R4). Each finding groups recorded conditions by what you hear, so 'systolic murmur' finds every condition that has one. Conditions with no finding group stay searchable by their own name. 'aliases' are extra search words. DRAFT: a clinician should check the groupings (e.g. which mixed lesions count as having each murmur).",
-  "findings": [
-    { "kind": "heart", "label": "Systolic murmur", "aliases": ["murmur", "systolic"],
-      "conditions": ["Aortic stenosis", "Mitral regurgitation", "Mitral valve prolapse", "Aortic stenosis and regurgitation",
-                     "Mitral stenosis and regurgitation", "Multiple valve disease", "Early systolic murmur", "Mid systolic murmur",
-                     "Late systolic murmur", "Holosystolic murmur"] },
-    { "kind": "heart", "label": "Diastolic murmur", "aliases": ["murmur", "diastolic"],
-      "conditions": ["Aortic regurgitation", "Mitral stenosis", "Aortic stenosis and regurgitation", "Mitral stenosis and regurgitation",
-                     "Multiple valve disease", "Late diastolic murmur"] },
-    { "kind": "heart", "label": "Extra heart sound", "aliases": ["gallop", "click"],
-      "conditions": ["Third heart sound (S3)", "Fourth heart sound (S4)"] },
-    { "kind": "heart", "label": "Abnormal rhythm", "aliases": ["arrhythmia", "irregular", "fast"],
-      "conditions": ["Atrial fibrillation", "AV block", "Tachycardia"] },
-    { "kind": "heart", "label": "Normal heart sounds", "aliases": ["normal", "S1 S2"], "conditions": ["Normal"] },
-    { "kind": "lung", "label": "Crackles", "aliases": ["rales", "crepitations"],
-      "conditions": ["Crackles", "Fine crackles", "Coarse crackles", "Crackles and wheezes"] },
-    { "kind": "lung", "label": "Wheeze", "aliases": ["wheezing"], "conditions": ["Wheezing", "Crackles and wheezes"] },
-    { "kind": "lung", "label": "Added lung sounds", "aliases": ["adventitious", "abnormal"],
-      "conditions": ["Crackles", "Fine crackles", "Coarse crackles", "Crackles and wheezes", "Wheezing", "Rhonchi", "Pleural rub"] },
-    { "kind": "lung", "label": "Normal breath sounds", "aliases": ["normal", "vesicular"], "conditions": ["Normal"] }
+  "_about": "The fixed list of findings (docs/ROADMAP.md R3). Every clip (build_v2.py writes clip.findings) and every case (cases.json) is tagged with ids from this list, and Explore search is built from it. A finding with a 'parent' also counts as its parent (an ejection systolic murmur is a systolic murmur). 'conditions' says which findings each recorded condition has; build_v2.py stops if a clip's condition is missing here. BMD-HS clips take their murmurs from the patient's echo lesions ('lesions'). DRAFT for clinician review.",
+
+  "categories": [
+    { "id": "heart-sounds", "label": "Heart sounds", "kind": "heart" },
+    { "id": "murmur", "label": "Murmurs", "kind": "heart" },
+    { "id": "extra-sound", "label": "Extra heart sounds", "kind": "heart" },
+    { "id": "rhythm", "label": "Rhythms", "kind": "heart" },
+    { "id": "breath-sound", "label": "Breath sounds", "kind": "lung" },
+    { "id": "added-sound", "label": "Added lung sounds", "kind": "lung" }
   ],
+
+  "findings": [
+    { "id": "normal-heart-sounds", "category": "heart-sounds", "label": "Normal heart sounds", "aliases": ["normal", "S1 S2", "no murmur"] },
+
+    { "id": "systolic-murmur", "category": "murmur", "label": "Systolic murmur", "aliases": ["murmur", "systolic"] },
+    { "id": "ejection-systolic-murmur", "parent": "systolic-murmur", "category": "murmur", "label": "Ejection (mid-)systolic murmur", "aliases": ["mid-systolic", "mid systolic murmur", "crescendo-decrescendo", "ESM", "flow murmur"] },
+    { "id": "holosystolic-murmur", "parent": "systolic-murmur", "category": "murmur", "label": "Holosystolic murmur", "aliases": ["pansystolic", "PSM"] },
+    { "id": "early-systolic-murmur", "parent": "systolic-murmur", "category": "murmur", "label": "Early systolic murmur", "aliases": [] },
+    { "id": "late-systolic-murmur", "parent": "systolic-murmur", "category": "murmur", "label": "Late systolic murmur", "aliases": [] },
+    { "id": "diastolic-murmur", "category": "murmur", "label": "Diastolic murmur", "aliases": ["murmur", "diastolic"] },
+    { "id": "early-diastolic-murmur", "parent": "diastolic-murmur", "category": "murmur", "label": "Early diastolic murmur", "aliases": ["decrescendo", "EDM"] },
+    { "id": "mid-diastolic-murmur", "parent": "diastolic-murmur", "category": "murmur", "label": "Mid-diastolic murmur", "aliases": ["rumble", "MDM"] },
+    { "id": "late-diastolic-murmur", "parent": "diastolic-murmur", "category": "murmur", "label": "Late diastolic (presystolic) murmur", "aliases": ["presystolic", "late diastolic murmur"] },
+    { "id": "continuous-murmur", "category": "murmur", "label": "Continuous murmur", "aliases": ["machinery", "PDA"] },
+
+    { "id": "s3", "category": "extra-sound", "label": "Third heart sound (S3)", "aliases": ["S3", "gallop"] },
+    { "id": "s4", "category": "extra-sound", "label": "Fourth heart sound (S4)", "aliases": ["S4", "gallop"] },
+    { "id": "ejection-click", "category": "extra-sound", "label": "Ejection click", "aliases": ["click"] },
+    { "id": "midsystolic-click", "category": "extra-sound", "label": "Mid-systolic click", "aliases": ["click", "MVP"] },
+    { "id": "opening-snap", "category": "extra-sound", "label": "Opening snap", "aliases": ["snap"] },
+    { "id": "pericardial-rub", "category": "extra-sound", "label": "Pericardial friction rub", "aliases": ["rub", "pericarditis"] },
+
+    { "id": "atrial-fibrillation", "category": "rhythm", "label": "Atrial fibrillation", "aliases": ["AF", "afib", "irregularly irregular", "arrhythmia"] },
+    { "id": "av-block", "category": "rhythm", "label": "AV block", "aliases": ["heart block", "bradycardia", "arrhythmia"] },
+    { "id": "tachycardia", "category": "rhythm", "label": "Tachycardia", "aliases": ["fast", "arrhythmia"] },
+
+    { "id": "vesicular", "category": "breath-sound", "label": "Vesicular breath sounds", "aliases": ["normal", "normal breath sounds"] },
+    { "id": "bronchovesicular", "category": "breath-sound", "label": "Bronchovesicular breath sounds", "aliases": ["normal"] },
+    { "id": "bronchial", "category": "breath-sound", "label": "Bronchial breathing", "aliases": ["consolidation", "tubular"] },
+    { "id": "tracheal", "category": "breath-sound", "label": "Tracheal breath sounds", "aliases": ["normal", "trachea"] },
+    { "id": "diminished", "category": "breath-sound", "label": "Reduced or absent breath sounds", "aliases": ["diminished", "absent", "effusion", "pneumothorax"] },
+
+    { "id": "crackles", "category": "added-sound", "label": "Crackles", "aliases": ["rales", "crepitations", "added", "adventitious"] },
+    { "id": "fine-crackles", "parent": "crackles", "category": "added-sound", "label": "Fine crackles", "aliases": ["velcro"] },
+    { "id": "coarse-crackles", "parent": "crackles", "category": "added-sound", "label": "Coarse crackles", "aliases": [] },
+    { "id": "wheeze", "category": "added-sound", "label": "Wheeze", "aliases": ["wheezing", "added", "adventitious"] },
+    { "id": "rhonchi", "category": "added-sound", "label": "Rhonchi", "aliases": ["rhonchus", "added", "adventitious"] },
+    { "id": "stridor", "category": "added-sound", "label": "Stridor", "aliases": ["added", "adventitious"] },
+    { "id": "pleural-rub", "category": "added-sound", "label": "Pleural friction rub", "aliases": ["pleural rub", "friction rub", "rub", "added", "adventitious"] }
+  ],
+
+  "conditions": {
+    "heart": {
+      "Normal": ["normal-heart-sounds"],
+      "Aortic stenosis": ["ejection-systolic-murmur"],
+      "Aortic regurgitation": ["early-diastolic-murmur"],
+      "Mitral regurgitation": ["holosystolic-murmur"],
+      "Mitral stenosis": ["mid-diastolic-murmur"],
+      "Mitral valve prolapse": ["midsystolic-click", "late-systolic-murmur"],
+      "Aortic stenosis and regurgitation": ["ejection-systolic-murmur", "early-diastolic-murmur"],
+      "Mitral stenosis and regurgitation": ["holosystolic-murmur", "mid-diastolic-murmur"],
+      "Multiple valve disease": ["systolic-murmur", "diastolic-murmur"],
+      "Early systolic murmur": ["early-systolic-murmur"],
+      "Mid systolic murmur": ["ejection-systolic-murmur"],
+      "Holosystolic murmur": ["holosystolic-murmur"],
+      "Late systolic murmur": ["late-systolic-murmur"],
+      "Late diastolic murmur": ["late-diastolic-murmur"],
+      "Third heart sound (S3)": ["s3"],
+      "Fourth heart sound (S4)": ["s4"],
+      "Atrial fibrillation": ["atrial-fibrillation"],
+      "AV block": ["av-block"],
+      "Tachycardia": ["tachycardia"]
+    },
+    "lung": {
+      "Normal": ["vesicular"],
+      "Crackles": ["crackles"],
+      "Fine crackles": ["fine-crackles"],
+      "Coarse crackles": ["coarse-crackles"],
+      "Crackles and wheezes": ["crackles", "wheeze"],
+      "Wheezing": ["wheeze"],
+      "Rhonchi": ["rhonchi"],
+      "Pleural rub": ["pleural-rub"],
+      "Stridor": ["stridor"]
+    },
+    "_lungNormalAtTrachea": ["tracheal"]
+  },
+
+  "lesions": {
+    "_about": "BMD-HS echo lesions -> the murmur each one makes. A patient with several lesions gets all of them (so a multi-valve clip says exactly which murmurs that patient has).",
+    "AS": ["ejection-systolic-murmur"], "AR": ["early-diastolic-murmur"], "MR": ["holosystolic-murmur"], "MS": ["mid-diastolic-murmur"]
+  },
+
   "aliases": {
     "Aortic stenosis": ["AS"], "Aortic regurgitation": ["AR", "aortic insufficiency"], "Mitral stenosis": ["MS"],
     "Mitral regurgitation": ["MR", "mitral insufficiency"], "Mitral valve prolapse": ["MVP", "click"],

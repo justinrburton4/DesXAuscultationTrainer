@@ -84,6 +84,12 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
    - Import `Tc` and `Ll`/`Lr` clips.
    - Write to a **v2-only manifest** (e.g. `v2/clips.json`) with new files in `sounds/`, so v1 and `sounds.json` stay untouched.
    - *Coverage after:* `TRACH` gets real recordings. `RAX`/`LAX` get normals and asthma/COPD wheeze.
+   - **Done 2026-12-01**, except for the diagnosis and age data. `build_v2.py` keeps the true location (`Tc`, `Al`, `Ar`, `Ll`, `Lr`)
+     and patient ID, and reads the per-patient files `ICBHI_Challenge_diagnosis.txt` and
+     `ICBHI_Challenge_demographic_information.txt` if they are anywhere under `New data/ICBHI_final_database/`. **Neither file is
+     there yet** (the official download was blocked by an expired certificate). Once both are added and the build is re-run:
+     clips carry age, sex and diagnosis, children are tagged for child cases, and chest wheeze (asthma, COPD) and crackles (COPD)
+     come in with `spread: diffuse` for P3. Without them, only tracheal clips and chest normals are used, as before.
 2. **Build the rules in v2.** Add P1–P6 and the spread table to `sites.json`. Clips carry `recordedAt`, `diagnosis`
    and `patient`. The readout shows "Recorded at …" and the rule used. Add the "classically posterior" note for basal crackles.
 3. **Clinician review** of: the spread table, boundary nodes (`RAX`, `LAX`), oblique-fissure and lower-border
@@ -97,11 +103,16 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
    - **Done 2026-12-01 (`build_v2.py`), with one surprise:** the files contain only L1, L2, L4, L5, L6 and L8. There is no L3/L7,
      so `RAX`/`LAX` get nothing from HF_Lung. L8 is placed as left mid-axillary **[clinician check]**. Steps 1 (without
      diagnoses, which aren't in `New data/`), 2 (P1, P2, P4, P6) and 6 (BMD-HS) are also done. See ROADMAP R2a.
-5. **RespiratoryDatabase@TR** (CC BY 4.0).
+5. **RespiratoryDatabase@TR** (CC BY 4.0). **Reviewed 2026-12-01, not imported** (see below).
    - Read the paper for the exact positions of the 12 lung channels (the abstract only says upper, middle, lower and
      costophrenic, front and back).
    - COPD severity labels let wheeze and scanty crackles use P3.
    - *Coverage after:* same-patient COPD cases across front and back, plus 4 heart channels.
+   - **What we found in the files:** 42 patients × 12 lung channels and a `Labels.xlsx` with only `COPD0`–`COPD4` per patient.
+     There are no heart channels in this release and no per-sound labels (no crackle, wheeze or normal marks). COPD0 means
+     "at risk", not "normal". P3 needs a known finding and P4 needs a known normal, so no clip qualifies. Channels L6/R6
+     ("anterior lower") and the undefined L4/R4 also have no exact spot. **To use it later:** label findings by listening
+     (a clinician, per channel), and confirm the channel map from Figure 3a of Altan et al. 2017. Mostly useful for the back poster.
 6. **BMD-HS**: confirm the licence with the authors, then import. *Coverage after:* adult valve-disease cases at 4
    heart sites from one patient each.
 7. **KAUH** (CC BY 4.0): one site per patient, but with diagnoses (asthma, COPD, HF, fibrosis, pneumonia, effusion).
@@ -109,6 +120,8 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
 8. **Remaining gaps** (Erb's point, the apices, stridor at the neck): our own recordings with a clinical
    partner, or requests to dataset authors.
 9. **Attributions page** listing every dataset and licence (roadmap D). Needed before any wider release.
+   **Done 2026-12-01:** `v2/attributions.html` (linked from the ⓘ popover), with authors, DOI, license, processing notes and
+   live clip counts from `clips.json`. RespiratoryDatabase@TR is listed as "reviewed, not used yet".
 
 ## 5. Coverage at a glance
 
@@ -120,9 +133,27 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
 | R/L SC | ○ | ◐ | ◐ |
 | R/L UP | ● manikin | ● manikin | ● |
 | RMID / LMID | ● manikin | ● manikin | ● |
-| RAX / LAX | ○ | ◐ | ● |
+| RAX / LAX | ○ | ◐ | ◐ (HF_Lung has no L3/L7) |
 | RBASE / LBASE | ◐ manikin | ◐ | ● / ● if L8 checks out |
 
 *(Lung rows updated 2026-12-01 after the nodes moved to the standard sites; manikin = HLS-CMDS.)*
 | AO PUL TRI MIT | ● | ● | ● adults (BMD-HS) |
 | ERB | ○ | ○ | ○ until we record |
+
+**Status 2026-12-01 (Explore):** every node except `ERB` plays real recordings. `TRACH`, `RSC`/`LSC` and `RAX`/`LAX` have ICBHI
+recordings only: tracheal normals, crackles and wheeze at `TRACH`, and **normals only** at the apices and axillae until the ICBHI
+diagnosis file brings in P3 wheeze and crackles. Case mode: adult cases leave `TRACH`, the apices and the axillae dimmed, and
+child cases leave every lung node dimmed, until the ICBHI demographics file supplies ages.
+
+## 6. Still missing
+
+| Gap | Why | What would close it |
+|-----|-----|---------------------|
+| ICBHI ages, sexes and diagnoses | The two metadata files aren't in `New data/` | Download them from bhichallenge.med.auth.gr into `New data/ICBHI_final_database/` and re-run `build_v2.py`. Code is ready and tested with stand-in data. |
+| Child lung sounds | Only ICBHI has children, and their ages are in the missing file | The same file. HF_Lung, HLS-CMDS and RespDB@TR are adults only. |
+| `ERB` Erb's point | No public dataset records there | Our own recordings (consent, ethics), or ask the BMD-HS or CirCor authors |
+| Focal findings at the apices (`RSC`/`LSC`) | No dataset records above the clavicle | Our own recordings. MSCAD has "apical" sites but is gated and NC-SA. |
+| Adventitious sounds at the axillae beyond P3 | HF_Lung has no L3/L7 files. ICBHI lateral clips give only the side. | Our own recordings at the 4th–5th ICS mid-axillary line |
+| Stridor at the neck | HF_Lung stridor was recorded on the chest | Our own recordings, or a pediatric dataset with neck sites |
+| Usable RespDB@TR clips | No per-sound labels | Clinician labeling by listening (see step 5) |
+| Back of the chest | Front-only poster for now | RespDB@TR and ICBHI `Pl`/`Pr` once the back poster exists |
