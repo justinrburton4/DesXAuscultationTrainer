@@ -1,0 +1,128 @@
+# Data plan: real recordings for every v2 site
+
+How each site on the v2 poster gets real recordings, and the rules for when a recording made somewhere else may
+play at a node. Written 2026-12-01, building on [ROADMAP.md](ROADMAP.md) (R2 sites, D sourcing) and
+[RESOURCES.md](RESOURCES.md). Items marked **[clinician check]** are standard teaching but were not confirmed in a
+source we could read this session.
+
+## 1. Medical accuracy check
+
+What the sources support, and what it changes compared with the first brainstorm.
+
+| Claim | Verdict | Source |
+|-------|---------|--------|
+| Normal breath sounds depend on **location**: tracheal over the trachea; bronchial over the manubrium (and normally the right upper chest); bronchovesicular at the 1st–2nd intercostal spaces anteriorly; vesicular over most of the lung fields | Supported | [Sarkar 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4518345/), [Merck](https://www.merckmanuals.com/professional/pulmonary-disorders/approach-to-the-pulmonary-patient/evaluation-of-the-pulmonary-patient) |
+| "Wheeze is diffuse" | **Corrected.** Diffuse in asthma and COPD, but a **focal wheeze means local obstruction** (tumor, plug, foreign body). How far a sound spreads depends on the **diagnosis**, not only the sound. | Sarkar 2015 |
+| "Crackles are focal" | **Corrected.** Pneumonia: localized. Heart failure: both sides, **posterior bases**. ILD/IPF: bases first, spreading upward. COPD: scanty and diffuse. Bronchiectasis: often both bases. | Sarkar 2015 |
+| Pleural rub is localized | Supported (usually lower lateral **[clinician check]**) | Merck, Sarkar 2015 |
+| Stridor is loudest over the neck and trachea | Supported | Merck, Sarkar 2015 |
+| Horizontal fissure runs from the sternum along the **4th rib** to meet the oblique fissure | Supported | [TeachMeAnatomy](https://teachmeanatomy.info/thorax/organs/lungs/) |
+| Oblique fissure reaches the 6th costal cartilage anteriorly and crosses about the 5th rib at the mid-axillary line; lower lung border at the 6th rib (MCL), 8th (mid-axillary), 10th (posterior) | Standard anatomy, **not verified** this session **[clinician check]** | (StatPearls and Kenhub pages could not be read) |
+| The **lower lobes lie mostly posterior**; from the front, only a small low-lateral strip is lower lobe | Supported in outline | Wikipedia summary (secondary); Sarkar's HF advice agrees |
+| No lung sound is specific to one disease or site, and examiners often disagree | Supported | [StatPearls NBK537253](https://www.ncbi.nlm.nih.gov/books/NBK537253/), [UW physdx](https://depts.washington.edu/physdx/pulmonary/evid1.html) |
+
+What this changes:
+
+1. **How far a recording may spread is set per recording, from its finding and its diagnosis.** A wheeze from an
+   asthma or COPD patient may fill its lobe. A wheeze with no diagnosis may not, because it could be a focal obstruction.
+2. **Normal sounds have zones, not lobes.** The trachea node is tracheal: a trachea recording must not play anywhere
+   else, and a chest recording must not play there. The upper-chest (`UP`, 2nd ICS MCL) nodes sit at the lateral edge
+   of the bronchovesicular zone (1st–2nd ICS, strongest near the sternum), so either normal may play there **[clinician check]**.
+3. **Heart failure and ILD crackles are classically posterior.** The front-only poster can show them only at the base
+   nodes, and the app should say "classically heard best at the back".
+4. **The axilla nodes (`RAX`, `LAX`, 5th ICS mid-axillary line) sit where the fissures meet the side of the chest.**
+   `RAX` is tagged right middle or lower lobe and `LAX` left upper (lingula) or lower lobe: **boundary nodes [clinician check]**.
+   A recording from either lobe may use them. (Replaced `RLAT`/`LLAT` on 2026-12-01, see [LUNG_SITES.md](LUNG_SITES.md).)
+
+## 2. Placement rules
+
+A recording carries: its dataset, where it was really recorded (landmark, side, lobe, or "unknown"), the patient,
+the diagnosis if known, and the finding. It may play at a node under the **first** rule that matches. Whatever rule
+places it, the readout always says where it was really recorded.
+
+| # | Rule | When it applies | Where it may play |
+|---|------|-----------------|-------------------|
+| P1 | **Exact** | Recorded at the node's landmark (same line, within one intercostal space) | That node |
+| P2 | **Nearest in lobe** | Lobe known, finding is focal or the diagnosis is unknown | The nearest node in the same lobe (current v2 behaviour) |
+| P3 | **Diffuse fill** | Lobe known, and the diagnosis makes the finding diffuse: wheeze or rhonchi in asthma/COPD, scanty coarse crackles in COPD | Every node in that lobe, same side |
+| P4 | **Normal zone** | Normal breath sound, side known | Nodes in the same normal-sound zone on that side: vesicular (`SC`, `UP`, `MID`, `AX`, `BASE`), bronchovesicular (`UP`, edge of zone), tracheal (`TRACH`) |
+| P5 | **Coarse location** | Only the side (and front or lateral) is known, as in ICBHI | Only via P3 or P4. Never for focal findings. |
+| P6 | **Stridor** | Stridor | `TRACH` only |
+| — | **Case mode** | Any case | Only recordings of **one patient at several sites** (P1 for every node). No borrowing. |
+
+The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clinician can review and edit it in one place.
+
+## 3. Per-site plan
+
+"Now" = files already in the repo. "Next" = public datasets to add, in order. Lobe and zone are what the rules use.
+
+### Lung
+
+| Node | Lobe / normal zone | Now | Next (rule) | Gap after all public data |
+|------|--------------------|-----|-------------|---------------------------|
+| `TRACH` | Trachea / tracheal | none | **ICBHI `Tc`** (real patients, diagnoses; P1). Stridor: HF_Lung has stridor labels but at chest sites, so not here. | Stridor recorded at the neck |
+| `RSC` `LSC` apex | RUL / LUL, vesicular | none | No dataset records above the clavicle. Normals via P4, asthma/COPD wheeze via P3, from upper-lobe recordings. | Focal apical findings (e.g. upper-lobe pneumonia). MSCAD has "apical" sites but is gated and NC-SA licensed. |
+| `RUP` `LUP` upper chest (2nd ICS MCL) | RUL / LUL, vesicular to bronchovesicular | HLS-CMDS `RUA`/`LUA` (manikin, P1). ICBHI `Ar`/`Al` assigned to a **random** zone (wrong, see step 1) | **HF_Lung L1 / L5** (2nd ICS MCL, P1, same patient); RespiratoryDatabase@TR upper-anterior channels (P1, once positions are confirmed) | Bronchovesicular normals from healthy adults at this exact spot |
+| `RMID` `LMID` mid-chest (4th ICS MCL) | RML / lingula (LUL), vesicular | HLS-CMDS `RMA` / `LMA` (manikin, P1) | HF_Lung L2 (5th ICS right MCL, middle lobe) → `RMID` and L6 (5th ICS left MCL, lingula) → `LMID` (P1, within one ICS). RespDB@TR mid-anterior channels. | Focal right-middle-lobe and lingular pneumonia from real patients |
+| `RAX` axilla (boundary) | RML or RLL / vesicular | none | **HF_Lung L3** (4th ICS right mid-axillary, middle lobe; P1, within one ICS). ICBHI `Lr` via P4/P3 only (height unknown). | none for common findings |
+| `LAX` axilla (boundary) | LUL or LLL / vesicular | none | **HF_Lung L7** (4th ICS left mid-axillary, upper lobe; P1, within one ICS). ICBHI `Ll` via P4/P3. RespDB@TR costophrenic channels if lateral. | Focal left lower-lobe findings recorded laterally |
+| `RBASE` `LBASE` base | RLL / LLL, vesicular | HLS-CMDS `RLA` / `LLA` (manikin, 6th ICS MCL, P2) | **HF_Lung L4** (10th ICS right mid-axillary, lower lobe, P2). HF_Lung L8 is listed as "10th ICS left MCL", likely a typo for mid-axillary: **check the files before using it**. RespDB@TR lower and costophrenic channels. KAUH "anterior lower" with HF or fibrosis diagnoses, via P3. | Heart failure and ILD crackles are classically **posterior**. Show them here with a note, and add back-of-chest sites later. |
+
+### Heart
+
+| Site | Now | Next | Gap |
+|------|-----|------|-----|
+| `AO` `PUL` `TRI` `MIT` | CirCor (children, real, valve sites), HLS-CMDS (manikin) | **BMD-HS**: adults, echo-confirmed AS, AR, MS, MR and multi-valve disease at these 4 sites, 8 recordings per subject (sitting and supine). Licence is unconfirmed: the paper is CC BY-NC-SA and the GitHub repo returned 404, so contact the authors. RespDB@TR has 4 heart channels, from COPD patients. | Adult HCM, VSD, ASD (no open labeled set) |
+| `ERB` | none | No public dataset records at Erb's point. (BMD-HS AR is recorded at the aortic and pulmonic sites, not here, so it doesn't count.) | **Our own recordings** with a clinical partner, with consent and ethics approval, or a request to dataset authors. Until then it stays faded. |
+
+## 4. Work steps, in order
+
+1. **Fix and extend ICBHI (data already in hand).** `build_extra.py` already reads the location field (`Al`/`Ar`
+   in the filename) and drops the others.
+   - Stop the round-robin zone and keep the true location (`Tc`, `Al`, `Ar`, `Ll`, `Lr`) plus the patient ID.
+   - Read the per-patient diagnosis file.
+   - Import `Tc` and `Ll`/`Lr` clips.
+   - Write to a **v2-only manifest** (e.g. `v2/clips.json`) with new files in `sounds/`, so v1 and `sounds.json` stay untouched.
+   - *Coverage after:* `TRACH` gets real recordings. `RAX`/`LAX` get normals and asthma/COPD wheeze.
+2. **Build the rules in v2.** Add P1–P6 and the spread table to `sites.json`. Clips carry `recordedAt`, `diagnosis`
+   and `patient`. The readout shows "Recorded at …" and the rule used. Add the "classically posterior" note for basal crackles.
+3. **Clinician review** of: the spread table, boundary nodes (`RAX`, `LAX`), oblique-fissure and lower-border
+   landmarks, and the zone of each node. Before Explore ships.
+4. **Download HF_Lung_V1** (CC BY 4.0).
+   - Take the multichannel files with an `L1`–`L8` location. The README says files without a location must not be given one.
+   - Group files recorded at the same time into one patient set.
+   - Pick 15 s segments with labeled crackle, wheeze or rhonchi events.
+   - There are no diagnoses, so P1/P2 only.
+   - *Coverage after:* `RUP`/`LUP`, `RMID`/`LMID`, `RAX`/`LAX`, `RBASE` (and `LBASE` if L8 checks out), with same-patient sets for Case mode.
+   - **Done 2026-12-01 (`build_v2.py`), with one surprise:** the files contain only L1, L2, L4, L5, L6 and L8. There is no L3/L7,
+     so `RAX`/`LAX` get nothing from HF_Lung. L8 is placed as left mid-axillary **[clinician check]**. Steps 1 (without
+     diagnoses, which aren't in `New data/`), 2 (P1, P2, P4, P6) and 6 (BMD-HS) are also done. See ROADMAP R2a.
+5. **RespiratoryDatabase@TR** (CC BY 4.0).
+   - Read the paper for the exact positions of the 12 lung channels (the abstract only says upper, middle, lower and
+     costophrenic, front and back).
+   - COPD severity labels let wheeze and scanty crackles use P3.
+   - *Coverage after:* same-patient COPD cases across front and back, plus 4 heart channels.
+6. **BMD-HS**: confirm the licence with the authors, then import. *Coverage after:* adult valve-disease cases at 4
+   heart sites from one patient each.
+7. **KAUH** (CC BY 4.0): one site per patient, but with diagnoses (asthma, COPD, HF, fibrosis, pneumonia, effusion).
+   Explore only, via P2–P4.
+8. **Remaining gaps** (Erb's point, the apices, stridor at the neck): our own recordings with a clinical
+   partner, or requests to dataset authors.
+9. **Attributions page** listing every dataset and licence (roadmap D). Needed before any wider release.
+
+## 5. Coverage at a glance
+
+● real recording at the site · ◐ borrowed by rule (P2–P4) · ○ nothing
+
+| Node | Today | After step 1–2 | After step 4–6 |
+|------|-------|----------------|----------------|
+| TRACH | ○ | ● | ● |
+| R/L SC | ○ | ◐ | ◐ |
+| R/L UP | ● manikin | ● manikin | ● |
+| RMID / LMID | ● manikin | ● manikin | ● |
+| RAX / LAX | ○ | ◐ | ● |
+| RBASE / LBASE | ◐ manikin | ◐ | ● / ● if L8 checks out |
+
+*(Lung rows updated 2026-12-01 after the nodes moved to the standard sites; manikin = HLS-CMDS.)*
+| AO PUL TRI MIT | ● | ● | ● adults (BMD-HS) |
+| ERB | ○ | ○ | ○ until we record |

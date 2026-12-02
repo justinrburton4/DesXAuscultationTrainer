@@ -1,7 +1,7 @@
 # Roadmap: v2
 
-How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **planning**, nothing built yet.
-Last updated 2026-11-30.
+How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1, R2 and a first Case mode (R5) built** (v2 beta at `/v2/`, awaiting phone tests), and **v2 audio is wired to the real recording sites**
+(see "R2a" below); the rest is planned. Last updated 2026-12-01.
 
 ## Decisions so far
 
@@ -38,10 +38,10 @@ are limited to what real multi-site recordings support, and that makes sourcing 
             │ findings · clips (finding+site+source) │
             │ pathologies (site → finding)           │
             └───────┬───────────┬───────────┬────────┘
-                 Explore      Case       Vignette
-                 (R4)         (R5)       (R6)
+            Explore     Quiz      Case       Vignette
+             (R4)       (R4b)     (R5)       (R6)
    R1 one tab / audio ─┐
-   R2 new sites ───────┼─► R3 data model ─► R4 ─► R5 ─► R6
+   R2 new sites ✓ ─────┼─► R3 data model ─► R4 ─► R5 ─► R6
    D  sourcing (critical path, runs alongside) ─┘
 ```
 
@@ -60,17 +60,80 @@ are limited to what real multi-site recordings support, and that makes sourcing 
   account, a domain we control, and store review.
 - **First step:** device spike. iPhone on silent with and without the audio-session fix; Android reading stickers in the page.
 
-## R2. Anterior site set
+## R2. Anterior site set (built in v2, 2026-11-30)
 
-| Group | Sites |
-|-------|-------|
-| Heart (5) | Aortic `AO`, Pulmonic `PUL`, Erb's point `ERB`, Tricuspid `TRI`, Mitral/apex `MIT` |
-| Lung (~11) | Trachea, then left/right pairs: above the clavicles, below the clavicles, mid-chest, two lower pairs along the sides |
+Med students and surgeons asked for sites that match the standard auscultatory areas (F2). v2 now uses them.
+Layout and names live in [`v2/sites.json`](../v2/sites.json), so circles can be moved to match the poster without code changes.
 
-- Exact lung landmarks to be confirmed with testers (based on the stepladder teaching and the mannequin reference).
-- Site positions live in a config file, since circles get moved on the poster.
-- Old codes (`RUSB LUSB LLSB A`) stay as aliases for stickers already out there. `RC`/`LC` are retired.
+Positions (revised 2026-11-30 after tester review; location accuracy matters most):
+- **Heart:** the four classic areas from a standard rib-cage diagram, plus Erb's point. Tricuspid sits directly under
+  Erb's point on the left sternal border, as most sources teach. The axillary mitral site is dropped.
+- **Lung:** 11 nodes, first mapped from the commercial mannequin, then re-placed on 2026-12-01 to the standard teaching
+  sites (see the table below and [LUNG_SITES.md](LUNG_SITES.md)).
+- Each lung node has a **lobe** (from the lobe-region vest reference and standard surface anatomy). A lung recording plays at
+  the **nearest node in the same lobe**, and never across a lobe boundary. The readout says where it was actually recorded.
+  `regionFill: true` in `sites.json` would play it at every node in that lobe instead (not on).
+
+**Placement model (2026-12-01).** All nodes are now placed from one anatomical model in `v2/sites.json` (cm from the sternal
+notch, intercostal-space heights at the sternum, ribs sloping down laterally, midclavicular line 9 cm and anterior axillary
+line 12.8 cm from the midline), checked against the mannequin's measured positions. So nodes labeled with the same rib space
+really line up. Open `v2/?landmarks` to see the ribs, sternum, clavicles and lines drawn over the torso.
+
+| Group | Code (sticker URL `…/v2/#/CODE`) | Landmark | Lobe | Clips today |
+|-------|------|----------|------|-------------|
+| Heart | `AO` Aortic | 2nd ICS, right sternal border | | from v1 `RUSB` |
+| | `PUL` Pulmonic | 2nd ICS, left sternal border | | from v1 `LUSB` |
+| | `ERB` Erb's point | 3rd ICS, left sternal border | | **none yet** |
+| | `TRI` Tricuspid | 4th ICS, left lower sternal border | | from v1 `LLSB` |
+| | `MIT` Mitral (apex) | 5th ICS, midclavicular line | | from v1 `A` |
+| Lung | `TRACH` Trachea | Above the sternal notch | trachea | **none yet** |
+| | `RSC` / `LSC` Apex | Above the clavicle | RUL / LUL | **none yet** |
+| | `RUP` / `LUP` Upper chest | 2nd ICS, midclavicular line | RUL / LUL | v1 `RUA` / `LUA` (exact site) |
+| | `RMID` / `LMID` Mid-chest | 4th ICS, midclavicular line | **RML** / **lingula** (LUL) | v1 `RMA` / `LMA` (exact site) |
+| | `RAX` / `LAX` Axilla | 5th ICS, mid-axillary line | RML or RLL / LUL or LLL (boundary) | **none yet** |
+| | `RBASE` / `LBASE` Base | 6th ICS, just behind the anterior axillary line | RLL / LLL | v1 `RLA` / `LLA` (nearest in lobe) |
+
+**Lung nodes revised 2026-12-01** to match OSCE and clinical teaching ([LUNG_SITES.md](LUNG_SITES.md)): the upper chest
+moved from the 1st to the 2nd ICS, the mid-chest from the 3rd to the 4th ICS so the right middle lobe and lingula each
+have a node, and the lower-side nodes moved out to the axilla. Old codes `RIC LIC RLAT LLAT` are aliases, so existing
+tags still open the nearest new node.
+
+- v1 and `sounds.json` are unchanged. v2 remaps clip sites when it loads, so both versions share one sound library.
+- Old stickers still work in v2: `RUSB LUSB LLSB A` map to the heart sites, and `RUA … LLA` follow the same nearest-node-in-lobe rule.
+  `RC`/`LC` are retired and their 10 clips are not used in v2.
+- Sites with no recordings are faded. Tapping one says so and plays nothing, in line with "no simulated site audio".
+  Filling them (Erb's point, trachea, apices, axillae) is part of D.
+- Lobe assignments for the axilla nodes (boundary of the middle/lingula and lower lobes) and for recordings at the 4th–6th ICS are
+  surface-anatomy calls and should be checked by a clinician.
 - New torso artwork that we draw ourselves. Reference figures are copyrighted.
+
+## R2a. Audio wired to the real recording sites (built 2026-12-01)
+
+v2 no longer reuses v1's `sounds.json`. `build_v2.py` writes `v2/clips.json` and `sounds/v2/` (about 15 MB). Each clip records
+**where it was really recorded**, and the page decides where it may play using DATA_PLAN rules P1, P2, P4 and P6 (written out
+in `sites.json` → `rules`). The "Clips today" column above is replaced by this:
+
+| Site | What plays there now |
+|------|----------------------|
+| `AO` `PUL` `TRI` `MIT` | **BMD-HS adults** (echo-confirmed AS, AR, MR, MS, MVP, AS+AR, MS+MR, multi-valve, normal; 33 patients, each recorded at all four areas in one position), **CirCor children** (12 patients at all four areas, each clip marked murmur *heard* or *not heard* here, and where it's loudest), HLS-CMDS manikin |
+| `ERB` | nothing (no public dataset records there) |
+| `TRACH` | ICBHI tracheal recordings (normal, crackles, wheeze) only. Tracheal clips never play on the chest, and chest clips never play here. |
+| `RUP` `LUP` `RMID` `LMID` | HF_Lung L1/L5/L2/L6 recorded at the spot (P1), manikin (P1), ICBHI normals by side (P4) |
+| `RBASE` `LBASE` | HF_Lung L4/L8 (10th ICS, side) and manikin (6th ICS MCL), nearest in lobe (P2), with "basal crackles are often heard best from the back" |
+| `RSC` `LSC` `RAX` `LAX` | ICBHI normals by side only (P4). HF_Lung has no L3/L7 files, so the axillae have no adventitious sounds yet. |
+
+What changed in use:
+- **Picking a case follows one recorded patient around the chest** (feedback F3). Tap AO, then MIT, and you hear the *same*
+  aortic stenosis patient at both. **New patient** swaps in another person with the same case. If that person wasn't recorded at a
+  site, another patient plays and the readout says so.
+- **No normal stand-in** when the chosen case has no recording at a site (R4): the site is dimmed and says so.
+- The readout stays at v1's level: the label plus a short note ("Recorded from a patient.", "Recorded from a child. Murmur
+  not heard here.", "Different patient."). How a clip was placed is **not shown to users** (per tester feedback, 2026-12-01);
+  it lives in `clips.json`, `sites.json` and these docs.
+- Heart cases are grouped: valve disease (adults), murmurs by timing, extra sounds and rhythm.
+- ICBHI adventitious chest clips were dropped from v2 (their height was made up). v1 is unchanged.
+- **[clinician check]** HF_Lung L8 is listed as "10th ICS left MCL" (below the lung there), so it's placed as the mirror of
+  L4 (left mid-axillary line). The ICBHI diagnosis file isn't in `New data/`, so diffuse fill (P3) isn't used yet.
 
 ## R3. Shared data model
 
@@ -79,35 +142,140 @@ are limited to what real multi-site recordings support, and that makes sourcing 
   added lung sounds (crackles, wheeze, rhonchi, stridor, pleural rub).
 - **Clips:** each tagged with finding(s), site, source, recording patient ID (so clips from the same person
   stay together), sex, and age group.
-- **Pathologies:** for each site, the finding heard there, including "normal for this site". Only built from
-  real recordings of the same patient, or from a clinician-approved set where the sites come from different
-  patients (we need to decide if that's acceptable; see open questions).
+- **Pathologies:** for each site, the finding expected there (`loudest`, `heard`, `normal`, `unknown`), based on
+  clinical knowledge. Cases use the main patient's real recordings, and may fill `normal` sites from other patients or
+  datasets (decided 2026-12-01; see R5).
 
-## R4. Explore mode: needs definition
+## R4. Explore mode (decided 2026-11-30, mostly built in v2)
 
-The goal is free practice: hear what a finding sounds like and where it shows up. Questions to settle:
+v2 already does most of this: a random clip when no case is picked, a chosen case filters every site and dims sites with no
+recording of it, and heart and lung share one view. **Still to do:** search by finding (today it's two grouped dropdowns, and
+many entries are diagnoses, so "systolic murmur" needs a finding tag on each case), a one-tap Normal button, and moving the
+quiz checkbox out to Quiz mode (R4b).
 
-1. **Entry point:** search by finding, pick a site first, or both?
-2. **What a tap plays** once a finding is chosen:
-   (a) that finding wherever we have it at this site, and normal elsewhere (what the app does today);
-   (b) only sites where it's recorded, with the others dimmed;
-   (c) one real patient with that finding, so tapping around shows where it is and isn't.
-3. **Normal comparison:** let users switch between the abnormal and the normal sound at the same site?
-4. **Quiz:** keep the current "hide the answer" toggle, or give the quiz its own mode?
-5. **Context shown:** just the label, or also a short description of what to listen for (timing, pitch, where it radiates)?
-6. **Heart and lung together** in one view, or separate?
+Free practice: hear what a finding sounds like at each site. The answer is always shown.
 
-Option (c) overlaps with case mode, but with the answer shown. That may be a good thing: explore then becomes
-"case mode with the answer visible".
+| Question | Decision |
+|----------|----------|
+| Entry point | **Both, and the finding is optional.** Tapping a sticker with no finding chosen plays a random finding recorded at that site (balanced across findings, like today). Searching or picking a finding filters every site to it. |
+| What a tap plays once a finding is chosen | **Only sites where that finding is recorded play it, and the others are dimmed** with a note saying there's no recording there. Clips at different sites may come from different patients. Explore never fills a gap with a normal sound, because that would suggest the finding is absent there. |
+| Normal comparison | **A one-tap "Normal" button** switches to a normal recording from the same site and back. |
+| Quiz | **Not in Explore.** It moves to its own Quiz mode (R4b). The current "hide the answer" toggle goes away in Explore. |
+| Context shown | **Label only**, as today. Keep the short source notes (e.g. "Recorded from a child"). No "listen for" teaching text for now. |
+| Heart and lung | **One view.** All stickers stay live, as on the poster. Choosing a heart finding dims the lung sites and vice versa. One finding picker with search covers both. |
 
-## R5. Case mode: find the abnormality (F3)
+## R4b. Quiz mode: name the sound (decided 2026-11-30)
 
-Start a case → tap sites in any order → mark the site(s) where it's abnormal and choose the finding →
-reveal with teaching points, a map of each site, and which sites were skipped (and, for lungs, whether left
-and right were compared).
+Tests **recognition**; case mode (R5) tests **localization**, so they don't overlap.
 
-Limited to pathologies where we have real recordings of the same patient at several sites. Today that's mainly
-CirCor (pediatric murmurs, 4 heart sites). Lung coverage depends on D.
+Tap any sticker → hear a recording with the answer hidden → pick the finding from 3–4 choices → get the answer and a running score.
+Distractors should be plausible for that site and kind (heart choices for a heart site). Details such as session length and
+scoring display are still open.
+
+## R5. Case mode: find the abnormality (F3) (planned 2026-12-01)
+
+**Built 2026-12-01 (first version, heart cases).** An Explore / Case switch sits above the diagram. Case data, the
+expected-findings maps and teaching lines are in [`v2/cases.json`](../v2/cases.json) (a draft for clinician review). The
+pool is 45 patients: 33 BMD-HS adults and 12 CirCor children. What's in this version and what isn't:
+- Each site's clip is fixed at case start and saved in the session, so it survives a reload or a sticker opening a new tab.
+- Adult cases fill the six lung sites that have adult normals (upper chest, mid-chest and base, from HF_Lung and the manikin,
+  matched to the patient's sex). The trachea, apices and axillae stay dimmed: their only normals are ICBHI, whose ages are unknown.
+- Child cases have **no lung fills** (no child lung normals yet), so all lung sites are dimmed.
+- Heart sites are never filled from another person. Every case patient is recorded at all four valve areas, and Erb's point
+  stays dimmed.
+- The answer chips are optional. Reveal works without them, so a facilitator can run it as a group discussion. There's no score.
+- Not yet: lung cases, a per-site map drawn on the diagram beyond the loudest-site ring, and clinician sign-off on `cases.json`.
+
+**The picture:** a group of med students around one poster and phone, like a class with a patient. They listen at
+several sites, discuss, and agree on **what the finding is, where it is loudest, and what it means**. The patient must
+behave like a real one: go to the apex, move away, come back, and the apex sounds **exactly the same**. Something only
+audible in some places stays only audible there.
+
+### Flow
+
+1. **Start case.** The app picks a recorded patient. The case name is hidden: the screen shows only "Case 3 · adult" or
+   "Case 3 · child" (age group is fine to show, since a clinician would know it).
+2. **Listen.** Tap stickers in any order, as often as you like. Each site plays the **one clip** fixed for that site
+   when the case started. Tapped sites are ticked on the diagram.
+3. **Answer** (one shared answer, entered after discussion):
+   - **Finding:** pick from a short list (e.g. systolic murmur, diastolic murmur, normal).
+   - **Loudest site:** tap it on the diagram.
+   - **What it means** (adult cases only): pick the lesion (AS, AR, MS, MR, MVP, mixed).
+4. **Reveal:** the answer, and for each site what it is in this patient (murmur heard / not heard / loudest, where
+   the data says), which sites were never listened to, and a short teaching line ("AS: loudest at the aortic area,
+   radiates to the carotids"). **Next case** or **Same case again**.
+
+A facilitator can skip the answer step and just tap **Reveal** after the discussion, so the mode works for a class
+as well as for solo practice. There's no score in the first build.
+
+### Consistency rules (what makes it feel like a real patient)
+
+- At case start, build a **site → clip map** from one patient and keep it for the whole case. Taps never re-roll.
+  (Today Explore picks at random among a patient's clips, and plays a *different* patient where the locked one wasn't
+  recorded. Case mode must do neither.)
+- **A case may draw on several patients and datasets, as long as the result matches how the body works** (decided
+  2026-12-01). Each case has an **expected-findings map**: for every site, what a clinician would expect to hear with
+  this pathology (`loudest`, `heard`, `normal`, or `unknown`). Then, for each site:
+  1. Use the case's main patient if they were recorded there.
+  2. Otherwise, if the map says **normal**, use a normal recording of that site from another patient or dataset. This
+     matches reality: with AS you'd expect normal vesicular breath sounds over the lungs, so any real normal lung recording
+     from that spot is accurate.
+  3. Otherwise (`loudest`, `heard` or `unknown` with no recording) the site is dimmed as "not recorded in this case".
+     It never gets a normal sound where the finding should be audible, because that would teach that it's absent.
+- The filled-in clips are chosen once, at case start, like the rest of the map, so they don't change either.
+- **Keep the virtual patient believable:** fill from the same age group (a child's heart rate and breath sounds differ
+  from an adult's) and, for heart sites, prefer a normal recording with a heart rate close to the main patient's. Two heart
+  sites a few centimetres apart can't have different heart rates in one body. If no close match exists, leave the heart
+  site dimmed rather than fill it. Lung fills don't need this, because breath sounds aren't tied to heart rate.
+- Example, adult AS: `AO` loudest, `PUL` `TRI` `MIT` heard (the same BMD-HS patient, recorded at all four), `ERB` heard
+  (no recording, so dimmed), every lung site normal (filled from HF_Lung, the manikin or ICBHI normals at that spot).
+- The case and its site map are saved in the session (`localStorage`), so an iPhone opening a new tab per sticker
+  resumes the same patient and the same clips.
+- "Same case again" keeps the map. "Next case" picks a different patient, without repeats until the pool runs out.
+
+### Which recordings can be cases (heart first)
+
+| Source | Patients | Answer key for "loudest site" | "What it means" |
+|--------|----------|-------------------------------|-----------------|
+| CirCor (children) | 9 with murmurs (early, mid, holosystolic), 3 normal, all 4 valve sites | **Measured on the patient:** each site labeled murmur heard / not heard, and the loudest site | Timing only. CirCor has no diagnosis, so this step is skipped. |
+| BMD-HS (adults) | 33 (AS, AR, MS, MR, AS+AR, MS+MR, multi-valve, normal, 1 MVP), all 4 valve sites | **Clinical expectation** for the lesion (decided 2026-12-01; see below) | Echo-confirmed lesion |
+| HF_Lung (lungs) | 12 patients, 2–6 sites, some with different findings at different sites | Per-site labels | n/a |
+
+**Lungs come after heart cases.** Most HF_Lung patients are missing several of the 11 nodes, so lung cases would be
+mostly dimmed sites. Revisit once RespiratoryDatabase@TR is in (D).
+
+### Answer key for the BMD-HS adults (decided 2026-12-01)
+
+BMD-HS cases follow **medical knowledge of each lesion and what a clinician would expect to find**. The
+expected-findings map and the answer come from standard teaching, which matches the reference table in
+[FEEDBACK.md](FEEDBACK.md):
+
+| Lesion | Loudest | Also heard / radiation | Expected normal |
+|--------|---------|------------------------|-----------------|
+| Aortic stenosis | `AO` | toward the carotids and apex; often across the precordium | lungs |
+| Aortic regurgitation | `ERB` (valvular) or `AO` (root dilation) | left sternal border | lungs |
+| Mitral regurgitation | `MIT` | toward the axilla | lungs |
+| Mitral stenosis | `MIT` (low-pitched, best in left lateral position) | localized to the apex | lungs |
+| MVP | `MIT` (click, then late systolic murmur) | | lungs |
+| Mixed and multi-valve | each lesion's own site | | lungs |
+
+- The table above is a draft for a clinician to check before it ships. Where teaching varies (for example, whether a
+  murmur counts as "heard" at a given site) the site is marked `unknown`, so it's never filled with a normal sound.
+- The heart sites use the patient's own recordings, so what they hear at each site is real. The map sets the **answer**
+  and decides **fills**. It never changes a real recording.
+- AR is loudest at `ERB`, where nothing is recorded, so the answer can name a site the group can't listen to. The reveal
+  says so ("loudest at Erb's point, not recorded here"). If that gets confusing in testing, grade AR on `AO` or skip it
+  until we have Erb's point recordings.
+- Later: a clinician could mark the loudest site on the 33 × 4 clips, giving a measured key like CirCor's.
+
+### Build steps
+
+1. Expected-findings maps per case (a small data file), draft from the tables above, for a clinician to review.
+2. Case engine: choose the main patient, build and save the site → clip map using the fill rules, dim the rest, never re-roll.
+3. Mode switch (Explore / Case) in the header. Case mode hides the case dropdowns and the label until reveal.
+4. Answer panel and reveal (per-site map, sites never listened to, teaching line).
+5. Teaching lines and finding choices per case, in the same data file.
+6. Phone test with a group: does the same site always sound the same, and does it survive iPhone opening new tabs?
 
 ## R6. Clinical vignettes (F4)
 
@@ -122,12 +290,14 @@ localized crackles/wheezes. We have permission to use every clip we have access 
 available, not licensing. **The case catalog follows the data, not the textbook.** Pathologies without real
 recordings at several sites appear only in Explore, labeled as recorded at one site.
 
-Do first: download BMD-HS, HF_Lung_V1 and RespiratoryDatabase@TR, and build an attributions page.
+The per-site plan, the rules for when a recording may play at a node it wasn't recorded at, and the order of work are in
+[DATA_PLAN.md](DATA_PLAN.md) (2026-12-01). Do first: re-import ICBHI with its true locations (trachea and side of chest
+included), then HF_Lung_V1, RespiratoryDatabase@TR and BMD-HS, and build an attributions page.
 
 ## Open questions
 
-1. Explore mode: the six questions in R4.
-2. Can a case combine sites recorded from **different** patients if a clinician approves it, or must it be one patient?
+1. ~~Explore mode: the six questions in R4.~~ Settled 2026-11-30 (see R4 and R4b).
+2. ~~Can a case combine sites from different patients?~~ Settled 2026-12-01: yes, as long as it matches how the body works (see R5, consistency rules).
 3. Who owns the clinical findings matrix, and who reviews vignettes?
 4. Which pathologies come first?
-5. Exact anterior lung landmarks.
+5. ~~Exact anterior lung landmarks.~~ Settled 2026-11-30: the 11 mannequin nodes (see R2).

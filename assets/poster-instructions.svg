@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Poster instruction block, bottom-left corner. Transparent background, live text.
+  Prints at 3.6 in x 2.7 in. Edit any <text> line in Inkscape, Illustrator, Figma or a text editor.
+  Lines do not wrap automatically, so keep each one near its current length (about 55 characters).
+  Colors: heart #cf3350, lung #2a6fd0, text #16191d (same as the trainer app).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="3.6in" height="2.7in" viewBox="0 0 360 270" role="img" aria-labelledby="t d">
+  <title id="t">How to use this poster</title>
+  <desc id="d">Tap your phone on a dot on the body to hear that site's heart or lung sound.</desc>
+
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#16191d">
+
+    <!-- Heading -->
+    <text x="0" y="24" font-size="20" font-weight="700">How to use this poster</text>
+    <line x1="0" y1="34" x2="360" y2="34" stroke="#16191d" stroke-width="1"/>
+
+    <!-- Step 1 -->
+    <circle cx="9" cy="58" r="9" fill="#16191d"/>
+    <text x="9" y="62" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="26" y="56" font-size="12.5" font-weight="700">Turn on NFC</text>
+    <text x="26" y="71" font-size="11">Check that NFC is on in your phone's settings.</text>
+
+    <!-- Step 2 -->
+    <circle cx="9" cy="98" r="9" fill="#16191d"/>
+    <text x="9" y="102" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="26" y="96" font-size="12.5" font-weight="700">Tap a dot</text>
+    <text x="26" y="111" font-size="11">Touch the back of your phone to a dot on the body.</text>
+
+    <!-- Step 3 -->
+    <circle cx="9" cy="138" r="9" fill="#16191d"/>
+    <text x="9" y="142" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="26" y="136" font-size="12.5" font-weight="700">Listen</text>
+    <text x="26" y="151" font-size="11">The trainer opens and plays the sound for that spot.</text>
+    <text x="26" y="165" font-size="11">If you see a Tap to play button, press it once.</text>
+
+    <!-- Step 4 -->
+    <circle cx="9" cy="188" r="9" fill="#16191d"/>
+    <text x="9" y="192" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="26" y="186" font-size="12.5" font-weight="700">Move on</text>
+    <text x="26" y="201" font-size="11">Tap another dot to hear a different site.</text>
+    <text x="26" y="215" font-size="11">Pick a case or turn on Quiz mode on the page.</text>
+
+    <!-- Color key -->
+    <line x1="0" y1="229" x2="360" y2="229" stroke="#16191d" stroke-width="1"/>
+    <circle cx="8" cy="248" r="6" fill="#cf3350"/>
+    <text x="22" y="252" font-size="11.5">Heart sites</text>
+    <circle cx="118" cy="248" r="6" fill="#2a6fd0"/>
+    <text x="132" y="252" font-size="11.5">Lung sites</text>
+  </g>
+</svg>
