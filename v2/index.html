@@ -54,18 +54,27 @@
   .sex #sexF[aria-pressed="true"] { background:#f5a6c8; }
   .sex svg, .gicon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .gicon { width:16px; height:16px; vertical-align:-3px; margin-right:6px; color:var(--mute); }
-  .controls { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  label { display:grid; gap:6px; font-size:13px; color:var(--mute); }
-  select { font:inherit; font-size:15px; color:var(--ink); height:44px; padding:0 36px 0 12px; border-radius:10px;
-           border:1px solid var(--line); background:var(--surface) no-repeat right 12px center / 12px
-           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238a9099' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-           appearance:none; -webkit-appearance:none; width:100%; min-width:0; text-overflow:ellipsis;
-           transition:border-color .15s var(--ease); }
-  select:hover { border-color:var(--chev); }
-  .chkrow { grid-column:1 / -1; position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:-8px; }
-  .chk { display:flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); font-size:14px; cursor:pointer; }
-  .chk input { width:18px; height:18px; margin:0; accent-color:var(--accent); cursor:pointer; }
-  .info { width:44px; height:44px; padding:0; border:0; background:transparent; color:var(--mute); display:grid; place-items:center; border-radius:50%; margin-right:-10px; }
+  .controls { display:flex; align-items:flex-end; gap:8px; position:relative; }
+  .find { flex:1; min-width:0; position:relative; display:grid; gap:6px; }
+  .find > label { font-size:13px; color:var(--mute); }
+  .find .box { position:relative; }
+  .find input { font:inherit; font-size:15px; color:var(--ink); height:44px; width:100%; padding:0 40px 0 12px; border-radius:10px;
+                border:1px solid var(--line); background:var(--surface); transition:border-color .15s var(--ease); }
+  .find input:hover { border-color:var(--chev); }
+  .find input::placeholder { color:var(--mute); }
+  #findClear { position:absolute; right:0; top:0; width:44px; height:44px; padding:0; border:0; background:transparent; color:var(--mute);
+               display:grid; place-items:center; border-radius:10px; }
+  #findClear svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  #findClear:hover { color:var(--ink); border-color:transparent; }
+  #findList { position:absolute; left:0; right:0; bottom:calc(100% + 4px); max-height:min(46vh,340px); overflow:auto; margin:0; padding:4px 0; list-style:none;
+              background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgb(0 0 0 / .16); z-index:20; }
+  #findList[hidden] { display:none; }
+  #findList .grp { padding:8px 14px 4px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); }
+  #findList [role=option] { display:flex; align-items:baseline; justify-content:space-between; gap:10px; min-height:44px; padding:10px 14px; font-size:15px; cursor:pointer; }
+  #findList [role=option] small { color:var(--mute); font-size:12px; flex:none; }
+  #findList [role=option][aria-selected=true] { background:color-mix(in oklab, var(--accent) 16%, transparent); }
+  #findList .none { padding:12px 14px; color:var(--mute); font-size:14px; }
+  .info { width:44px; height:44px; padding:0; border:0; background:transparent; color:var(--mute); display:grid; place-items:center; border-radius:50%; margin-right:-10px; flex:none; }
   .info:hover { color:var(--ink); border-color:transparent; }
   .info svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
   .info .idot { fill:currentColor; stroke-width:1.6; }
@@ -120,17 +129,26 @@
   .legend { display:flex; justify-content:center; gap:16px; font-size:13px; color:var(--mute); margin-top:8px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
 
-  #now { border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:12px 16px;
-         display:flex; align-items:center; gap:12px; min-height:78px; box-sizing:border-box; }
-  .readout { flex:1; min-width:0; display:grid; gap:2px; }
-  #site { font-size:13px; color:var(--mute); }
-  #now.idle { text-align:center; padding:16px; }
-  #now.idle #site { font-size:20px; font-weight:600; color:var(--ink); letter-spacing:-.01em; }
-  #label { font-size:20px; font-weight:600; letter-spacing:-.01em; text-wrap:balance; }
+  /* The readout card is one fixed size in every state (idle, playing, empty, case): text lines truncate instead of wrapping,
+     and the full text is in the title. Controls are compact; a pseudo-element keeps each one a 44px touch target. */
+  #now { border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:12px 14px 12px 16px;
+         display:flex; align-items:center; gap:12px; height:84px; box-sizing:border-box; overflow:hidden; }
+  /* Row 1: site and note side by side, one line. Row 2: the finding, up to two lines. Together they fill the card exactly. */
+  .readout { flex:1; min-width:84px; display:grid; grid-template-columns:minmax(0,max-content) minmax(0,1fr); column-gap:8px; row-gap:2px; }
+  #site, .note { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; line-height:18px; color:var(--mute); }
+  #site { grid-column:1; grid-row:1; }
+  .note { grid-column:2; grid-row:1; }
+  #label { grid-column:1 / -1; grid-row:2; font-size:17px; line-height:20px; font-weight:600; letter-spacing:-.01em;
+           display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
   #label.hidden { color:var(--mute); font-weight:400; }
   #label:empty, .note:empty { display:none; }
-  .note { color:var(--mute); font-size:13px; text-wrap:pretty; }
-  .actions { display:flex; gap:8px; flex:none; }
+  #now.idle { justify-content:center; text-align:center; }
+  #now.idle .readout { flex:0 1 auto; display:block; }
+  #now.idle #site { display:block; font-size:20px; line-height:26px; font-weight:600; color:var(--ink); letter-spacing:-.01em; }
+  .actions { display:flex; gap:6px; flex:none; }
+  .actions button { position:relative; height:36px; padding:0 12px; font-size:14px; border-radius:9px; }
+  .actions button::after { content:""; position:absolute; inset:-4px -2px; }
+  @media (max-width:520px) { .actions .long { display:none; } .actions { gap:4px; } .actions button { padding:0 9px; font-size:13px; } #now { padding:12px 10px 12px 14px; gap:8px; } }
   .actions:not(:has(button:not([hidden]))) { display:none; }
 
   button { font:inherit; font-size:15px; font-weight:500; height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line);
@@ -139,8 +157,6 @@
   button:hover { border-color:var(--chev); }
   button:active { transform:scale(.96); }
   button[hidden] { display:none; }
-  #reveal { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
-  #reveal:hover { border-color:var(--accent); filter:brightness(1.06); }
 
   .ver { display:block; font-size:11px; letter-spacing:.08em; color:var(--accent); }
   /* NFC session bar (Android Chrome only) and the iPhone sound hint */
@@ -267,8 +283,8 @@
       <div class="note" id="note"></div>
     </div>
     <div class="actions">
-      <button id="reveal" hidden>Reveal</button>
-      <button id="newPt" hidden title="Same case, a different recorded patient">New patient</button>
+      <button id="normalBtn" hidden title="Same site, a normal recording">Normal</button>
+      <button id="newPt" hidden title="Same case, a different recorded patient" aria-label="New patient">New<span class="long"> patient</span></button>
       <button id="stop" hidden>Stop</button>
     </div>
   </div>
@@ -278,22 +294,21 @@
   <section id="casePanel" hidden aria-label="Case"></section>
 
   <div class="controls" id="controls">
-    <label>Heart case
-      <select id="heartCase"></select>
-    </label>
-    <label>Lung case
-      <select id="lungCase"></select>
-    </label>
-    <div class="chkrow">
-      <label class="chk"><input type="checkbox" id="quiz"> Quiz mode (hide the answer)</label>
+    <div class="find">
+      <label for="findIn">Find a sound</label>
+      <div class="box">
+        <input id="findIn" type="text" role="combobox" aria-expanded="false" aria-controls="findList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search: murmur, crackles, S3, aortic stenosis">
+        <button type="button" id="findClear" aria-label="Clear finding" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      </div>
+      <ul id="findList" role="listbox" aria-label="Findings" hidden></ul>
+    </div>
       <button type="button" id="infoBtn" class="info" aria-label="About this trainer" aria-expanded="false" aria-controls="infoTip">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle class="idot" cx="12" cy="7.8" r=".6"/></svg>
       </button>
       <div id="infoTip" role="tooltip" hidden>
-        <p>Practice listening to heart and lung sounds. Tap a spot on the chest to hear a recording from that site, then name what you hear. Pick a case to hear one patient at every site, or tap New patient for a different one. Quiz mode hides the answer until you tap Reveal. Case mode gives you an unnamed patient to examine, like a real exam.</p>
+        <p>Practice listening to heart and lung sounds. Tap a spot on the chest to hear a recording from that site, then name what you hear. Search for a finding such as "systolic murmur" or "crackles" and every site that has one plays it; tap New patient for a different person, or Normal to compare with a normal recording at the same site. Case mode gives you an unnamed patient to examine, like a real exam.</p>
         <p>Recordings come from BMD-HS, CirCor DigiScope, HF_Lung, ICBHI 2017 and HLS-CMDS (a clinical manikin).</p>
       </div>
-    </div>
   </div>
 </main>
 
@@ -360,8 +375,8 @@ let data, current = null, patient = null, sex = '';   // patient: gender locked 
 let lock = { heart: null, lung: null }, PT = {};
 
 // v2/clips.json (build_v2.py): every clip says where it was really recorded, and placeClip decides where it may play.
-Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r => r.json()), fetch('cases.json').then(r => r.json())]).then(([d, cfg, cases]) => {
-  CASES = cases;
+Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r => r.json()), fetch('cases.json').then(r => r.json()), fetch('findings.json').then(r => r.json())]).then(([d, cfg, cases, finds]) => {
+  CASES = cases; FIND = finds;
   SITES = cfg.sites; ALIAS = cfg.aliases; REC = cfg.recordingSites || {}; FILL = !!cfg.regionFill; ANAT = cfg.anatomy;
   for (const n of [...Object.values(SITES), ...Object.values(REC)]) if (n.at) Object.assign(n, place(n.at));
   d.clips = d.clips.flatMap(c => placeClip(c).map(([site, rule]) => ({ ...c, site, rule })));
@@ -371,7 +386,12 @@ Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r
 });
 
 function init() {
-  fill($('heartCase'), 'heart'); fill($('lungCase'), 'lung');
+  buildFind();
+  // Full text on hover. The note is a bonus line: show it whole or not at all, never a clipped "R..".
+  const fitNote = () => { const n = $('note'); n.style.visibility = ''; if (n.scrollWidth > n.clientWidth) n.style.visibility = 'hidden'; };
+  new MutationObserver(() => { for (const id of ['site', 'label', 'note']) $(id).title = $(id).textContent; fitNote(); })
+    .observe($('now'), { childList: true, subtree: true, characterData: true });
+  addEventListener('resize', fitNote);
   for (const [id, { x, y, short }] of Object.entries(SITES)) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'site ' + KIND(id)); g.dataset.site = id;
@@ -386,8 +406,6 @@ function init() {
     $('sites').appendChild(g);
   }
   if (new URLSearchParams(location.search).has('landmarks')) drawLandmarks();
-  $('heartCase').onchange = () => { rollPatient(); rollLock('heart'); markCoverage(); saveSession(); };
-  $('lungCase').onchange = () => { rollPatient(); rollLock('lung'); markCoverage(); saveSession(); };
   $('newPt').onclick = () => { if (!current) return; rollLock(KIND(current.site)); saveSession(); tap(current.site); };
   document.querySelectorAll('.sex button').forEach(b => b.onclick = () => {
     sex = sex === b.dataset.sex ? '' : b.dataset.sex;     // tap the active one again to clear
@@ -405,8 +423,7 @@ function init() {
   setupNfc();
   $('iosHint').hidden = !IOS;
   $('stop').onclick = stop;
-  $('reveal').onclick = () => { current.revealed = true; render(); };
-  $('quiz').onchange = () => { saveSession(); if (current) { current.revealed = false; render(); } };
+  $('normalBtn').onclick = () => { if (!current) return; tap(current.site, current.clip.condition === 'Normal' ? { abnormal: true } : { normal: true }); };
   $('unlockBtn').onclick = () => { $('unlock').classList.remove('show'); ensureAudio(); route(); };
   // Info popover: hover or focus on desktop, tap to toggle on touch, Escape or an outside tap closes it.
   const ib = $('infoBtn'), it = $('infoTip'), setInfo = on => { it.hidden = !on; ib.setAttribute('aria-expanded', on); };
@@ -460,28 +477,63 @@ function showTip(g, id) {
 }
 function hideTip() { $('tip').classList.remove('show'); }
 
-// Case menu: Normal first, then grouped. A condition goes in the first group that any of its clips fits.
-const GROUPS = {
-  heart: [['Valve disease (adult patients)', c => c.src === 'bmdhs'], ['Murmurs by timing', c => /murmur/i.test(c.condition)],
-          ['Extra sounds and rhythm', () => true]],
-  lung: [['Added sounds', () => true]],
-};
-function fill(sel, kind) {
-  const all = data.clips.filter(c => c.kind === kind), conds = [...new Set(all.map(c => c.condition))].filter(c => c !== 'Normal');
-  const opt = c => `<option>${c}</option>`, used = new Set();
-  sel.innerHTML = '<option value="">Random</option>' + opt('Normal') + GROUPS[kind].map(([name, test]) => {
-    const mine = conds.filter(c => !used.has(c) && all.some(x => x.condition === c && test(x)));
-    mine.forEach(c => used.add(c));
-    return mine.length ? `<optgroup label="${name}">${mine.map(opt).join('')}</optgroup>` : '';
-  }).join('');
+// ---- Explore: search for a finding (docs/ROADMAP.md R4) ----
+// One picker for heart and lung. A finding ("Systolic murmur") covers every recorded condition that has it, a specific
+// condition ("Aortic stenosis") covers one. sel is the choice: only its recordings play, and the other kind's sites dim.
+let FIND = null, sel = null, ENTRIES = [], shown = [], act = -1, typed = false;
+const wantOf = kind => sel && sel.kind === kind ? sel.conds : null;
+function buildFind() {
+  const have = k => [...new Set(data.clips.filter(c => c.kind === k).map(c => c.condition))].sort();
+  for (const k of ['heart', 'lung']) {
+    const h = new Set(have(k)), K = k === 'heart' ? 'Heart' : 'Lung';
+    for (const f of FIND.findings.filter(f => f.kind === k)) {
+      const conds = f.conditions.filter(c => h.has(c));
+      if (conds.length) ENTRIES.push({ id: k + '|' + f.label, kind: k, label: f.label, conds, group: K + ' findings', words: [f.label, K, ...(f.aliases || [])] });
+    }
+    for (const c of have(k)) if (c !== 'Normal' && !ENTRIES.some(e => e.kind === k && e.label === c))
+      ENTRIES.push({ id: k + '|' + c, kind: k, label: c, conds: [c], group: K + ': specific', words: [c, K, ...(FIND.aliases[c] || [])] });
+  }
+  const inp = $('findIn'), list = $('findList');
+  const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', on); if (!on) { act = -1; inp.removeAttribute('aria-activedescendant'); } };
+  const paint = () => {
+    const q = typed ? inp.value.trim().toLowerCase() : '';
+    shown = ENTRIES.filter(e => !q || e.words.some(w => w.toLowerCase().includes(q)));
+    let g = '';
+    list.innerHTML = shown.length ? shown.map((e, i) => (e.group !== g ? `<li class="grp" role="presentation">${g = e.group}</li>` : '') +
+      `<li role="option" id="fo${i}" data-i="${i}" aria-selected="${i === act}">${esc(e.label)}</li>`).join('') : '<li class="none" role="presentation">No match. Try "murmur", "crackles" or "S3".</li>';
+  };
+  const move = d => {
+    if (!shown.length) return; act = (act + d + shown.length) % shown.length; paint();
+    const o = $('fo' + act); inp.setAttribute('aria-activedescendant', 'fo' + act); if (o) o.scrollIntoView({ block: 'nearest' });
+  };
+  const choose = e => { setSel(e); open(false); typed = false; stop(); current = null; resetReadout();
+    rollPatient(); rollLock('heart'); rollLock('lung'); markCoverage(); saveSession(); };
+  const reopen = () => { act = -1; paint(); open(true); };
+  inp.addEventListener('focus', () => { typed = false; inp.select(); reopen(); });
+  inp.addEventListener('click', () => { if (list.hidden) { typed = false; reopen(); } });
+  inp.addEventListener('input', () => { typed = true; reopen(); $('findClear').hidden = !inp.value; });
+  inp.addEventListener('blur', () => { open(false); typed = false; syncFind(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) reopen(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (list.hidden) reopen(); move(-1); }
+    else if (e.key === 'Enter') {
+      const hit = shown[act >= 0 ? act : (typed && shown.length ? 0 : -1)];
+      if (hit) { e.preventDefault(); choose(hit); inp.blur(); }
+    }
+    else if (e.key === 'Escape' && !list.hidden) { e.stopPropagation(); open(false); typed = false; syncFind(); }
+  });
+  list.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the field while choosing
+  list.addEventListener('click', e => { const o = e.target.closest('[data-i]'); if (o) { choose(shown[+o.dataset.i]); inp.blur(); } });
+  $('findClear').addEventListener('click', () => choose(null));
 }
-const caseOf = kind => $(kind === 'heart' ? 'heartCase' : 'lungCase').value;
+function setSel(e) { sel = e; syncFind(); }
+function syncFind() { $('findIn').value = sel ? sel.label : ''; $('findClear').hidden = !sel; }
 
 // Pick a recorded patient for the chosen case: someone recorded with it at two or more sites, of the chosen sex.
 function rollLock(kind) {
-  const want = caseOf(kind), was = lock[kind];
-  const pts = want ? [...new Set(data.clips.filter(c => c.kind === kind && c.condition === want && c.patient &&
-    PT[c.patient + '|' + want].size > 1 && (!sex || !c.gender || c.gender === sex)).map(c => c.patient))] : [];
+  const want = wantOf(kind), was = lock[kind];
+  const pts = want ? [...new Set(data.clips.filter(c => c.kind === kind && want.includes(c.condition) && c.patient &&
+    PT[c.patient + '|' + c.condition].size > 1 && (!sex || !c.gender || c.gender === sex)).map(c => c.patient))] : [];
   const fresh = pts.filter(p => p !== was);
   lock[kind] = pts.length ? pick(fresh.length ? fresh : pts) : null;
 }
@@ -491,13 +543,13 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 // Gender is fixed per patient: chosen explicitly, or rolled once and kept until the case/patient setting changes.
 function rollPatient() { patient = sex || pick(['F', 'M']); }
 
-// Dim sites with no recordings at all yet, or none of the selected case (tapping one of those gives a normal sound).
+// Dim sites with no recordings at all yet, or none of the selected finding (tapping one of those plays nothing).
 // Case mode: dim sites with nothing in this case's map, tick the ones listened to, and ring the loudest after reveal.
 function markCoverage() {
   const inCase = mode === 'case' && kase, pk = inCase && picking();
   document.querySelector('.map').classList.toggle('picking', !!pk);
   document.querySelectorAll('.site').forEach(g => {
-    const id = g.dataset.site, kind = KIND(id), want = caseOf(kind);
+    const id = g.dataset.site, kind = KIND(id), want = wantOf(kind);
     let ring = g.querySelector('.pickring');
     if (!ring) {
       const d = g.querySelector('.dot');
@@ -516,7 +568,7 @@ function markCoverage() {
     g.classList.toggle('other', !!(pk && !own));
     if (inCase) return g.classList.toggle('none', !kase.map[id]);
     const fits = c => c.site === id && (!sex || !c.gender || c.gender === sex);
-    g.classList.toggle('none', !data.clips.some(c => fits(c) && (!want || c.condition === want)));
+    g.classList.toggle('none', !!(sel && sel.kind !== kind) || !data.clips.some(c => fits(c) && (!want || want.includes(c.condition))));
   });
 }
 
@@ -525,23 +577,32 @@ function markCoverage() {
 const prefer = a => { const mine = a.filter(c => !c.gender || c.gender === patient); return pick(mine.length ? mine : a); };
 
 // The one function the real NFC version also calls: site code in, sound out.
-function tap(site) {
+function tap(site, opt = {}) {
   if (mode === 'case' && kase) return tapCase(site);
-  const kind = KIND(site), want = caseOf(kind);
+  const kind = KIND(site), want = wantOf(kind);
+  if (sel && sel.kind !== kind) return empty(site, null, false, true);   // the picked finding is the other kind: this site is dimmed
   const pool = data.clips.filter(c => c.kind === kind && c.site === site && (!sex || !c.gender || c.gender === sex));
   if (!pool.length) return empty(site);
+  if (opt.normal) {   // the Normal button: a normal recording from this same site
+    const n = pool.filter(c => c.condition === 'Normal');
+    return n.length ? play(site, prefer(n), '') : undefined;
+  }
   let clip, note = '';
   if (!want) {
     // Balanced: every condition recorded at this site is equally likely, regardless of how many clips it has.
-    const conds = [...new Set(pool.map(c => c.condition))];
-    const cond = pick(conds);
-    clip = prefer(pool.filter(c => c.condition === cond));
+    const abn = opt.abnormal ? pool.filter(c => c.condition !== 'Normal') : pool, from = abn.length ? abn : pool;
+    const cond = pick([...new Set(from.map(c => c.condition))]);
+    clip = prefer(from.filter(c => c.condition === cond));
   } else {
-    // Only a real recording of the chosen case plays. No normal stand-in: that would suggest the finding is absent here.
-    const hit = pool.filter(c => c.condition === want);
-    if (!hit.length) return empty(site, want);
+    // Only a real recording of the chosen finding plays. No normal stand-in: that would suggest the finding is absent here.
+    const hit = pool.filter(c => want.includes(c.condition));
+    if (!hit.length) return empty(site, sel.label);
     const mine = hit.filter(c => c.patient && c.patient === lock[kind]);
-    clip = mine.length ? pick(mine) : prefer(hit);
+    if (mine.length) clip = pick(mine);
+    else {   // balanced across the conditions in this finding, like the no-finding case
+      const cond = pick([...new Set(hit.map(c => c.condition))]);
+      clip = prefer(hit.filter(c => c.condition === cond));
+    }
     if (lock[kind] && !mine.length) note = 'Different patient.';
   }
   play(site, clip, note);
@@ -559,35 +620,35 @@ function play(site, clip, note) {
       $('unlock').classList.toggle('show', actx.state !== 'running');   // blocked until a tap (e.g. opened from an NFC tag)
     }).catch(() => $('unlock').classList.add('show'));
   } catch (e) { $('unlock').classList.add('show'); }
-  current = { site, clip, note, revealed: false };
+  current = { site, clip, note };
   document.querySelectorAll('.site').forEach(g => g.classList.toggle('active', g.dataset.site === site));
   render();
 }
 
 // A site we have no real recording for yet (e.g. Erb's point, trachea). Nothing plays: no stand-in sound from another site.
-function empty(site, want, inCase) {
+function empty(site, want, inCase, other) {
   stop();
   current = null;
   document.querySelectorAll('.site').forEach(g => g.classList.toggle('active', g.dataset.site === site));
   $('now').classList.remove('idle');
   $('site').textContent = SITES[site].name + ' (' + site + ')';
   $('label').classList.add('hidden');
-  $('label').textContent = inCase ? 'Not recorded in this case' : want ? `No "${want}" recording here` : 'No recordings here yet';
-  $('note').textContent = inCase ? "Nothing plays here. That doesn't mean it sounds normal." : sex ? 'None for this patient sex.' : '';
-  $('reveal').hidden = true; $('newPt').hidden = true;
+  $('label').textContent = inCase ? 'Not recorded in this case' : other ? `Showing "${sel.label}" only` : want ? `No "${want}" recording here` : 'No recordings here yet';
+  $('note').textContent = inCase ? "Nothing plays here. That doesn't mean it sounds normal." : other ? `Clear the search to hear ${KIND(site)} sounds here.` : sex ? 'None for this patient sex.' : '';
+  $('normalBtn').hidden = true; $('newPt').hidden = true;
 }
 
 // Short source note, v1 style. How a clip was placed stays in sites.json and the docs, not on screen.
 function whoWhere(c) {
   if (c.src === 'circor') return 'Recorded from a child.' + (c.heard === false ? ' Murmur not heard here.' : c.loudest ? ' Loudest here.' : '');
-  return c.src === 'hls' ? '' : 'Recorded from a patient.';
+  return '';
 }
 
 const gIcon = g => !g ? '' : `<svg class="gicon" viewBox="0 0 24 24" role="img" aria-label="${g === 'M' ? 'Male' : 'Female'} patient">` +
   (g === 'M' ? '<circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3M15 3h6v6"/>' : '<circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/>') + '</svg>';
 
 function render() {
-  const { site, clip, note, revealed } = current;
+  const { site, clip, note } = current;
   $('now').classList.remove('idle');
   if (mode === 'case' && kase) {
     // Nothing about the finding shows until the group reveals. The icon is the case patient's, even on a filled site.
@@ -596,17 +657,22 @@ function render() {
     $('label').classList.toggle('hidden', !rv);
     $('label').textContent = rv ? clip.condition : 'Listen and discuss';
     $('note').textContent = rv && e.own ? whoWhere(clip) : '';   // a filled-in normal site just plays as normal, no source note
-    $('reveal').hidden = true; $('newPt').hidden = true; $('stop').hidden = false;
+    $('normalBtn').hidden = true; $('newPt').hidden = true; $('stop').hidden = false;
     return;
   }
-  const hide = $('quiz').checked && !revealed;
   $('site').innerHTML = gIcon(clip.gender) + SITES[site].name + ' (' + site + ')';
-  $('label').classList.toggle('hidden', hide);
-  $('label').textContent = hide ? 'Sound hidden' : clip.condition;
-  $('note').textContent = hide ? '' : [note, whoWhere(clip)].filter(Boolean).join(' ');
-  $('reveal').hidden = !hide; $('stop').hidden = false;
-  const kind = KIND(site);
-  $('newPt').hidden = !(caseOf(kind) && lock[kind]);
+  $('label').classList.remove('hidden');
+  $('label').textContent = clip.condition;
+  $('note').textContent = [note, whoWhere(clip)].filter(Boolean).join(' ');
+  $('stop').hidden = false;
+  const kind = KIND(site), isNormal = clip.condition === 'Normal';
+  $('newPt').hidden = !(wantOf(kind) && lock[kind]);
+  // Normal button: this site's normal recording and back. Hidden when the chosen finding is itself normal or the site has none.
+  const hasNormal = data.clips.some(c => c.kind === kind && c.site === site && c.condition === 'Normal' && (!sex || !c.gender || c.gender === sex));
+  $('normalBtn').hidden = !hasNormal || !!(sel && sel.conds.every(c => c === 'Normal'));
+  $('normalBtn').textContent = isNormal ? 'Back' : 'Normal';   // short on purpose: the card is a fixed size
+  $('normalBtn').title = isNormal ? (sel ? 'Back to ' + sel.label.toLowerCase() : 'Back to an abnormal sound') : 'Same site, a normal recording';
+  $('normalBtn').setAttribute('aria-label', $('normalBtn').title);
 }
 
 addEventListener('pagehide', () => stopSource());
@@ -710,7 +776,7 @@ function resetReadout() {
   $('now').classList.add('idle');
   $('site').textContent = mode === 'case' ? 'Tap a site to examine this patient' : 'Tap a site to listen';
   $('label').textContent = ''; $('note').textContent = '';
-  $('reveal').hidden = true; $('newPt').hidden = true; $('stop').hidden = true;
+  $('normalBtn').hidden = true; $('newPt').hidden = true; $('stop').hidden = true;
 }
 
 // Switch modes from the buttons. applyMode only redraws, for when the mode comes from a saved session.
@@ -851,22 +917,20 @@ function wireCasePanel() {
 // rolled patient in localStorage so the new tab carries on with the same case instead of starting over.
 const SKEY = 'auscTrain.v2.session', STALE_MS = 2 * 60 * 60 * 1000;
 function saveSession() {
-  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), heart: $('heartCase').value, lung: $('lungCase').value,
-    quiz: $('quiz').checked, sex, patient, lock, mode, kase, seen })); } catch (e) {}
+  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sel: sel && sel.id, sex, patient, lock, mode, kase, seen })); } catch (e) {}
 }
 function loadSession() {
   try {
     const s = JSON.parse(localStorage.getItem(SKEY) || 'null');
     if (!s || Date.now() - s.t > STALE_MS) return false;
-    const setSel = (el, v) => { if ([...el.options].some(o => o.value === v)) el.value = v; };
-    setSel($('heartCase'), s.heart); setSel($('lungCase'), s.lung);
-    $('quiz').checked = !!s.quiz;
+    const ids = [s.sel, s.heart && 'heart|' + s.heart, s.lung && 'lung|' + s.lung];   // older sessions saved two dropdown values
+    setSel(ENTRIES.find(e => ids.includes(e.id)) || null);
     sex = s.sex === 'M' || s.sex === 'F' ? s.sex : '';
     document.querySelectorAll('.sex button').forEach(x => x.setAttribute('aria-pressed', x.dataset.sex === sex));
     patient = sex || (s.patient === 'M' || s.patient === 'F' ? s.patient : null);
     for (const k of ['heart', 'lung']) {   // keep the same recorded patient across tabs while it still fits the case
-      const p = s.lock && s.lock[k], want = caseOf(k);
-      lock[k] = p && want && PT[p + '|' + want] ? p : null;
+      const p = s.lock && s.lock[k], want = wantOf(k);
+      lock[k] = p && want && want.some(w => PT[p + '|' + w]) ? p : null;
       if (!lock[k]) rollLock(k);
     }
     // The case and its fixed site -> clip map carry over, so a sticker opening a new tab examines the same patient.

@@ -1,0 +1,30 @@
+{
+  "_about": "Explore search (docs/ROADMAP.md R4). Each finding groups recorded conditions by what you hear, so 'systolic murmur' finds every condition that has one. Conditions with no finding group stay searchable by their own name. 'aliases' are extra search words. DRAFT: a clinician should check the groupings (e.g. which mixed lesions count as having each murmur).",
+  "findings": [
+    { "kind": "heart", "label": "Systolic murmur", "aliases": ["murmur", "systolic"],
+      "conditions": ["Aortic stenosis", "Mitral regurgitation", "Mitral valve prolapse", "Aortic stenosis and regurgitation",
+                     "Mitral stenosis and regurgitation", "Multiple valve disease", "Early systolic murmur", "Mid systolic murmur",
+                     "Late systolic murmur", "Holosystolic murmur"] },
+    { "kind": "heart", "label": "Diastolic murmur", "aliases": ["murmur", "diastolic"],
+      "conditions": ["Aortic regurgitation", "Mitral stenosis", "Aortic stenosis and regurgitation", "Mitral stenosis and regurgitation",
+                     "Multiple valve disease", "Late diastolic murmur"] },
+    { "kind": "heart", "label": "Extra heart sound", "aliases": ["gallop", "click"],
+      "conditions": ["Third heart sound (S3)", "Fourth heart sound (S4)"] },
+    { "kind": "heart", "label": "Abnormal rhythm", "aliases": ["arrhythmia", "irregular", "fast"],
+      "conditions": ["Atrial fibrillation", "AV block", "Tachycardia"] },
+    { "kind": "heart", "label": "Normal heart sounds", "aliases": ["normal", "S1 S2"], "conditions": ["Normal"] },
+    { "kind": "lung", "label": "Crackles", "aliases": ["rales", "crepitations"],
+      "conditions": ["Crackles", "Fine crackles", "Coarse crackles", "Crackles and wheezes"] },
+    { "kind": "lung", "label": "Wheeze", "aliases": ["wheezing"], "conditions": ["Wheezing", "Crackles and wheezes"] },
+    { "kind": "lung", "label": "Added lung sounds", "aliases": ["adventitious", "abnormal"],
+      "conditions": ["Crackles", "Fine crackles", "Coarse crackles", "Crackles and wheezes", "Wheezing", "Rhonchi", "Pleural rub"] },
+    { "kind": "lung", "label": "Normal breath sounds", "aliases": ["normal", "vesicular"], "conditions": ["Normal"] }
+  ],
+  "aliases": {
+    "Aortic stenosis": ["AS"], "Aortic regurgitation": ["AR", "aortic insufficiency"], "Mitral stenosis": ["MS"],
+    "Mitral regurgitation": ["MR", "mitral insufficiency"], "Mitral valve prolapse": ["MVP", "click"],
+    "Third heart sound (S3)": ["S3", "gallop"], "Fourth heart sound (S4)": ["S4", "gallop"],
+    "Atrial fibrillation": ["AF", "afib"], "AV block": ["heart block"], "Rhonchi": ["rhonchus"],
+    "Pleural rub": ["friction rub"]
+  }
+}

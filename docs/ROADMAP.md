@@ -153,6 +153,12 @@ recording of it, and heart and lung share one view. **Still to do:** search by f
 many entries are diagnoses, so "systolic murmur" needs a finding tag on each case), a one-tap Normal button, and moving the
 quiz checkbox out to Quiz mode (R4b).
 
+**Built 2026-12-01 (not yet checked in a browser or on a phone).** One "Find a sound" search box replaces the two dropdowns.
+[`v2/findings.json`](../v2/findings.json) groups conditions into findings (systolic murmur, crackles, …) with search aliases
+(AS, S3, rales, …); each specific condition is also searchable. Choosing a finding plays only matching recordings, a heart finding
+dims the lung sites and vice versa, and New patient still follows one person. A **Normal** button swaps to a normal recording at the
+same site and back. The quiz checkbox and Reveal button are gone from Explore. The groupings are a draft for clinician review.
+
 Free practice: hear what a finding sounds like at each site. The answer is always shown.
 
 | Question | Decision |
