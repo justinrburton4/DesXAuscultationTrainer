@@ -94,6 +94,9 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
    - Pick 15 s segments with labeled crackle, wheeze or rhonchi events.
    - There are no diagnoses, so P1/P2 only.
    - *Coverage after:* `RUP`/`LUP`, `RMID`/`LMID`, `RAX`/`LAX`, `RBASE` (and `LBASE` if L8 checks out), with same-patient sets for Case mode.
+   - **Done 2026-12-01 (`build_v2.py`), with one surprise:** the files contain only L1, L2, L4, L5, L6 and L8. There is no L3/L7,
+     so `RAX`/`LAX` get nothing from HF_Lung. L8 is placed as left mid-axillary **[clinician check]**. Steps 1 (without
+     diagnoses, which aren't in `New data/`), 2 (P1, P2, P4, P6) and 6 (BMD-HS) are also done. See ROADMAP R2a.
 5. **RespiratoryDatabase@TR** (CC BY 4.0).
    - Read the paper for the exact positions of the 12 lung channels (the abstract only says upper, middle, lower and
      costophrenic, front and back).

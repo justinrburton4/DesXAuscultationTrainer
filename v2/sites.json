@@ -1,5 +1,5 @@
 {
- "_about": "v2 anterior site layout (roadmap R2). Every node is placed from ONE anatomical model ('anatomy'), so nodes at the same intercostal space line up. Node 'at' is in cm from the sternal notch: x is distance from the midline (negative = patient's right, the viewer's left), and either 'ics' (the intercostal space; its height at that x comes from the rib model) or 'y' (cm below the notch, negative = above). The page converts cm to diagram units with 'unitsPerCm'. Open v2/?landmarks to draw the ribs, sternum, clavicles and lines over the torso for review. Which nodes: the heart areas of the standard rib-cage diagram plus Erb's point; 11 lung nodes placed per docs/LUNG_SITES.md (revised 2026-12-01 from the reference mannequin's layout): trachea, apices, upper chest (2nd ICS MCL), mid-chest (4th ICS MCL: right middle lobe and lingula), axillae (5th ICS mid-axillary line, drawn at 15 cm because the MAL is the outline's edge in a front view) and bases (6th ICS anterior axillary line). 'regions' are the lung lobes under a node (two = boundary node). 'aliases' map old v1 heart/sticker codes and renamed v2 lung codes (RIC, LIC, RLAT, LLAT) to a site (null = retired), so old tags keep working. 'recordingSites' are where lung clips were recorded: a clip plays at the nearest node that shares its lobe; with 'regionFill' true, at every such node.",
+ "_about": "v2 anterior site layout (roadmap R2). Every node is placed from ONE anatomical model ('anatomy'), so nodes at the same intercostal space line up. Node 'at' is in cm from the sternal notch: x is distance from the midline (negative = patient's right, the viewer's left), and either 'ics' (the intercostal space; its height at that x comes from the rib model) or 'y' (cm below the notch, negative = above). The page converts cm to diagram units with 'unitsPerCm'. Open v2/?landmarks to draw the ribs, sternum, clavicles and lines over the torso for review. Which nodes: the heart areas of the standard rib-cage diagram plus Erb's point; 11 lung nodes placed per docs/LUNG_SITES.md (revised 2026-12-01 from the reference mannequin's layout): trachea, apices, upper chest (2nd ICS MCL), mid-chest (4th ICS MCL: right middle lobe and lingula), axillae (5th ICS mid-axillary line, drawn at 15 cm because the MAL is the outline's edge in a front view) and bases (6th ICS anterior axillary line). 'regions' are the lung lobes under a node (two = boundary node). 'aliases' map old v1 heart/sticker codes and renamed v2 lung codes (RIC, LIC, RLAT, LLAT) to a site (null = retired), so old tags keep working. 'recordingSites' are where lung clips were recorded: a clip plays at the nearest node that shares its lobe; with 'regionFill' true, at every such node. 'zone' is the normal breath-sound zone and 'aspect' front (anterior) or side (lateral); both are used by the placement rules in 'rules'. Clips and where they were recorded come from v2/clips.json (built by build_v2.py).",
  "sites": {
   "AO": {
    "kind": "heart",
@@ -62,7 +62,8 @@
    },
    "regions": [
     "TRACHEA"
-   ]
+   ],
+   "zone": "tracheal"
   },
   "RSC": {
    "kind": "lung",
@@ -75,7 +76,9 @@
    },
    "regions": [
     "RUL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "LSC": {
    "kind": "lung",
@@ -88,7 +91,9 @@
    },
    "regions": [
     "LUL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "RUP": {
    "kind": "lung",
@@ -101,7 +106,9 @@
    },
    "regions": [
     "RUL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "LUP": {
    "kind": "lung",
@@ -114,7 +121,9 @@
    },
    "regions": [
     "LUL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "RMID": {
    "kind": "lung",
@@ -127,7 +136,9 @@
    },
    "regions": [
     "RML"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "LMID": {
    "kind": "lung",
@@ -140,7 +151,9 @@
    },
    "regions": [
     "LUL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "anterior"
   },
   "RAX": {
    "kind": "lung",
@@ -154,7 +167,9 @@
    "regions": [
     "RML",
     "RLL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "lateral"
   },
   "LAX": {
    "kind": "lung",
@@ -168,7 +183,9 @@
    "regions": [
     "LUL",
     "LLL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "lateral"
   },
   "RBASE": {
    "kind": "lung",
@@ -181,7 +198,9 @@
    },
    "regions": [
     "RLL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "lateral"
   },
   "LBASE": {
    "kind": "lung",
@@ -194,7 +213,9 @@
    },
    "regions": [
     "LLL"
-   ]
+   ],
+   "zone": "vesicular",
+   "aspect": "lateral"
   }
  },
  "aliases": {
@@ -218,7 +239,8 @@
    "regions": [
     "RUL"
    ],
-   "landmark": "2nd intercostal space, midclavicular line"
+   "landmark": "2nd intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
   },
   "LUA": {
    "at": {
@@ -228,7 +250,8 @@
    "regions": [
     "LUL"
    ],
-   "landmark": "2nd intercostal space, midclavicular line"
+   "landmark": "2nd intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
   },
   "RMA": {
    "at": {
@@ -238,7 +261,8 @@
    "regions": [
     "RML"
    ],
-   "landmark": "4th intercostal space, midclavicular line"
+   "landmark": "4th intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
   },
   "LMA": {
    "at": {
@@ -248,7 +272,8 @@
    "regions": [
     "LUL"
    ],
-   "landmark": "4th intercostal space, midclavicular line"
+   "landmark": "4th intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
   },
   "RLA": {
    "at": {
@@ -259,7 +284,8 @@
     "RML",
     "RLL"
    ],
-   "landmark": "6th intercostal space, midclavicular line"
+   "landmark": "6th intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
   },
   "LLA": {
    "at": {
@@ -270,7 +296,110 @@
     "LUL",
     "LLL"
    ],
-   "landmark": "6th intercostal space, midclavicular line"
+   "landmark": "6th intercostal space, midclavicular line",
+   "src": "HLS-CMDS manikin"
+  },
+  "HF_L1": {
+   "at": {
+    "x": -9,
+    "ics": 2
+   },
+   "regions": [
+    "RUL"
+   ],
+   "landmark": "2nd intercostal space, right midclavicular line",
+   "src": "HF_Lung_V1 channel L1"
+  },
+  "HF_L2": {
+   "at": {
+    "x": -9,
+    "ics": 5
+   },
+   "regions": [
+    "RML"
+   ],
+   "landmark": "5th intercostal space, right midclavicular line",
+   "src": "HF_Lung_V1 channel L2"
+  },
+  "HF_L4": {
+   "at": {
+    "x": -15.5,
+    "y": 26
+   },
+   "regions": [
+    "RLL"
+   ],
+   "landmark": "10th intercostal space, right mid-axillary line (low on the side, toward the back)",
+   "src": "HF_Lung_V1 channel L4"
+  },
+  "HF_L5": {
+   "at": {
+    "x": 9,
+    "ics": 2
+   },
+   "regions": [
+    "LUL"
+   ],
+   "landmark": "2nd intercostal space, left midclavicular line",
+   "src": "HF_Lung_V1 channel L5"
+  },
+  "HF_L6": {
+   "at": {
+    "x": 9,
+    "ics": 5
+   },
+   "regions": [
+    "LUL"
+   ],
+   "landmark": "5th intercostal space, left midclavicular line (over the lingula)",
+   "src": "HF_Lung_V1 channel L6"
+  },
+  "HF_L8": {
+   "at": {
+    "x": 15.5,
+    "y": 26
+   },
+   "regions": [
+    "LLL"
+   ],
+   "landmark": "10th intercostal space, low on the left side",
+   "src": "HF_Lung_V1 channel L8",
+   "check": "The dataset lists L8 as the 10th ICS on the left midclavicular line, which is below the lung there. It mirrors L4 (right mid-axillary line), so it is placed as the left mid-axillary line. [clinician check]"
+  },
+  "ICBHI_Tc": {
+   "at": {
+    "x": 0,
+    "y": -4
+   },
+   "regions": [
+    "TRACHEA"
+   ],
+   "landmark": "over the trachea",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Al": {
+   "side": "L",
+   "aspect": "anterior",
+   "landmark": "front of the left chest (exact spot not logged)",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Ar": {
+   "side": "R",
+   "aspect": "anterior",
+   "landmark": "front of the right chest (exact spot not logged)",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Ll": {
+   "side": "L",
+   "aspect": "lateral",
+   "landmark": "left side of the chest (exact spot not logged)",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Lr": {
+   "side": "R",
+   "aspect": "lateral",
+   "landmark": "right side of the chest (exact spot not logged)",
+   "src": "ICBHI 2017"
   }
  },
  "regionFill": false,
@@ -307,5 +436,13 @@
   },
   "sternalAngle": 5.0,
   "xiphisternal": 17.0
+ },
+ "rules": {
+  "_about": "Where a recording may play (docs/DATA_PLAN.md section 2). The first rule that matches wins, and the readout always says where it was really recorded.",
+  "exact": "P1. Recorded at the node: same vertical line (within 1.5 cm) and within one intercostal space, or within 3 cm. Plays at that node.",
+  "lobe": "P2. Spot known but not at a node: plays at the nearest node in the same lobe, never across a lobe boundary.",
+  "zone": "P4. Only the side (front or lateral) is known: normal breath sounds only, at every vesicular node on that side and aspect. Adventitious sounds with no known spot are not used.",
+  "tracheal": "Tracheal recordings play only at TRACH, and chest recordings never play there.",
+  "stridor": "P6. Stridor plays only at TRACH."
  }
 }
