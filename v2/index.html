@@ -371,6 +371,14 @@ addEventListener('pageswap', e => { e.viewTransition && e.viewTransition.types.a
 addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types.add('back'); });
 try {
   const s = JSON.parse(localStorage.getItem('auscTrain.v2.session') || 'null');
+  // Vignette mode is its own page (vignette.html). While it is the session's mode, send sticker taps (#/SITE) there
+  // from <head>, before this page paints, so a sticker read never flashes Explore. ?mode=explore or ?mode=case
+  // (from vignette.html's mode buttons) skips this.
+  if (!new URLSearchParams(location.search).has('mode') && s && s.mode === 'vignette' && Date.now() - s.t < 2 * 60 * 60 * 1000) {
+    document.documentElement.style.display = 'none';
+    window.toVignette = true;   // the page script below skips its setup, so it can't save the session as Explore
+    location.replace('vignette.html' + location.hash);
+  }
   if (s && Date.now() - s.t < 2 * 60 * 60 * 1000) {
     if (s.view === 'back') document.documentElement.dataset.initView = 'back';
     if (s.motionAnim === false) document.documentElement.classList.add('no-motion');
@@ -519,13 +527,6 @@ try {
 <script src="torso-turn.js"></script>
 <script>
 
-// Vignette mode is its own page (vignette.html). While it is the session's mode, send sticker taps (#/SITE) there.
-// ?mode=explore or ?mode=case (from vignette.html's mode buttons) skips this.
-(() => { try {
-  const s = JSON.parse(localStorage.getItem('auscTrain.v2.session') || 'null');
-  if (!new URLSearchParams(location.search).has('mode') && s && s.mode === 'vignette' && Date.now() - s.t < 2 * 60 * 60 * 1000)
-    location.replace('vignette.html' + location.hash);
-} catch (e) {} })();
 // Site layout lives in sites.json (roadmap R2: the five standard cardiac areas plus 11 anterior lung sites),
 // so circles can be moved to match the poster without touching this code. Old v1 site codes are aliases.
 let SITES = {}, ALIAS = {}, REC = {}, FILL = false, ANAT, ANATB, view = 'front';   // view: which side of the body the map shows
@@ -596,7 +597,7 @@ let data, current = null, patient = null, sex = '';   // patient: gender locked 
 let lock = { heart: null, lung: null }, PT = {};
 
 // v2/clips.json (build_v2.py): every clip says where it was really recorded, and placeClip decides where it may play.
-Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r => r.json()), fetch('cases.json').then(r => r.json()), fetch('findings.json').then(r => r.json())]).then(([d, cfg, cases, finds]) => {
+if (!window.toVignette) Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r => r.json()), fetch('cases.json').then(r => r.json()), fetch('findings.json').then(r => r.json())]).then(([d, cfg, cases, finds]) => {
   CASES = cases; FIND = finds;
   SITES = cfg.sites; ALIAS = cfg.aliases; REC = cfg.recordingSites || {}; FILL = !!cfg.regionFill; ANAT = cfg.anatomy;
   ANATB = cfg.anatomyBack;
@@ -653,6 +654,7 @@ function init() {
   $('stop').onclick = stop;
   $('normalBtn').onclick = () => { if (!current) return; tap(current.site, current.clip.condition === 'Normal' ? { abnormal: true } : { normal: true }); };
   $('unlockBtn').onclick = () => { $('unlock').classList.remove('show'); ensureAudio(); route(); };
+  unlockOnTouch();
   // Info popover: hover or focus on desktop, tap to toggle on touch, Escape or an outside tap closes it.
   const ib = $('infoBtn'), it = $('infoTip'), setInfo = on => { it.hidden = !on; ib.setAttribute('aria-expanded', on); };
   ib.onclick = () => setInfo(it.hidden);
@@ -1063,6 +1065,12 @@ function wake() { if (actx && actx.state !== 'running' && actx.state !== 'closed
 //  - iOS 17+ exposes navigator.audioSession; it must be set before the context starts.
 //  - Older iOS: a looping silent <audio> element started in the same gesture moves the page into the playback category.
 let silentEl;
+// Any touch or key on the page unlocks audio, so a sticker read afterwards plays without the "Tap to play" overlay.
+// pointerup and keydown are events that count as a user gesture on touch screens (pointerdown does not).
+function unlockOnTouch() {
+  const go = () => { if (!actx || actx.state !== 'running') ensureAudio(); };
+  addEventListener('pointerup', go, true); addEventListener('keydown', go, true);
+}
 function ensureAudio() {
   if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
   else if (IOS && !silentEl) {
@@ -1465,13 +1473,20 @@ addEventListener('storage', e => {
 // While a scan is running and this page is in front, Chrome hands tag reads to the page instead of opening the
 // tag's URL in a new tab. Works with the existing v1 stickers: the site code is read from the URL's #/SITE.
 let nfcAbort;
+// Once NFC permission has been granted, scan as soon as the page loads (no Start overlay), so stickers stay in this
+// page after a reload or a mode switch instead of Chrome loading their URL again. Audio still needs one touch on the
+// page; see unlockOnTouch.
 function setupNfc() {
   if (!('NDEFReader' in window)) return;
-  $('nfcBar').hidden = false;
   $('nfcBtn').onclick = () => nfcAbort ? stopNfc() : startNfc();
+  const ask = () => { $('nfcBar').hidden = false; };
+  if (!navigator.permissions) return ask();
+  navigator.permissions.query({ name: 'nfc' })
+    .then(p => p.state === 'granted' ? startNfc(true) : ask())
+    .catch(ask);
 }
-async function startNfc() {
-  ensureAudio();   // this tap also unlocks audio for every sticker read that follows
+async function startNfc(auto) {
+  if (!auto) ensureAudio();   // this tap also unlocks audio for every sticker read that follows
   const status = $('nfcStatus');
   try {
     const reader = new NDEFReader(); nfcAbort = new AbortController();
@@ -1488,6 +1503,7 @@ async function startNfc() {
     $('nfcBtn').textContent = 'Stop';
   } catch (err) {
     nfcAbort = null;
+    $('nfcBar').hidden = false;   // an automatic start failed (e.g. NFC turned off): show the overlay with the reason
     status.textContent = err && err.name === 'NotAllowedError' ? 'NFC permission was blocked. Allow it in site settings, then try again.'
       : err && err.name === 'NotSupportedError' ? 'NFC is off or not available. Turn on NFC in Android settings, then try again.'
       : "Couldn't start NFC: " + (err && err.message || err);
