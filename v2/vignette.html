@@ -24,11 +24,24 @@
     --bg:#f7f7f5; --surface:#fff; --ink:#16191d; --mute:#5f6670; --line:#e3e4e1;
     --body:#e4e2dc; --heart:#cf3350; --lung:#2a6fd0; --on:#16191d; --chev:#8a9099;
     --ok:#1f8a57; --ease:cubic-bezier(.2,0,0,1);
+    --spring-snappy:cubic-bezier(.22,1,.36,1);
+    --spring-gentle:cubic-bezier(.2,0,0,1);
+    --spring-bouncy:cubic-bezier(.34,1.56,.64,1);
     --accent:#E26314; --byu:#002e5d; --on-accent:#16191d;
     --font:"proxima-nova","Proxima Nova",Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; --ok:#3cc283; }
+    :root:not([data-theme="light"]) { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; --ok:#3cc283; }
+  }
+  :root[data-theme="dark"] { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; --ok:#3cc283; }
+  :root[data-theme="light"] { color-scheme:light; }
+  :root[data-theme="dark"] { color-scheme:dark; }
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --spring-snappy:linear(0, 0.0541, 0.1785, 0.3304, 0.483, 0.6209, 0.7368, 0.8287, 0.8979, 0.9473, 0.9806, 1.0015, 1.0132, 1.0185, 1.0197, 1.0185, 1.0159, 1.0129, 1.0099, 1.0072, 1.005, 1.0032, 1);
+      --spring-gentle:linear(0, 0.0434, 0.1456, 0.2747, 0.4095, 0.5369, 0.6498, 0.7451, 0.8221, 0.8823, 0.9275, 0.9602, 0.9829, 0.9978, 1.0068, 1.0116, 1.0136, 1.0137, 1.0126, 1.011, 1.0092, 1.0073, 1.0056, 1.0042, 1);
+      --spring-bouncy:linear(0, 0.0788, 0.2622, 0.4836, 0.6963, 0.8725, 1.0004, 1.0796, 1.1171, 1.1232, 1.109, 1.0843, 1.0567, 1.0313, 1.011, 0.9968, 0.9884, 0.985, 0.985, 0.9872, 0.9905, 0.9939, 0.9969, 0.9992, 1.0007, 1.0016, 1);
+    }
   }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; color-scheme:light dark; }
@@ -63,7 +76,7 @@
 
   button { font:inherit; font-size:15px; font-weight:500; height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line);
            background:var(--surface); color:var(--ink); cursor:pointer; touch-action:manipulation;
-           transition:transform .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+           transition:transform .32s var(--spring-snappy), background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
   button:hover { border-color:var(--chev); }
   button:active { transform:scale(.96); }
   button[hidden] { display:none; }
@@ -78,13 +91,13 @@
   .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
   .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
   .modes { position:relative; isolation:isolate; --i:0; }
-  .modes button { position:relative; transition:scale .15s var(--ease); }
+  .modes button { position:relative; transition:scale .32s var(--spring-snappy), color .2s var(--ease); }
   .modes button:active { scale:.96; }
   .modes button[aria-pressed="true"], .modes button[aria-pressed="true"]:hover { color:var(--bg); }
   /* Selection thumb: one element that moves to the chosen mode (--i), so the change reads as a slide, not a swap. */
   .modes-thumb { position:absolute; z-index:-1; top:3px; bottom:3px; left:3px; width:calc((100% - 10px) / 3); border-radius:9px;
                  background:var(--ink); transform:translateX(calc(var(--i) * (100% + 2px))); pointer-events:none; }
-  html.no-vt .modes-thumb { transition:transform var(--vt-dur, .3s) var(--ease); }
+  html.no-vt .modes-thumb { transition:transform .38s var(--spring-snappy); }
   .modes button:hover { color:var(--ink); }
 
   /* Step rail: where the group is in the case. Plain text, it carries real information (and lets a facilitator jump back). */
@@ -151,17 +164,18 @@
   .side { font:600 8px var(--font); fill:var(--mute); }
   .site { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
   .site .hit { fill:transparent; }
-  .site .dot { transition:transform .15s var(--ease), opacity .2s var(--ease); transform-box:fill-box; transform-origin:center; }
+  .site .dot { transition:transform .38s var(--spring-bouncy), opacity .2s var(--ease); transform-box:fill-box; transform-origin:center; }
   .site.heart .dot { fill:var(--heart); } .site.lung .dot { fill:var(--lung); }
   .site text { font:700 3px var(--font); fill:#fff; text-anchor:middle; pointer-events:none; }
   .site.none .dot { opacity:.28; } .site.none text { opacity:.7; }
-  .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; }
+  .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; transition:opacity .22s var(--ease), transform .36s var(--spring-snappy), stroke .22s var(--ease); }
   .site.heart .ring { stroke:var(--heart); } .site.lung .ring { stroke:var(--lung); }
-  .site.active .ring { animation:ring 1.8s var(--ease) infinite; }
-  @keyframes ring { 0% { opacity:.55; transform:scale(1); } 100% { opacity:0; transform:scale(1.7); } }
+  .site.active .ring { animation:ring 1.9s cubic-bezier(.22,.61,.36,1) infinite; }
+  @keyframes ring { 0% { opacity:0; transform:scale(1); } 18% { opacity:.6; } 100% { opacity:0; transform:scale(1.85); } }
   .site.done .dot { stroke:var(--surface); stroke-width:.7; }
   .site:focus-visible .dot { stroke:var(--on); stroke-width:2; }
-  @media (hover:hover) { .site:hover .dot { transform:scale(1.08); } }
+  @media (hover:hover) { .site:hover .dot { transform:scale(1.12); } }
+  .site:active .dot { transform:scale(.92); }
   .site .key { fill:none; pointer-events:none; }
   .picking .site.lung, .picking .site.off { opacity:.22; pointer-events:none; }
   .site.picked .key { stroke:var(--ink); stroke-width:.9; }
@@ -239,6 +253,8 @@
   /* Phones: the chest shows on the answer step only when the question is answered on it */
   @media (max-width:959px) { .wide-only { display:none; } }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); } }
+  html.no-motion * { transition:none !important; }
+  html.no-motion .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); }
 
   /* Mode switching motion. Timing follows the shared-axis pattern (Material motion spec): 300ms, outgoing content fades
      in the first 90ms, incoming fades in over the next 210ms, both slide 30px along the Explore -> Case -> Vignette axis,
@@ -253,19 +269,22 @@
   .modes [data-mode="case"] { view-transition-name:mode-case; }
   .modes [data-mode="vignette"] { view-transition-name:mode-vignette; }
   html { --vt-dur:300ms; --vt-x:0px; }
-  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:var(--ease); }
+  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:cubic-bezier(.22,1,.36,1); }
+  ::view-transition-group(modes-thumb) { animation-timing-function:var(--spring-snappy); }
   ::view-transition-old(*), ::view-transition-new(*) { animation-duration:var(--vt-dur); }
   /* Cross-page (to and from Vignette): the whole page is the moving layer. */
-  ::view-transition-old(root) { animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
-  ::view-transition-new(root) { animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
+  ::view-transition-old(root) { animation:vt-fade-out 110ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
+  ::view-transition-new(root) { animation:vt-fade-in 240ms 40ms cubic-bezier(.22,1,.36,1) both, vt-slide-in var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
   @media (prefers-reduced-motion: no-preference) {
-    html.vt-fwd, html:active-view-transition-type(forward) { --vt-x:30px; }
-    html.vt-back, html:active-view-transition-type(back) { --vt-x:-30px; }
+    html:not(.no-motion).vt-fwd, html:not(.no-motion):active-view-transition-type(forward) { --vt-x:24px; }
+    html:not(.no-motion).vt-back, html:not(.no-motion):active-view-transition-type(back) { --vt-x:-24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*) { animation:none; }
     ::view-transition-old(*), ::view-transition-new(*) { animation-duration:150ms; }
   }
+  html.no-motion::view-transition-group(*) { animation:none; }
+  html.no-motion::view-transition-old(*), html.no-motion::view-transition-new(*) { animation-duration:150ms; }
   @keyframes vt-fade-out { to { opacity:0; } }
   @keyframes vt-fade-in { from { opacity:0; } }
   @keyframes vt-slide-out { to { transform:translateX(calc(var(--vt-x) * -1)); } }
@@ -276,6 +295,13 @@
 // pagereveal is heard: it fires before the first frame, which can come before the end of <body> is parsed.
 addEventListener('pageswap', e => { e.viewTransition && e.viewTransition.types.add('back'); });
 addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types.add('forward'); });
+try {
+  const s = JSON.parse(localStorage.getItem('auscTrain.v2.session') || 'null');
+  if (s && Date.now() - s.t < 2 * 60 * 60 * 1000) {
+    if (s.motionAnim === false) document.documentElement.classList.add('no-motion');
+    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.dataset.theme = s.theme;
+  }
+} catch (e) {}
 </script>
 </head>
 <body>
@@ -514,9 +540,9 @@ function chest(opts = {}) {
   <path d="M122.9,68.5C123.6,67.5 125.1,67.7 125.8,68.9C124.6,68.5 123.7,68.6 123,69.3C122.7,69.1 122.7,68.8 122.9,68.5Z"/>
   <path d="M133.1,68.5C132.4,67.5 130.9,67.7 130.2,68.9C131.4,68.5 132.3,68.6 133,69.3C133.3,69.1 133.3,68.8 133.1,68.5Z"/>
   <path d="M125.7,70C127.3,70.5 128.7,70.5 130.3,70C129.7,71.5 126.3,71.5 125.7,70Z"/>
-  <path transform="matrix(1,0,0,0.725201,0,21.064702)" d="M120.1,76.2C122.3,75.9 123.6,74.1 125.6,74.4C126.7,74.5 127.3,75.1 128,75.1C128.7,75.1 129.3,74.5 130.4,74.4C132.4,74.1 133.7,75.9 135.9,76.2C133.6,76.8 131.2,76.7 128,76.5C124.8,76.7 122.4,76.8 120.1,76.2Z"/>
-  <path d="M122.1,78.2C125.5,79 130.5,79 133.9,78.2C132.5,80.4 123.5,80.4 122.1,78.2Z"/></g>
-  <path class="feat" opacity=".35" transform="translate(1.5,8.897)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
+  <path d="M120.2,76.5C122.4,76.1 124.2,75.3 125.9,75.35C126.9,75.4 127.4,75.7 128,75.7C128.6,75.7 129.1,75.4 130.1,75.35C131.8,75.3 133.6,76.1 135.8,76.5C133.4,76.75 130.8,76.95 128,76.95C125.2,76.95 122.6,76.75 120.2,76.5Z"/>
+  <path d="M122.5,78.1C125.6,78.35 130.4,78.35 133.5,78.1C132.1,79.8 123.9,79.8 122.5,78.1Z"/></g>
+  <path class="feat" style="opacity:.16" transform="translate(128.5,87.5) scale(0.96,0.82) translate(-127.007,-79.4)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
     <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text>
     ${ids.map(id => { const s = SITES[id], cls = [s.kind, st.map[id] ? '' : 'none', st.tapped.includes(id) ? 'done' : '', (opts.cls || {})[id] || ''].join(' ');
       return `<g class="site ${cls}" data-site="${id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.landmark)}">

@@ -15,6 +15,9 @@
     --bg:#f7f7f5; --surface:#fff; --ink:#16191d; --mute:#5f6670; --line:#e3e4e1;
     --body:#e4e2dc; --heart:#cf3350; --lung:#2a6fd0; --on:#16191d; --chev:#8a9099;
     --ease:cubic-bezier(.2,0,0,1);
+    --spring-snappy:cubic-bezier(.22,1,.36,1);
+    --spring-gentle:cubic-bezier(.2,0,0,1);
+    --spring-bouncy:cubic-bezier(.34,1.56,.64,1);
     --accent:#E26314;   /* DesX orange */
     --byu:#002e5d;      /* BYU navy */
     --on-accent:#16191d; /* dark ink on orange: 5.3:1 (white would be 3.6:1) */
@@ -22,7 +25,17 @@
     --font:"proxima-nova","Proxima Nova",Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; }
+    :root:not([data-theme="light"]) { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; }
+  }
+  :root[data-theme="dark"] { --bg:#111418; --surface:#181c22; --body:#262d36; --ink:#e9ecf0; --mute:#9aa2ad; --line:#2a313a; --on:#fff; --chev:#7d8691; --byu:#fff; }
+  :root[data-theme="light"] { color-scheme:light; }
+  :root[data-theme="dark"] { color-scheme:dark; }
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --spring-snappy:linear(0, 0.0541, 0.1785, 0.3304, 0.483, 0.6209, 0.7368, 0.8287, 0.8979, 0.9473, 0.9806, 1.0015, 1.0132, 1.0185, 1.0197, 1.0185, 1.0159, 1.0129, 1.0099, 1.0072, 1.005, 1.0032, 1);
+      --spring-gentle:linear(0, 0.0434, 0.1456, 0.2747, 0.4095, 0.5369, 0.6498, 0.7451, 0.8221, 0.8823, 0.9275, 0.9602, 0.9829, 0.9978, 1.0068, 1.0116, 1.0136, 1.0137, 1.0126, 1.011, 1.0092, 1.0073, 1.0056, 1.0042, 1);
+      --spring-bouncy:linear(0, 0.0788, 0.2622, 0.4836, 0.6963, 0.8725, 1.0004, 1.0796, 1.1171, 1.1232, 1.109, 1.0843, 1.0567, 1.0313, 1.011, 0.9968, 0.9884, 0.985, 0.985, 0.9872, 0.9905, 0.9939, 0.9969, 0.9992, 1.0007, 1.0016, 1);
+    }
   }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
@@ -49,7 +62,7 @@
 
   .sex { position:absolute; top:0; right:0; z-index:2; display:flex; gap:2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--surface); }
   .sex button { width:40px; height:36px; padding:0; border:0; border-radius:9px; background:transparent; color:var(--mute);
-                display:grid; place-items:center; }
+                display:grid; place-items:center; transition:transform .32s var(--spring-snappy), background-color .2s var(--ease), color .2s var(--ease); }
   .sex button:hover { color:var(--ink); }
   .sex button[aria-pressed="true"] { color:#16191d; }
   .sex #sexM[aria-pressed="true"] { background:#8ec9f5; }
@@ -58,15 +71,31 @@
   .settings { position:absolute; top:50px; right:0; z-index:3; }
   #settingsBtn { width:44px; height:44px; padding:0; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--mute); display:grid; place-items:center; }
   #settingsBtn:hover, #settingsBtn[aria-expanded="true"] { color:var(--ink); }
-  #settingsBtn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-  #settingsMenu { position:absolute; right:0; top:calc(100% + 6px); z-index:6; min-width:176px; padding:8px 12px; border-radius:10px;
-                  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 14px rgb(0 0 0 / .14); font-size:14px; }
-  #settingsMenu[hidden] { display:none; }
-  .setting-row { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:36px; cursor:pointer; user-select:none; }
+  #settingsBtn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform .38s var(--spring-snappy); }
+  #settingsBtn[aria-expanded="true"] svg { transform:rotate(45deg); }
+  #settingsMenu { position:absolute; right:0; top:calc(100% + 6px); z-index:6; min-width:216px; padding:8px 12px; border-radius:10px;
+                  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 14px rgb(0 0 0 / .14); font-size:14px;
+                  transform-origin:top right; opacity:1; transform:none;
+                  transition:opacity .18s var(--ease), transform .36s var(--spring-snappy), display .18s allow-discrete; }
+  #settingsMenu[hidden] { display:none; opacity:0; transform:translateY(-6px) scale(.96); }
+  @starting-style { #settingsMenu:not([hidden]) { opacity:0; transform:translateY(-6px) scale(.96); } }
+  .setting-row { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:36px; cursor:pointer; user-select:none; white-space:nowrap; }
+  div.setting-row { cursor:default; }
+  .theme-pick { display:flex; gap:2px; padding:2px; border-radius:8px; border:1px solid var(--line); background:var(--bg); }
+  .theme-pick button { height:26px; padding:0 8px; border:0; border-radius:6px; background:transparent; color:var(--mute); font:inherit; font-size:12px; font-weight:600; cursor:pointer;
+                       transition:background-color .18s var(--ease), color .18s var(--ease); }
+  .theme-pick button:hover { color:var(--ink); }
+  .theme-pick button[aria-pressed="true"] { background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgb(0 0 0 / .1); }
+  .setting-reset { width:100%; height:36px; margin-top:8px; padding:0 12px; border:1px solid var(--line); border-radius:8px;
+                   background:var(--bg); color:var(--ink); font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+                   display:flex; align-items:center; justify-content:center; gap:6px;
+                   transition:background-color .15s var(--ease), border-color .15s var(--ease); }
+  .setting-reset:hover { border-color:var(--chev); }
+  .setting-reset svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
   .setting-row input[type=checkbox] { appearance:none; -webkit-appearance:none; position:relative; width:36px; height:20px; margin:0; border-radius:999px;
-                                      background:var(--line); cursor:pointer; transition:background-color .15s var(--ease); flex:none; }
+                                      background:var(--line); cursor:pointer; transition:background-color .22s var(--ease); flex:none; }
   .setting-row input[type=checkbox]::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
-                                             background:var(--surface); box-shadow:0 1px 2px rgb(0 0 0 / .2); transition:transform .15s var(--ease); }
+                                             background:var(--surface); box-shadow:0 1px 2px rgb(0 0 0 / .2); transition:transform .34s var(--spring-snappy); }
   .setting-row input[type=checkbox]:checked { background:var(--accent); }
   .setting-row input[type=checkbox]:checked::after { transform:translateX(16px); }
   .gicon { width:16px; height:16px; vertical-align:-3px; margin-right:6px; color:var(--mute); }
@@ -83,8 +112,11 @@
   #findClear svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
   #findClear:hover { color:var(--ink); border-color:transparent; }
   #findList { position:absolute; left:0; right:0; bottom:calc(100% + 4px); max-height:min(46vh,340px); overflow:auto; margin:0; padding:4px 0; list-style:none;
-              background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgb(0 0 0 / .16); z-index:20; }
-  #findList[hidden] { display:none; }
+              background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgb(0 0 0 / .16); z-index:20;
+              transform-origin:bottom center; opacity:1; transform:none;
+              transition:opacity .18s var(--ease), transform .34s var(--spring-snappy), display .18s allow-discrete; }
+  #findList[hidden] { display:none; opacity:0; transform:translateY(6px) scale(.98); }
+  @starting-style { #findList:not([hidden]) { opacity:0; transform:translateY(6px) scale(.98); } }
   #findList .grp { padding:8px 14px 4px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); }
   #findList [role=option] { display:flex; align-items:baseline; justify-content:space-between; gap:10px; min-height:44px; padding:10px 14px; font-size:15px; cursor:pointer; }
   #findList [role=option] small { color:var(--mute); font-size:12px; flex:none; }
@@ -96,15 +128,18 @@
   .info .idot { fill:currentColor; stroke-width:1.6; }
   #infoTip { position:absolute; right:0; bottom:calc(100% + 2px); z-index:6; width:min(320px, calc(100vw - 32px)); padding:12px 14px;
              border-radius:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line);
-             box-shadow:0 4px 14px rgb(0 0 0 / .14); font-size:13px; line-height:1.45; text-wrap:pretty; }
+             box-shadow:0 4px 14px rgb(0 0 0 / .14); font-size:13px; line-height:1.45; text-wrap:pretty;
+             transform-origin:bottom right; opacity:1; transform:none;
+             transition:opacity .18s var(--ease), transform .36s var(--spring-snappy), display .18s allow-discrete; }
   #infoTip p { margin:0; } #infoTip p + p { margin-top:8px; }
-  #infoTip[hidden] { display:none; }
+  #infoTip[hidden] { display:none; opacity:0; transform:translateY(6px) scale(.96); }
+  @starting-style { #infoTip:not([hidden]) { opacity:0; transform:translateY(6px) scale(.96); } }
 
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 
-  main > .map { flex:1 1 0; min-height:240px; display:flex; flex-direction:column; }
-  .map-stage { position:relative; display:flex; flex-direction:column; flex:1 1 0; min-height:0; max-height:684px; }
-  .map-stage > svg { position:relative; flex:1 1 0; min-height:0; width:100%; display:block; margin:0 auto; }
+  main > .map { flex:0 1 auto; min-height:240px; display:flex; flex-direction:column; }
+  .map-stage { position:relative; display:flex; flex-direction:column; flex:0 1 auto; min-height:0; max-height:684px; margin-top:22px; }
+  .map-stage > svg { position:relative; flex:0 1 auto; min-height:0; width:100%; height:auto; max-height:100%; display:block; margin:0 auto; }
   #torsoTurn { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
   .map-stage:has(> #torsoTurn:not([hidden])) :is(.torso, .shade, .feat, .sternum, .side) { visibility:hidden; }
   .map-stage.turn-nodes-with-torso:has(> #torsoTurn:not([hidden])) #sites { visibility:hidden; }
@@ -122,26 +157,35 @@
   .site .hit { fill:transparent; }
   .site.none .dot { opacity:.28; }
   .site.none text { opacity:.7; }
-  .site .dot { transition:transform .15s var(--ease); transform-box:fill-box; transform-origin:center; }
+  .site .dot { transition:transform .38s var(--spring-bouncy), opacity .2s var(--ease); transform-box:fill-box; transform-origin:center; }
   .site.heart .dot { fill:var(--heart); } .site.lung .dot { fill:var(--lung); }
-  .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; }
+  .site .ring { fill:none; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; transition:opacity .22s var(--ease), transform .36s var(--spring-snappy), stroke .22s var(--ease); }
   .site.heart .ring { stroke:var(--heart); } .site.lung .ring { stroke:var(--lung); }
   .site text { font:700 3.4px var(--font); fill:#fff; text-anchor:middle; pointer-events:none; letter-spacing:0; }
-  @media (hover:hover) { .site:hover .dot { transform:scale(1.08); } }
-  .site:active .dot { transform:scale(.96); }
+  @media (hover:hover) { .site:hover .dot { transform:scale(1.12); } }
+  .site:active .dot { transform:scale(.92); }
   .site:focus-visible .dot { stroke:var(--on); stroke-width:2; }
   .map { position:relative; }
   /* Front / Back switch, top left of the map (the sex switch is top right). Only one view's sites are drawn. */
-  .view { position:absolute; top:0; left:0; z-index:2; display:flex; gap:2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--surface); }
-  .view button { height:36px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-size:14px; font-weight:600; }
+  .view { position:absolute; top:0; left:0; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--surface); isolation:isolate; --vi:0; }
+  .map[data-view="back"] .view, html[data-init-view="back"] .view { --vi:1; }
+  .view-thumb { position:absolute; z-index:-1; top:3px; bottom:3px; left:3px; width:calc((100% - 8px) / 2); border-radius:9px;
+                background:var(--ink); transform:translateX(calc(var(--vi) * (100% + 2px))); pointer-events:none;
+                transition:transform .38s var(--spring-snappy); }
+  .view button { position:relative; height:36px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-size:14px; font-weight:600;
+                 transition:color .2s var(--ease), transform .28s var(--spring-snappy); }
   .view button:hover { color:var(--ink); }
-  .view button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .view button[aria-pressed="true"], .view button[aria-pressed="true"]:hover { color:var(--bg); }
   .map[data-view="front"] .vb, .map[data-view="back"] .vf { display:none; }
+  html[data-init-view="back"] .map .vf { display:none; }
+  html[data-init-view="back"] .map .vb { display:inline; }
+  html[data-init-view="back"] .view button[data-view="front"] { color:var(--mute); }
+  html[data-init-view="back"] .view button[data-view="back"] { color:var(--bg); }
   .feat { fill:#000; opacity:.28; pointer-events:none; }   /* darkens the body by the artwork's 101/141 ratio in either theme */
   #tip { position:absolute; left:0; top:0; z-index:5; pointer-events:none; padding:6px 10px; border-radius:8px;
          background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 14px rgb(0 0 0 / .14);
-         font-size:13px; font-weight:500; line-height:1.3; width:max-content; max-width:min(240px, calc(100vw - 32px)); opacity:0; transform:translateX(var(--nudge,0));
-         transition:opacity .12s var(--ease), transform .12s var(--ease); }
+         font-size:13px; font-weight:500; line-height:1.3; width:max-content; max-width:min(240px, calc(100vw - 32px)); opacity:0; transform:translateX(var(--nudge,0)) scale(.95);
+         transition:opacity .15s var(--ease), transform .32s var(--spring-snappy); }
   #tip.show { opacity:1; transform:none; }
   #tip b { display:block; font-weight:600; } #tip span { display:block; color:var(--mute); font-size:12px; }
   #tip::before { content:""; position:absolute; top:50%; width:8px; height:8px; background:var(--surface);
@@ -149,12 +193,15 @@
   #tip.to-right::before { left:-5px; border:1px solid var(--line); border-width:0 0 1px 1px; }
   #tip.to-left::before { right:-5px; border:1px solid var(--line); border-width:1px 1px 0 0; }
   @media (prefers-reduced-motion: reduce) { #tip { transition:none; } }
-  .site.active .ring { animation:ring 1.8s var(--ease) infinite; }
-  @keyframes ring { 0% { opacity:.55; transform:scale(1); } 100% { opacity:0; transform:scale(1.7); } }
+  html.no-motion #tip { transition:none; }
+  .site.active .ring { animation:ring 1.9s cubic-bezier(.22,.61,.36,1) infinite; }
+  @keyframes ring { 0% { opacity:0; transform:scale(1); } 18% { opacity:.6; } 100% { opacity:0; transform:scale(1.85); } }
   @media (prefers-reduced-motion: reduce) {
     .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); }
-    .site .dot, button { transition:none; }
+    .site .dot, .site .ring, .site .pickring, button, .view-thumb, #settingsBtn svg, #settingsMenu, #infoTip, #findList { transition:none !important; }
   }
+  html.no-motion .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); }
+  html.no-motion :is(.site .dot, .site .ring, .site .pickring, button, .view-thumb, .modes-thumb, #settingsBtn svg, #settingsMenu, #infoTip, #findList, .setting-row input[type=checkbox], .setting-row input[type=checkbox]::after) { transition:none !important; }
 
   .legend { display:flex; justify-content:center; gap:16px; font-size:13px; color:var(--mute); margin-top:8px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
@@ -183,7 +230,7 @@
 
   button { font:inherit; font-size:15px; font-weight:500; height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line);
            background:var(--surface); color:var(--ink); cursor:pointer;
-           transition:transform .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); }
+           transition:transform .32s var(--spring-snappy), background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
   button:hover { border-color:var(--chev); }
   button:active { transform:scale(.96); }
   button[hidden] { display:none; }
@@ -205,13 +252,13 @@
   .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
   .modes button:hover { color:var(--ink); }
   .modes { position:relative; isolation:isolate; --i:0; }
-  .modes button { position:relative; transition:scale .15s var(--ease); }
+  .modes button { position:relative; transition:scale .32s var(--spring-snappy), color .2s var(--ease); }
   .modes button:active { scale:.96; }
   .modes button[aria-pressed="true"], .modes button[aria-pressed="true"]:hover { color:var(--bg); }
   /* Selection thumb: one element that moves to the chosen mode (--i), so the change reads as a slide, not a swap. */
   .modes-thumb { position:absolute; z-index:-1; top:3px; bottom:3px; left:3px; width:calc((100% - 10px) / 3); border-radius:9px;
                  background:var(--ink); transform:translateX(calc(var(--i) * (100% + 2px))); pointer-events:none; }
-  html.no-vt .modes-thumb { transition:transform var(--vt-dur, .3s) var(--ease); }
+  html.no-vt .modes-thumb { transition:transform .38s var(--spring-snappy); }
   .controls[hidden], #casePanel[hidden] { display:none; }
   #casePanel { display:grid; }
   fieldset { border:0; margin:0; padding:0; min-width:0; }
@@ -222,6 +269,8 @@
   #caseWho { font-size:14px; color:var(--mute); flex:1; min-width:0; }
   .cs-link { height:44px; padding:0 4px; border:0; background:transparent; color:var(--mute); font-weight:500; }
   .cs-link:hover { color:var(--ink); }
+  #nextCase { display:inline-flex; align-items:center; gap:5px; }
+  #nextCase svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
   #casePanel { gap:18px; }
   #casePanel fieldset { display:grid; gap:8px; }
   .cs-legend { font-size:13px; font-weight:600; color:var(--ink); padding:0; }
@@ -249,7 +298,7 @@
   .cs-key small { display:block; font-size:13px; color:var(--mute); }
   .cs-mark { width:20px; height:20px; flex:none; margin-top:1px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .cs-key .ok { color:#2fa36b; } .cs-key .no { color:var(--heart); }
-  .site .pickring { fill:none; stroke:none; pointer-events:none; }
+  .site .pickring { fill:none; stroke:none; pointer-events:none; transition:stroke .2s var(--ease), opacity .2s var(--ease); }
   .site.skip .pickring { stroke:var(--mute); stroke-width:.6; stroke-dasharray:1.2 .9; }
   .site.pick .pickring { stroke:var(--ink); stroke-width:.9; stroke-dasharray:none; }
   .site.pick.right .pickring { stroke:#2fa36b; }
@@ -278,23 +327,30 @@
   .modes [data-mode="case"] { view-transition-name:mode-case; }
   .modes [data-mode="vignette"] { view-transition-name:mode-vignette; }
   html { --vt-dur:300ms; --vt-x:0px; }
-  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:var(--ease); }
+  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:cubic-bezier(.22,1,.36,1); }
+  ::view-transition-group(modes-thumb) { animation-timing-function:var(--spring-snappy); }
   ::view-transition-old(*), ::view-transition-new(*) { animation-duration:var(--vt-dur); }
   /* Cross-page (to and from Vignette): the whole page is the moving layer. */
-  ::view-transition-old(root) { animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
-  ::view-transition-new(root) { animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
+  ::view-transition-old(root) { animation:vt-fade-out 110ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
+  ::view-transition-new(root) { animation:vt-fade-in 240ms 40ms cubic-bezier(.22,1,.36,1) both, vt-slide-in var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
   @media (prefers-reduced-motion: no-preference) {
-    html.vt-fwd, html:active-view-transition-type(forward) { --vt-x:30px; }
-    html.vt-back, html:active-view-transition-type(back) { --vt-x:-30px; }
+    html:not(.no-motion).vt-fwd, html:not(.no-motion):active-view-transition-type(forward) { --vt-x:24px; }
+    html:not(.no-motion).vt-back, html:not(.no-motion):active-view-transition-type(back) { --vt-x:-24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*) { animation:none; }
     ::view-transition-old(*), ::view-transition-new(*) { animation-duration:150ms; }
   }
-  @keyframes vt-fade-out { to { opacity:0; } }
-  @keyframes vt-fade-in { from { opacity:0; } }
-  @keyframes vt-slide-out { to { transform:translateX(calc(var(--vt-x) * -1)); } }
-  @keyframes vt-slide-in { from { transform:translateX(var(--vt-x)); } }
+  html.no-motion::view-transition-group(*) { animation:none; }
+  html.no-motion::view-transition-old(*), html.no-motion::view-transition-new(*) { animation-duration:150ms; }
+  @keyframes vt-fade-out { from { opacity:1; } to { opacity:0; } }
+  @keyframes vt-fade-in { from { opacity:0; } to { opacity:1; } }
+  @keyframes vt-slide-out { from { transform:translateX(0); } to { transform:translateX(calc(var(--vt-x) * -1)); } }
+  @keyframes vt-slide-in { from { transform:translateX(var(--vt-x)); } to { transform:translateX(0); } }
+  @keyframes cs-enter { from { opacity:0; transform:translateY(8px) scale(.99); } }
+  html:not(.vt-inpage) #casePanel.cs-anim > * { animation:cs-enter .38s var(--spring-gentle) both; }
+  @media (prefers-reduced-motion: reduce) { html:not(.vt-inpage) #casePanel.cs-anim > * { animation:none; } }
+  html.no-motion:not(.vt-inpage) #casePanel.cs-anim > * { animation:none; }
   /* Explore <-> Case swap inside this page. The dummy and its sites stay where they are (they are the same in both
      modes), so the root is shown live with no animation; only the mode-specific blocks below and around it move. */
   html.vt-inpage #controls { view-transition-name:explore-tools; }
@@ -304,15 +360,23 @@
   html.vt-inpage::view-transition-old(root) { display:none; }
   html.vt-inpage::view-transition-new(root) { animation:none; }
   ::view-transition-old(explore-tools), ::view-transition-old(case-head), ::view-transition-old(case-panel) {
-    animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
+    animation:vt-fade-out 100ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
   ::view-transition-new(explore-tools), ::view-transition-new(case-head), ::view-transition-new(case-panel) {
-    animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
+    animation:vt-fade-in 240ms cubic-bezier(.22,1,.36,1) both, vt-slide-in var(--vt-dur) cubic-bezier(.22,1,.36,1) both; }
 </style>
 <script>
 // Direction for the cross-page mode transition (Vignette sits to the right of Explore and Case). In <head> so
 // pagereveal is heard: it fires before the first frame, which can come before the end of <body> is parsed.
 addEventListener('pageswap', e => { e.viewTransition && e.viewTransition.types.add('forward'); });
 addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types.add('back'); });
+try {
+  const s = JSON.parse(localStorage.getItem('auscTrain.v2.session') || 'null');
+  if (s && Date.now() - s.t < 2 * 60 * 60 * 1000) {
+    if (s.view === 'back') document.documentElement.dataset.initView = 'back';
+    if (s.motionAnim === false) document.documentElement.classList.add('no-motion');
+    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.dataset.theme = s.theme;
+  }
+} catch (e) {}
 </script>
 </head>
 <body>
@@ -351,10 +415,20 @@ addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
       </button>
       <div id="settingsMenu" role="menu" hidden>
+        <div class="setting-row"><span>Theme</span>
+          <div class="theme-pick" role="group" aria-label="Theme">
+            <button type="button" data-theme="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
         <label class="setting-row"><span>3D shading</span><input type="checkbox" id="shadeToggle"></label>
+        <label class="setting-row"><span>Motion animation</span><input type="checkbox" id="motionToggle" checked></label>
+        <button type="button" id="resetSessionBtn" class="setting-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset session</button>
       </div>
     </div>
     <div class="view" role="group" aria-label="Side of the body">
+      <span class="view-thumb" aria-hidden="true"></span>
       <button type="button" data-view="front" aria-pressed="true">Front</button>
       <button type="button" data-view="back" aria-pressed="false">Back</button>
     </div>
@@ -384,15 +458,15 @@ addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types
           <path d="M122.9,68.5C123.6,67.5 125.1,67.7 125.8,68.9C124.6,68.5 123.7,68.6 123,69.3C122.7,69.1 122.7,68.8 122.9,68.5Z"/>
           <path d="M133.1,68.5C132.4,67.5 130.9,67.7 130.2,68.9C131.4,68.5 132.3,68.6 133,69.3C133.3,69.1 133.3,68.8 133.1,68.5Z"/>
           <path d="M125.7,70C127.3,70.5 128.7,70.5 130.3,70C129.7,71.5 126.3,71.5 125.7,70Z"/>
-          <path transform="matrix(1,0,0,0.725201,0,21.064702)" d="M120.1,76.2C122.3,75.9 123.6,74.1 125.6,74.4C126.7,74.5 127.3,75.1 128,75.1C128.7,75.1 129.3,74.5 130.4,74.4C132.4,74.1 133.7,75.9 135.9,76.2C133.6,76.8 131.2,76.7 128,76.5C124.8,76.7 122.4,76.8 120.1,76.2Z"/>
-          <path d="M122.1,78.2C125.5,79 130.5,79 133.9,78.2C132.5,80.4 123.5,80.4 122.1,78.2Z"/></g>
-        <path class="feat" style="opacity:.18" transform="translate(1.5,8.897)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
+          <path d="M120.2,76.5C122.4,76.1 124.2,75.3 125.9,75.35C126.9,75.4 127.4,75.7 128,75.7C128.6,75.7 129.1,75.4 130.1,75.35C131.8,75.3 133.6,76.1 135.8,76.5C133.4,76.75 130.8,76.95 128,76.95C125.2,76.95 122.6,76.75 120.2,76.5Z"/>
+          <path d="M122.5,78.1C125.6,78.35 130.4,78.35 133.5,78.1C132.1,79.8 123.9,79.8 122.5,78.1Z"/></g>
+        <path class="feat" style="opacity:.16" transform="translate(128.5,87.5) scale(0.96,0.82) translate(-127.007,-79.4)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
         <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text></g>
-      <!-- Back: shoulder-blade contours and spinal groove from AuscultationDummyShortBack2.svg, refitted to sites.json 'anatomyBack': medial border ~6.5-7 cm from the spine (x 110.3), top at T3-T4, inferior angle about 9.5 cm out and 13 cm down (T7 spinous process). -->
+      <!-- Back: shoulder-blade contours and spinal groove from AuscultationDummyShortBack2.svg, refitted to sites.json 'anatomyBack': medial border ~6.5-7 cm from the spine (x 110.3), top at T3-T4, inferior angle about 9.5 cm out and 17.5 cm down (T7 spinous process). -->
       <g class="vb"><image class="shade" x="35.7" y="21" width="185.6" height="193" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><g class="feat">
-          <path transform="translate(108.8,111) scale(.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
-          <path transform="translate(148.2,111) scale(-.86,.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
-          <path transform="translate(0.494,0.209)" d="M128.006,146C128.756,155 128.956,165 128.806,177C128.656,189 128.506,199 128.006,205C127.506,199 127.356,189 127.206,177C127.056,165 127.256,155 128.006,146Z"/></g>
+          <path transform="translate(108.8,123.6) scale(.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
+          <path transform="translate(148.2,123.6) scale(-.86,.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
+          <path transform="translate(0.494,0.209)" d="M128.006,156C128.756,163.5 128.956,172 128.806,182C128.656,192 128.506,200 128.006,205C127.506,200 127.356,192 127.206,182C127.056,172 127.256,163.5 128.006,156Z"/></g>
         <text class="side" x="71" y="198">L</text><text class="side" x="186" y="198" text-anchor="end">R</text></g>
       <g id="landmarks" aria-hidden="true"></g>
       <g id="sites"></g>
@@ -402,7 +476,7 @@ addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types
     <div class="legend"><span><i style="background:var(--heart)"></i>Heart</span><span><i style="background:var(--lung)"></i>Lung</span></div>
   </div>
 
-  <div id="caseHead" hidden><span id="caseTitle"></span><span id="caseWho"></span><button type="button" class="cs-link" id="nextCase">New case</button></div>
+  <div id="caseHead" hidden><span id="caseTitle"></span><span id="caseWho"></span><button type="button" class="cs-link" id="nextCase">New case<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
 
   <div id="now" class="idle" aria-live="polite">
     <div class="readout">
@@ -568,7 +642,7 @@ function init() {
   document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
   $('nextCase').onclick = newCase;
   wireCasePanel();
-  if (!loadSession()) { rollPatient(); rollLock('heart'); rollLock('lung'); }
+  if (!loadSession()) { delete document.documentElement.dataset.initView; rollPatient(); rollLock('heart'); rollLock('lung'); }
   const qm = new URLSearchParams(location.search).get('mode');
   if (qm === 'explore' || qm === 'case') { mode = qm; history.replaceState(null, '', location.pathname + location.hash); }
   applyMode();
@@ -588,6 +662,24 @@ function init() {
   const sb = $('settingsBtn'), sm = $('settingsMenu'), setSettings = on => { sm.hidden = !on; sb.setAttribute('aria-expanded', on); };
   sb.onclick = () => setSettings(sm.hidden);
   $('shadeToggle').onchange = e => { shading3d = e.target.checked; updateTorsoShade(); saveSession(); };
+  $('motionToggle').onchange = e => { motionAnim = e.target.checked; updateMotion(); saveSession(); };
+  document.querySelectorAll('.theme-pick button').forEach(b => b.onclick = () => {
+    theme = b.dataset.theme; updateTheme(); saveSession();
+  });
+  $('resetSessionBtn').onclick = () => {
+    stop();
+    try { localStorage.removeItem(SKEY); localStorage.removeItem('auscTrain.v2.vignetteRun'); } catch (e) {}
+    sex = '';
+    document.querySelectorAll('.sex button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    setSel(null);
+    seen = []; kase = null; current = null;
+    rollPatient(); rollLock('heart'); rollLock('lung');
+    resetReadout();
+    if (mode === 'case') newCase(); else applyMode();
+    markCoverage();
+    saveSession();
+    setSettings(false);
+  };
   addEventListener('keydown', e => { if (e.key === 'Escape') { setInfo(false); setSettings(false); } });
   addEventListener('pointerdown', e => {
     if (!it.hidden && !ib.contains(e.target) && !it.contains(e.target)) setInfo(false);
@@ -619,9 +711,20 @@ function updateTorsoShade() {
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let motionAnim = true, theme = 'auto';
+function updateTheme() {
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
+  document.querySelectorAll('.theme-pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === theme));
+  updateTorsoShade();
+}
+function updateMotion() {
+  document.documentElement.classList.toggle('no-motion', !motionAnim);
+  if (!motionAnim && turnFrame) setView(view, false);
+}
 const nodeAnimation = new URLSearchParams(location.search).get('nodes');
 const turnNodesWithTorso = nodeAnimation !== 'fade';
-let turnFrame = 0, turnAngle = 0, drawTorso;
+let turnFrame = 0, turnAngle = 0, turnVelocity = 0, drawTorso;
 
 function setView(v, animate) {
   if (v !== 'front' && v !== 'back') v = 'front';
@@ -631,12 +734,14 @@ function setView(v, animate) {
   const stage = svg.parentElement;
   const target = v === 'back' ? Math.PI : 0;
   const showSide = side => {
+    delete document.documentElement.dataset.initView;
     map.dataset.view = side;
     svg.setAttribute('aria-label', side === 'back' ? 'Back sites' : 'Chest sites, front');
   };
   const finish = () => {
     turnFrame = 0;
     turnAngle = target;
+    turnVelocity = 0;
     showSide(v);
     stage.inert = false;
     svg.style.removeProperty('--map-landmark-opacity');
@@ -645,30 +750,34 @@ function setView(v, animate) {
   };
 
   document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
-  const canTurn = animate && !reducedMotion.matches && typeof createTorsoRenderer === 'function';
+  const canTurn = animate && motionAnim && !reducedMotion.matches && typeof createTorsoRenderer === 'function';
   if (same && turnFrame && canTurn) return;
   cancelAnimationFrame(turnFrame);
-  if (!canTurn || turnAngle === target) { finish(); return; }
+  if (!canTurn || (Math.abs(turnAngle - target) < 0.03 && Math.abs(turnVelocity) < 0.55)) { finish(); return; }
   drawTorso ||= createTorsoRenderer(svg, canvas, { turnNodesWithTorso });
   if (!drawTorso) { finish(); return; }
   stage.classList.toggle('turn-nodes-with-torso', turnNodesWithTorso);
 
   const color = getComputedStyle(svg.querySelector('.torso')).fill.match(/\d+/g).map(Number);
   const labelStyle = getComputedStyle(svg.querySelector('.side'));
-  const from = turnAngle;
-  const duration = 520 * Math.sqrt(Math.abs(target - from) / Math.PI);
-  const started = performance.now();
+  // Figma-style damped spring (stiffness 420, damping 34, mass 1): ~420ms settle, preserves momentum on reversal.
+  const stiffness = 420, damping = 34;
+  let last = performance.now();
   stage.inert = true;
 
   function frame(now) {
-    const t = Math.min(1, Math.max(0, (now - started) / duration));
-    if (t === 1 || reducedMotion.matches) { finish(); return; }
-    turnAngle = from + (target - from) * (t * t * (3 - 2 * t));
+    if (!motionAnim || reducedMotion.matches) { finish(); return; }
+    const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    const force = stiffness * (target - turnAngle) - damping * turnVelocity;
+    turnVelocity += force * dt;
+    turnAngle += turnVelocity * dt;
+    if (Math.abs(target - turnAngle) < 0.03 && Math.abs(turnVelocity) < 0.55) { finish(); return; }
     const side = turnAngle < Math.PI / 2 ? 'front' : 'back';
     if (map.dataset.view !== side) showSide(side);
 
     // The review overlay is a flat diagram, so fade it during the turn.
-    const edge = Math.min(turnAngle, Math.PI - turnAngle);
+    const edge = Math.max(0, Math.min(turnAngle, Math.PI - turnAngle));
     const fade = Math.min(1, edge / (Math.PI / 12));
     svg.style.setProperty('--map-landmark-opacity', 1 - fade * fade * (3 - 2 * fade));
     // Surface nodes can stay visible farther into the turn than the fixed SVG nodes.
@@ -1146,14 +1255,21 @@ function applyMode() {
   showCase();
 }
 
+let prevCaseKey = '';
 function showCase() {
   markCoverage();
   const on = mode === 'case' && !!kase;
   $('caseHead').hidden = !on;
   $('now').hidden = on && kase.revealed && !current;   // after reveal the readout returns with the next tap
-  if (!on) return;
+  if (!on) { prevCaseKey = ''; return; }
   $('caseTitle').textContent = 'Case ' + kase.n; $('caseWho').textContent = who();
-  $('casePanel').innerHTML = caseView();
+  const panel = $('casePanel');
+  const key = `${kase.n}:${kase.step}:${kase.revealed}`;
+  const animateStep = key !== prevCaseKey && !document.documentElement.classList.contains('vt-inpage');
+  prevCaseKey = key;
+  panel.classList.remove('cs-anim');
+  panel.innerHTML = caseView();
+  if (animateStep) { void panel.offsetWidth; panel.classList.add('cs-anim'); }
   if (picking()) {   // the readout becomes the prompt while the chest is a picker
     const l = kase.answer.loudest, w = kase.answer.where || [];
     $('now').classList.add('idle');
@@ -1302,7 +1418,7 @@ function wireCasePanel() {
 // rolled patient in localStorage so the new tab carries on with the same case instead of starting over.
 const SKEY = 'auscTrain.v2.session', STALE_MS = 2 * 60 * 60 * 1000;
 function saveSession() {
-  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sel: sel && sel.id, sex, patient, lock, mode, kase, seen, view, shading3d })); } catch (e) {}
+  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sel: sel && sel.id, sex, patient, lock, mode, kase, seen, view, shading3d, motionAnim, theme })); } catch (e) {}
 }
 function loadSession() {
   try {
@@ -1327,6 +1443,11 @@ function loadSession() {
     shading3d = !!s.shading3d;
     $('shadeToggle').checked = shading3d;
     updateTorsoShade();
+    motionAnim = s.motionAnim !== false;
+    $('motionToggle').checked = motionAnim;
+    updateMotion();
+    theme = (s.theme === 'light' || s.theme === 'dark') ? s.theme : 'auto';
+    updateTheme();
     return !!patient;
   } catch (e) { return false; }
 }

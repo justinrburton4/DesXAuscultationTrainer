@@ -179,7 +179,7 @@
    "landmark": "Above the right shoulder blade, beside the spine (about T1 to T2)",
    "at": {
     "x": -5.0,
-    "y": -1.5
+    "y": 3.0
    },
    "regions": [
     "RUL"
@@ -195,7 +195,7 @@
    "landmark": "Above the left shoulder blade, beside the spine (about T1 to T2)",
    "at": {
     "x": 5.0,
-    "y": -1.5
+    "y": 3.0
    },
    "regions": [
     "LUL"
@@ -211,7 +211,7 @@
    "landmark": "Between the right shoulder blade and the spine, T3 to T4",
    "at": {
     "x": -4.5,
-    "y": 3.5
+    "y": 8.0
    },
    "regions": [
     "RUL",
@@ -228,7 +228,7 @@
    "landmark": "Between the left shoulder blade and the spine, T3 to T4",
    "at": {
     "x": 4.5,
-    "y": 3.5
+    "y": 8.0
    },
    "regions": [
     "LUL",
@@ -245,7 +245,7 @@
    "landmark": "Between the right shoulder blade and the spine, T5 to T6",
    "at": {
     "x": -4.5,
-    "y": 9.0
+    "y": 13.5
    },
    "regions": [
     "RLL"
@@ -261,7 +261,7 @@
    "landmark": "Between the left shoulder blade and the spine, T5 to T6",
    "at": {
     "x": 4.5,
-    "y": 9.0
+    "y": 13.5
    },
    "regions": [
     "LLL"
@@ -277,7 +277,7 @@
    "landmark": "Below the tip of the right shoulder blade, scapular line, about T8 to T10",
    "at": {
     "x": -10.0,
-    "y": 16.5
+    "y": 21.0
    },
    "regions": [
     "RLL"
@@ -293,7 +293,7 @@
    "landmark": "Below the tip of the left shoulder blade, scapular line, about T8 to T10",
    "at": {
     "x": 10.0,
-    "y": 16.5
+    "y": 21.0
    },
    "regions": [
     "LLL"
@@ -551,29 +551,29 @@
   "stridor": "P6. Stridor plays only at TRACH."
  },
  "anatomyBack": {
-  "_about": "Adult back, cm. Same scale and vertical reference as 'anatomy': y is cm below the level of the sternal notch (about the T2-T3 disc), and x is distance from the spine (negative = patient's right). The back view is drawn as seen from behind, so the patient's right is on the viewer's right. Vertebral bodies are about 2.3 cm apart. Levels in node landmarks are spinous processes, as palpated: thoracic spinous processes slope down, so each sits about one body lower (the T7 spinous process, level with the inferior angle, is at the T8 body, about 13 cm). Scapula fitted to the drawn shoulder blades: superior angle at the T2 spinous process, medial border about 6.5 to 7 cm from the spine, inferior angle about 9.5 cm out and 13 cm down. [clinician check]",
+  "_about": "Adult back, cm. Same scale and vertical reference as 'anatomy': y is cm below the level of the sternal notch (about the T2-T3 disc), and x is distance from the spine (negative = patient's right). The back view is drawn as seen from behind, so the patient's right is on the viewer's right. Vertebral bodies are about 2.3 cm apart. Levels in node landmarks are spinous processes, as palpated: thoracic spinous processes slope down, so each sits about one body lower (the T7 spinous process, level with the inferior angle, is at the T8 body, about 17.5 cm). Scapula fitted to the drawn shoulder blades: superior angle at the T2 spinous process, medial border about 6.5 to 7 cm from the spine, inferior angle about 9.5 cm out and 17.5 cm down. [clinician check]",
   "vertebra": 2.3,
   "scapula": {
    "superior": [
     6.5,
-    0.5
+    5.0
    ],
    "inferior": [
     9.5,
-    13.0
+    17.5
    ],
    "lateral": [
     14.0,
-    2.5
+    7.0
    ],
    "spine": [
     [
      6.5,
-     3.0
+     7.5
     ],
     [
      15.0,
-     0.2
+     4.7
     ]
    ]
   }
