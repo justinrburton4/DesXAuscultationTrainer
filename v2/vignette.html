@@ -62,13 +62,6 @@
   @media (max-width:389px) { h1 { font-size:14px; letter-spacing:.08em; } }
   .ver { display:block; font-size:11px; letter-spacing:.08em; color:var(--accent); }
 
-  .top { max-width:480px; margin:0 auto; padding:10px 16px 0; }
-  .top:has(#nfcBar[hidden]) { display:none; }
-  #nfcBar { display:flex; align-items:center; gap:12px; border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 12px 10px 16px; }
-  #nfcBar[hidden] { display:none; }
-  #nfcStatus { flex:1; min-width:0; font-size:14px; color:var(--mute); text-wrap:pretty; }
-  #nfcBar.on #nfcStatus { color:var(--ink); }
-  #nfcBar.on #nfcStatus::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#2fa36b; margin-right:8px; vertical-align:1px; }
   #unlock { display:none; position:fixed; inset:0; background:rgb(0 0 0 / .55); z-index:9; align-items:center; justify-content:center; }
   #unlock.show { display:flex; }
   #unlock button { height:auto; font-size:18px; padding:16px 28px; border-radius:14px; }
@@ -239,7 +232,7 @@
 
   /* Instructor / projector: two columns, story and questions left, chest right */
   @media (min-width:960px) {
-    header, main, .top { max-width:1080px; }
+    header, main { max-width:1080px; }
     main.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:20px 40px; align-items:start; }
     main.two > .full { grid-column:1 / -1; }
     main.two > .aside { grid-column:2; grid-row:span 6; position:sticky; top:16px; display:grid; gap:12px; }
@@ -313,10 +306,6 @@ try {
     <h1>Auscultation Trainer <span class="ver">v2</span></h1>
   </header>
 </div>
-<div class="top"><div id="nfcBar" hidden>
-  <div id="nfcStatus" aria-live="polite">Tap Start, then hold the phone to a sticker.</div>
-  <button type="button" id="nfcBtn" class="primary">Start</button>
-</div></div>
 <main id="app"></main>
 <div id="unlock"><button type="button" id="unlockBtn">Tap to play</button></div>
 
@@ -609,45 +598,17 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- Android: read stickers inside the page (Web NFC), as index.html does ----------
-let nfcAbort;
-// As in index.html: once NFC permission has been granted, scan as soon as the page loads, so switching to Vignette
-// (a new page, which ends the scan) doesn't leave stickers loading their URL again on every tap.
+// No banner here: once NFC permission has been granted (Start in Explore or Case), scan silently as soon as the page
+// loads, so stickers stay in this page instead of Chrome loading their URL again. Without permission, or if the scan
+// can't start (NFC off), stickers still work by opening the page, as on iPhone.
 function setupNfc() {
-  if (!('NDEFReader' in window)) return;
-  $('#nfcBar').hidden = false;
-  $('#nfcBtn').onclick = () => nfcAbort ? stopNfc() : startNfc();
-  if (navigator.permissions) navigator.permissions.query({ name: 'nfc' })
-    .then(p => { if (p.state === 'granted') startNfc(true); }).catch(() => {});
-}
-async function startNfc(auto) {
-  if (!auto) ensureAudio();   // this tap also unlocks audio for every sticker read that follows
-  const status = $('#nfcStatus');
-  try {
-    const reader = new NDEFReader(); nfcAbort = new AbortController();
-    reader.onreading = e => {
-      const site = siteFromTag(e.message);
-      if (!site) { status.textContent = 'That sticker has no trainer site on it.'; return; }
-      status.textContent = v ? 'NFC on. Hold the phone to a sticker.' : 'Choose a patient first.';
-      if (curTap) curTap(site);
-    };
-    reader.onreadingerror = () => { status.textContent = "Couldn't read that sticker. Hold the phone still over it."; };
-    await reader.scan({ signal: nfcAbort.signal });
-    $('#nfcBar').classList.add('on');
-    status.textContent = 'NFC on. Hold the phone to a sticker.';
-    $('#nfcBtn').textContent = 'Stop';
-  } catch (err) {
-    nfcAbort = null;
-    status.textContent = err && err.name === 'NotAllowedError' ? 'NFC permission was blocked. Allow it in site settings, then try again.'
-      : err && err.name === 'NotSupportedError' ? 'NFC is off or not available. Turn on NFC in Android settings, then try again.'
-      : "Couldn't start NFC: " + (err && err.message || err);
-  }
-}
-function stopNfc() {
-  if (nfcAbort) nfcAbort.abort();
-  nfcAbort = null;
-  $('#nfcBar').classList.remove('on');
-  $('#nfcStatus').textContent = 'NFC off. Stickers will open new tabs.';
-  $('#nfcBtn').textContent = 'Start';
+  if (!('NDEFReader' in window) || !navigator.permissions) return;
+  navigator.permissions.query({ name: 'nfc' }).then(async p => {
+    if (p.state !== 'granted') return;
+    const reader = new NDEFReader();
+    reader.onreading = e => { const site = siteFromTag(e.message); if (site && curTap) curTap(site); };
+    await reader.scan();
+  }).catch(() => {});
 }
 // Accepts URL records like https://host/path/#/AO (or an old #/RUSB), or a text record that is just the site code.
 function siteFromTag(message) {
