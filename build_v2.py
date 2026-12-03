@@ -16,7 +16,7 @@ Sources
              murmur is heard and where it is loudest, so each clip says "heard here" or "not heard here".
   HF_Lung_V1 adult hospital patients, multichannel device at logged rib spaces (L1-L8). Labelled
              per event (crackles, wheeze, rhonchi); no diagnoses. Stridor at chest sites is not used.
-  ICBHI 2017 tracheal recordings play at the trachea. Chest recordings only log side (front/lateral),
+  ICBHI 2017 tracheal recordings play at the trachea. Chest recordings only log side (front/lateral/back),
              so normals use the normal-zone rule (P4), and adventitious ones are used only when the
              patient's diagnosis makes them diffuse (P3: wheeze in asthma/COPD, crackles in COPD).
              Ages, sexes and diagnoses come from the two ICBHI challenge text files if present
@@ -182,12 +182,23 @@ def circor(per_class=3, normals=3):
                 clips.append(c); n += 1
     print("CirCor", n)
 
+def same_patient_rank(cands):
+    """For normals: at how many locations each patient has a clean normal, and their mean noise score across them.
+    Ranking every location by (most locations, cleanest patient) picks the SAME patients everywhere, so a case can be
+    filled from one person rather than a different stranger at each site."""
+    best = defaultdict(dict)
+    for (loc, cond, *_), lst in cands.items():
+        if cond != "Normal": continue
+        for t in lst: best[t[1]][loc] = min(t[0], best[t[1]].get(loc, t[0]))
+    return (defaultdict(set, {p: set(v) for p, v in best.items()}),
+            defaultdict(float, {p: float(np.mean(list(v.values()))) for p, v in best.items()}))
+
 # ---------- lung: HF_Lung_V1 ----------
 HF_AT = {"L1": "HF_L1", "L2": "HF_L2", "L4": "HF_L4", "L5": "HF_L5", "L6": "HF_L6", "L8": "HF_L8"}  # L3/L7 absent from the files
 def hms(t):
     h, m, s = t.split(":"); return int(h) * 3600 + int(m) * 60 + float(s)
 
-def hf(per=2):
+def hf(per=2, per_normal=3, sessions=20):
     d = DATA / "HF_Lung_V1" / "extracted"
     cands = defaultdict(list)      # (loc, cond) -> [(score, session, wav, a, n)]
     for lab in sorted(d.glob("*/trunc_*_label.txt")):
@@ -223,10 +234,14 @@ def hf(per=2):
         s = noise_score(x[int(a * RATE):int(b * RATE)])
         if np.sqrt(np.mean(x ** 2)) < 1e-4: continue          # silent channel
         cands[(loc, cond)].append((s, sess, x, int(a * RATE), int((b - a) * RATE)))
+    # The device records all channels at once, so one session is one patient at up to six sites. Normals: prefer sessions
+    # with clean normals at many channels, so Case mode and vignettes can fill the lungs from one person (as with ICBHI).
+    nlocs, sscore = same_patient_rank(cands)
     n = 0
     for (loc, cond), lst in sorted(cands.items()):
         seen = set()
-        for s, sess, x, a, ln in sorted(lst, key=lambda t: t[0]):
+        rank = (lambda t: (-len(nlocs[t[1]]), sscore[t[1]], t[0])) if cond == "Normal" else (lambda t: t[0])
+        for s, sess, x, a, ln in sorted(lst, key=rank):
             if sess in seen: continue
             seg = loop_seg(x, a, ln, 80)
             if seg is None: continue
@@ -235,11 +250,88 @@ def hf(per=2):
             clips.append({"file": save(f"H_{tag}_{loc}.wav", seg), "kind": "lung", "condition": cond, "src": "hflung",
                           "patient": f"hflung:{sess}", "gender": "", "at": HF_AT[loc]})
             n += 1
-            if len(seen) == per: break
-    print("HF_Lung", n)
+            if len(seen) == (per_normal if cond == "Normal" else per): break
+    full = sum(1 for v in nlocs.values() if len(v) == len(HF_AT))
+    print("HF_Lung", n, f"({full} sessions have normals at all {len(HF_AT)} channels)")
+    if sessions: hf_sessions(d, sessions)
+
+# Whole sessions for lung Case mode: one patient, all six channels, the SAME 15 s segment (k) on every channel, so the
+# sites play one person at one moment. Each channel keeps its own labels, so a finding is heard at some sites and not
+# at others; that contrast is what a lung case teaches. A finding counts as "clear" on a channel when it is easy to
+# hear in the loop (3+ crackles, or wheeze/rhonchi for 15%+ of it) and "faint" when the annotator marked it below that.
+HF_MARK = {"D": "crackles", "Wheeze": "wheeze", "Rhonchi": "rhonchi"}
+HF_COND = {(): "Normal", ("crackles",): "Crackles", ("wheeze",): "Wheezing", ("rhonchi",): "Rhonchi",
+           ("crackles", "wheeze"): "Crackles and wheezes", ("rhonchi", "wheeze"): "Wheezes and rhonchi",
+           ("crackles", "rhonchi"): "Crackles and rhonchi", ("crackles", "rhonchi", "wheeze"): "Crackles, wheezes and rhonchi"}
+def hf_channel(lab):
+    """(window a-b in s, {finding: 'clear'|'faint'}) for one channel file, or None if it can't be used."""
+    ev = [(l.split()[0], hms(l.split()[1]), hms(l.split()[2])) for l in open(lab) if l.strip()]
+    if any(e[0] == "Stridor" for e in ev): return None
+    ins = sorted(e[1] for e in ev if e[0] == "I")
+    win = next(((a, b) for i, a in enumerate(ins) for b in reversed(ins[i + 1:]) if 8 <= b - a <= 14.5), None)
+    if not win: return None
+    a, b = win
+    inwin = [e for e in ev if e[2] > a and e[1] < b]
+    marks = {}
+    for k, name in HF_MARK.items():
+        got = [e for e in inwin if e[0] == k]
+        if not got: continue
+        clear = len(got) >= 3 if k == "D" else sum(min(e[2], b) - max(e[1], a) for e in got) >= 0.15 * (b - a)
+        marks[name] = "clear" if clear else "faint"
+    return win, marks
+
+def hf_sessions(d, cap):
+    """Export up to cap whole sessions with a clear finding on at least one channel, spread across the case findings."""
+    segs = defaultdict(dict)       # (session, k) -> loc -> label path
+    for lab in d.glob("*/trunc_*_label.txt"):
+        m = re.search(r"trunc_(.+)-(L\d)_(\d+)_label", lab.name)
+        if m.group(2) in HF_AT: segs[(m.group(1), int(m.group(3)))][m.group(2)] = lab
+    best = defaultdict(list)       # session -> [(label score, k, {loc: (win, marks)})]
+    for (sess, k), labs in sorted(segs.items()):
+        if len(labs) < len(HF_AT): continue
+        ch = {loc: hf_channel(lab) for loc, lab in labs.items()}
+        if any(v is None for v in ch.values()): continue
+        clear = sorted({f for _, m in ch.values() for f, s in m.items() if s == "clear"})
+        if not clear: continue
+        n_clear = sum(1 for _, m in ch.values() if "clear" in m.values())
+        n_none = sum(1 for _, m in ch.values() if not m)
+        n_faint = sum(1 for _, m in ch.values() if m and "clear" not in m.values())
+        # Prefer contrast (heard here, not there), then few faint channels (ambiguous to grade), then more clear ones.
+        best[sess].append(((-(n_none > 0 and n_clear > 0), n_faint, -n_clear), k, ch, HF_COND[tuple(clear)]))
+    picks = []
+    for sess, lst in best.items():
+        for score, k, ch, case in sorted(lst, key=lambda t: t[0])[:3]:         # noise-check the 3 best label segments
+            audio, noise = {}, []
+            for loc, ((a, b), marks) in ch.items():
+                wav = segs[(sess, k)][loc].with_name(segs[(sess, k)][loc].name.replace("_label.txt", ".wav"))
+                if not wav.exists(): break
+                sr, x = read_wav(wav); x = to_rate(x, sr)
+                if b * RATE > len(x) or np.sqrt(np.mean(x ** 2)) < 1e-4: break
+                noise.append(noise_score(x[int(a * RATE):int(b * RATE)])); audio[loc] = (x, int(a * RATE), int((b - a) * RATE))
+            else:
+                picks.append((score, float(np.mean(noise)), sess, k, ch, case, audio)); break
+    by_case = defaultdict(list)
+    for p in sorted(picks, key=lambda p: (p[0], p[1])): by_case[p[5]].append(p)
+    chosen = []
+    while len(chosen) < cap and any(by_case.values()):                      # round-robin so every finding gets cases
+        for c in sorted(by_case):
+            if by_case[c] and len(chosen) < cap: chosen.append(by_case[c].pop(0))
+    for score, _, sess, k, ch, case, audio in chosen:
+        tag = sess.replace("-", "")[2:]
+        for loc, ((a, b), marks) in sorted(ch.items()):
+            x, a0, ln = audio[loc]
+            seg = loop_seg(x, a0, ln, 80)
+            if seg is None: sys.exit(f"build_v2: HF_Lung case {sess} {loc}: segment too short")
+            clips.append({"file": save(f"HC_{tag}_{k}_{loc}.wav", seg), "kind": "lung",
+                          "condition": HF_COND[tuple(sorted(marks))], "src": "hflung", "patient": f"hflung:{sess}",
+                          "gender": "", "at": HF_AT[loc], "lungCase": case, "marks": dict(sorted(marks.items())), "segment": k})
+    count = defaultdict(int)
+    for p in chosen: count[p[5]] += 1
+    print("HF_Lung cases", len(chosen), dict(count), f"({len(picks)} sessions qualified)")
 
 # ---------- lung: ICBHI ----------
-ICBHI_AT = {"Tc": "ICBHI_Tc", "Al": "ICBHI_Al", "Ar": "ICBHI_Ar", "Ll": "ICBHI_Ll", "Lr": "ICBHI_Lr"}
+ICBHI_AT = {"Tc": "ICBHI_Tc", "Al": "ICBHI_Al", "Ar": "ICBHI_Ar", "Ll": "ICBHI_Ll", "Lr": "ICBHI_Lr",
+            "Pl": "ICBHI_Pl", "Pr": "ICBHI_Pr"}
 LABEL = {"N": "Normal", "C": "Crackles", "W": "Wheezing", "CW": "Crackles and wheezes"}
 # DATA_PLAN rule P3: findings that are diffuse in this diagnosis may fill the side they were recorded on, even though
 # ICBHI only logs the side. Wheeze in asthma or COPD; (scanty, coarse) crackles in COPD. Anything else stays unused.
@@ -267,11 +359,11 @@ def icbhi_meta(d):
 def age_group(age):
     return "" if age is None else "child" if age < 18 else "adult"
 
-def icbhi(per_trach=2, per_normal=2, per_diffuse=2):
+def icbhi(per_trach=2, per_normal=3, per_diffuse=2):
     d = DATA / "ICBHI_final_database"
     meta = icbhi_meta(d)
     d = d / "ICBHI_final_database"
-    cands = defaultdict(list)       # (loc, code, age group) -> [(score, pid, x, a, b)]
+    cands = defaultdict(list)       # (loc, code, age group, sex for normals) -> [(score, pid, x, a, b)]
     for txt in sorted(d.glob("*.txt")):
         p = txt.stem.split("_")
         if len(p) < 5 or p[2] not in ICBHI_AT: continue
@@ -291,22 +383,35 @@ def icbhi(per_trach=2, per_normal=2, per_diffuse=2):
             if b - a < 6 or b * RATE > len(x) or lung_label(cyc[i:j]) != code: continue
             s = noise_score(x[int(a * RATE):int(b * RATE)])
             if best is None or s < best[0]: best = (s, a, b)
-        if best: cands[(p[2], code, age_group(m.get("age")))].append((best[0], p[0], x, best[1], best[2]))
+        # Normals are picked per sex too: Case mode fills only with a recording of the case patient's sex.
+        if best: cands[(p[2], code, age_group(m.get("age")), m.get("gender", "") if code == "N" else "")].append((best[0], p[0], x, best[1], best[2]))
     # Normals: prefer patients with clean normals at several locations, so one person can fill a whole case.
-    nlocs = defaultdict(set)
-    for (loc, code, _), lst in cands.items():
-        if code != "N": continue
-        for t in lst: nlocs[t[1]].add(loc)
+    nlocs, sscore = same_patient_rank({(loc, "Normal" if code == "N" else code, grp, sx): lst for (loc, code, grp, sx), lst in cands.items()})
+    # COPD case patients: adults with a known sex, recorded at 4+ locations, with a diffuse added sound on the chest. All of
+    # their recordings are kept (past the per-location caps below) so Case mode and the vignette can follow ONE person around
+    # the chest. Up to 8 patients, those with the most abnormal locations first.
+    locs, adv = defaultdict(set), defaultdict(set)
+    for (loc, code, grp, _), lst in cands.items():
+        for t in lst:
+            locs[t[1]].add(loc)
+            if code != "N" and loc != "Tc": adv[t[1]].add(loc)
+    ok = [p for p in locs if meta.get(p, {}).get("dx") == "COPD" and meta[p].get("gender") and meta[p].get("age", 0) >= 18
+          and adv[p] and len(locs[p]) >= 4]
+    focus = set(sorted(ok, key=lambda p: (-len(adv[p]), -len(locs[p]), p))[:8])
+    print("ICBHI COPD case patients:", sorted(focus))
     n = 0
-    for (loc, code, grp), lst in sorted(cands.items()):
+    for (loc, code, grp, _), lst in sorted(cands.items()):
         cap = per_trach if loc == "Tc" else per_normal if code == "N" else per_diffuse
-        rank = (lambda t: (-len(nlocs[t[1]]), t[0])) if code == "N" else (lambda t: t[0])
-        seen = set()
+        # Normals: patients without lung disease first (Healthy, URTI: all children in ICBHI), then the same-patient ranking.
+        # ICBHI has no healthy adults, so adult normals are normal breath cycles from patients with COPD and the like.
+        sick = lambda pid: meta.get(pid, {}).get("dx", "") not in ("Healthy", "URTI")
+        rank = (lambda t: (sick(t[1]), -len(nlocs[t[1]]), sscore[t[1]], t[0])) if code == "N" else (lambda t: t[0])
+        seen, taken = set(), 0
         for s, pid, x, a, b in sorted(lst, key=rank):
-            if pid in seen: continue
+            if pid in seen or (pid not in focus and taken >= cap): continue
             seg = loop_seg(x, int(a * RATE), int((b - a) * RATE), 80)
             if seg is None: continue
-            seen.add(pid)
+            seen.add(pid); taken += pid not in focus
             m = meta.get(pid, {})
             c = {"file": save(f"I_{pid}_{loc}_{code}.wav", seg), "kind": "lung", "condition": LABEL[code],
                  "src": "icbhi", "patient": f"icbhi:{pid}", "gender": m.get("gender", ""), "at": ICBHI_AT[loc]}
@@ -314,7 +419,6 @@ def icbhi(per_trach=2, per_normal=2, per_diffuse=2):
             if "dx" in m: c["dx"] = m["dx"]
             if loc != "Tc" and code != "N": c["spread"] = "diffuse"
             clips.append(c); n += 1
-            if len(seen) == cap: break
     print("ICBHI", n)
 
 # ---------- manikin: HLS-CMDS (already in sounds/) ----------
@@ -362,12 +466,41 @@ def check_cases_and_vignettes():
         for fid, m in spec.get("expect", {}).items():
             assert fid in spec["findings"], (name, fid)
             assert set(m) <= sites and set(m.values()) <= levels, (name, fid, m)
+    # Lung cases: every exported session has all six channels, a case condition cases.json knows, and that condition's
+    # findings are exactly the session's clear findings (faint ones may add to a channel's own tags, not the case's).
+    conds, sess = load("cases.json")["conditions"], defaultdict(list)
+    for c in clips:
+        if c.get("lungCase"): sess[c["patient"]].append(c)
+    for p, cs in sess.items():
+        case = cs[0]["lungCase"]
+        assert sorted(c["at"] for c in cs) == sorted(HF_AT.values()), (p, "lung case is missing channels")
+        assert {c["lungCase"] for c in cs} == {case} and conds.get(case, {}).get("kind") == "lung", (p, case, "not a lung case in cases.json")
+        clear = {f for c in cs for f, s in c["marks"].items() if s == "clear"}
+        assert set(conds[case]["findings"]) == clear, (p, case, clear)
     by_pt, tags, loud = defaultdict(set), defaultdict(set), defaultdict(set)
     for c in clips:
         by_pt[c.get("patient")].add((c["condition"], c["gender"])); tags[c.get("patient")].update(c.get("findings", []))
         if c.get("loudest"): loud[c["patient"]].add(c["at"])
+    S = load("sites.json")
     for v in load("vignettes.json")["vignettes"]:
         sex = {"female": "F", "male": "M"}[v["stem"]["sex"]]
+        if v.get("kind") == "lung":
+            # A lung vignette is one recorded ICBHI patient: the recordings in 'use' must exist, belong to an adult with the
+            # story's diagnosis, sex and age, carry exactly the vignette's findings, and play at exactly the sites in 'where'.
+            used = []
+            for at, cond in v["use"].items():
+                hit = [c for c in clips if c.get("patient") == v["patient"] and c["at"] == at and c["condition"] == cond]
+                assert hit, (v["id"], at, cond, "no such recording")
+                used.append(hit[0])
+            assert all(c.get("dx") == v["condition"] and c["gender"] == sex and c.get("age") == str(v["stem"]["age"]) and c.get("ageGroup") == "adult" for c in used), (v["id"], "patient does not match the story")
+            assert set(v["findings"]) == {f for c in used if c["condition"] != "Normal" for f in c["findings"]}, (v["id"], "findings differ from the recordings used")
+            heard = set()
+            for c in used:
+                if c["condition"] == "Normal": continue
+                r = S["recordingSites"][c["at"]]
+                heard |= {k for k, n in S["sites"].items() if n.get("zone") == "vesicular" and n.get("aspect") == r["aspect"] and ("R" if n["at"]["x"] < 0 else "L") == r["side"]}
+            assert set(v["where"]) == heard, (v["id"], "'where' differs from where the recordings play", sorted(heard))
+            continue
         assert (v["condition"], sex) in by_pt[v["patient"]], (v["id"], "patient/condition/sex do not match clips.json")
         assert set(v["findings"]) == tags[v["patient"]], (v["id"], "findings differ from the patient's clips", tags[v["patient"]])
         assert set(v["loudest"]) <= sites, v["id"]
@@ -387,9 +520,10 @@ def vignette_doc():
         out += [f"## {i}. {v['title']}", "",
                 f"**Recording:** `{v['patient']}` ({v['condition']}). **Findings:** " + ", ".join(F[f] for f in v["findings"]) + ".", "",
                 f"**{'An' if str(st['age']).startswith('8') or st['age'] in (11, 18) else 'A'} {st['age']}-year-old {who}.** {st['complaint']} {st['history']}", "",
-                f"**Exam.** {st['exam']} " + "; ".join(f"{k} {x}" for k, x in st["vitals"].items()) + ". Heart rate and rhythm: count from the recording.", "",
+                f"**Exam.** {st['exam']} " + "; ".join(f"{k} {x}" for k, x in st["vitals"].items()) + ("." if v.get("kind") == "lung" else ". Heart rate and rhythm: count from the recording."), "",
                 f"**On auscultation (answer).** {v['auscultation']}", "",
-                f"**Loudest:** " + (", ".join(S[s]["name"] for s in v["loudest"]) or "nowhere (no murmur)") + f". **Diagnosis:** {v['diagnosis']}", ""]
+                (f"**Added sounds at:** " + ", ".join(S[s]["name"] for s in v["where"]) if v.get("kind") == "lung" else
+                 f"**Loudest:** " + (", ".join(S[s]["name"] for s in v["loudest"]) or "nowhere (no murmur)")) + f". **Diagnosis:** {v['diagnosis']}", ""]
         for q in v["questions"]:
             out += [f"- *{q['q']}* " + " / ".join(("**" + o + "**") if o == q["answer"] else o for o in q["options"])]
         out += ["", f"**Teaching point.** {v['teach']}", ""]

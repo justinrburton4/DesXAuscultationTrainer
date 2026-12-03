@@ -1,5 +1,5 @@
 {
- "_about": "v2 anterior site layout (roadmap R2). Every node is placed from ONE anatomical model ('anatomy'), so nodes at the same intercostal space line up. Node 'at' is in cm from the sternal notch: x is distance from the midline (negative = patient's right, the viewer's left), and either 'ics' (the intercostal space; its height at that x comes from the rib model) or 'y' (cm below the notch, negative = above). The page converts cm to diagram units with 'unitsPerCm'. Open v2/?landmarks to draw the ribs, sternum, clavicles and lines over the torso for review. Which nodes: the heart areas of the standard rib-cage diagram plus Erb's point; 11 lung nodes placed per docs/LUNG_SITES.md (revised 2026-12-01 from the reference mannequin's layout): trachea, apices, upper chest (2nd ICS MCL), mid-chest (4th ICS MCL: right middle lobe and lingula), axillae (5th ICS mid-axillary line, drawn at 15 cm because the MAL is the outline's edge in a front view) and bases (6th ICS anterior axillary line). 'regions' are the lung lobes under a node (two = boundary node). 'aliases' map old v1 heart/sticker codes and renamed v2 lung codes (RIC, LIC, RLAT, LLAT) to a site (null = retired), so old tags keep working. 'recordingSites' are where lung clips were recorded: a clip plays at the nearest node that shares its lobe; with 'regionFill' true, at every such node. 'zone' is the normal breath-sound zone and 'aspect' front (anterior) or side (lateral); both are used by the placement rules in 'rules'. Clips and where they were recorded come from v2/clips.json (built by build_v2.py).",
+ "_about": "v2 site layout (roadmap R2): a front view and a back view ('view'). Every node is placed from ONE anatomical model ('anatomy'), so nodes at the same intercostal space line up. Node 'at' is in cm from the sternal notch: x is distance from the midline (negative = patient's right, the viewer's left), and either 'ics' (the intercostal space; its height at that x comes from the rib model) or 'y' (cm below the notch, negative = above). The page converts cm to diagram units with 'unitsPerCm'. Open v2/?landmarks to draw the ribs, sternum, clavicles and lines over the torso for review. Which nodes: the heart areas of the standard rib-cage diagram plus Erb's point; Front lung nodes (7, per docs/LUNG_SITES.md, trimmed 2026-12-02): trachea, upper chest (2nd ICS MCL), mid-chest (4th ICS MCL: right middle lobe and lingula) and axillae (5th ICS mid-axillary line, drawn at 13.5 cm so the node sits inside the outline in a front view). Back lung nodes (8, added 2026-12-02): apices, upper and lower interscapular, and bases below the scapular tip; their 'at' is in 'anatomyBack' coordinates. The front supraclavicular apices and anterolateral bases were retired: their codes are aliases for the back apices and bases. 'regions' are the lung lobes under a node (two = boundary node). 'aliases' map old v1 heart/sticker codes and renamed v2 lung codes (RIC, LIC, RLAT, LLAT) to a site (null = retired), so old tags keep working. 'recordingSites' are where lung clips were recorded: a clip plays at the nearest node in the same view that shares its lobe ('playsAt' overrides this, with the reason in 'playsAtWhy'); with 'regionFill' true, at every such node. 'zone' is the normal breath-sound zone and 'aspect' front (anterior), side (lateral) or back (posterior); both are used by the placement rules in 'rules'. Clips and where they were recorded come from v2/clips.json (built by build_v2.py).",
  "sites": {
   "AO": {
    "kind": "heart",
@@ -9,7 +9,8 @@
    "at": {
     "x": -2.5,
     "ics": 2
-   }
+   },
+   "view": "front"
   },
   "PUL": {
    "kind": "heart",
@@ -19,7 +20,8 @@
    "at": {
     "x": 2.5,
     "ics": 2
-   }
+   },
+   "view": "front"
   },
   "ERB": {
    "kind": "heart",
@@ -27,9 +29,11 @@
    "name": "Erb's point",
    "landmark": "3rd intercostal space, left sternal border",
    "at": {
-    "x": 4.0,
-    "ics": 3
-   }
+    "x": 2.5,
+    "y": 9.55
+   },
+   "atWhy": "Lower 3rd ICS (the 3rd ICS is centred at 9.1 cm), on the same line as pulmonic and tricuspid and midway between them, as most trainers draw it; nodes need 3 cm between centres.",
+   "view": "front"
   },
   "TRI": {
    "kind": "heart",
@@ -37,9 +41,11 @@
    "name": "Tricuspid area",
    "landmark": "4th intercostal space, left lower sternal border",
    "at": {
-    "x": 2.0,
-    "ics": 4
-   }
+    "x": 2.5,
+    "y": 12.6
+   },
+   "atWhy": "Lower 4th ICS (centred at 11.7 cm, 5th rib about 13 cm), moved down so Erb's point fits between it and pulmonic.",
+   "view": "front"
   },
   "MIT": {
    "kind": "heart",
@@ -49,51 +55,23 @@
    "at": {
     "x": 9.0,
     "ics": 5
-   }
+   },
+   "view": "front"
   },
   "TRACH": {
    "kind": "lung",
    "short": "TR",
    "name": "Trachea",
-   "landmark": "Over the trachea, above the sternal notch",
+   "landmark": "Over the trachea, just above the sternal notch",
    "at": {
     "x": 0,
-    "y": -4.0
+    "y": -0.5
    },
    "regions": [
     "TRACHEA"
    ],
-   "zone": "tracheal"
-  },
-  "RSC": {
-   "kind": "lung",
-   "short": "SC",
-   "name": "Right apex",
-   "landmark": "Above the right clavicle, over the lung apex",
-   "at": {
-    "x": -5.5,
-    "y": -1.5
-   },
-   "regions": [
-    "RUL"
-   ],
-   "zone": "vesicular",
-   "aspect": "anterior"
-  },
-  "LSC": {
-   "kind": "lung",
-   "short": "SC",
-   "name": "Left apex",
-   "landmark": "Above the left clavicle, over the lung apex",
-   "at": {
-    "x": 5.5,
-    "y": -1.5
-   },
-   "regions": [
-    "LUL"
-   ],
-   "zone": "vesicular",
-   "aspect": "anterior"
+   "zone": "tracheal",
+   "view": "front"
   },
   "RUP": {
    "kind": "lung",
@@ -108,7 +86,8 @@
     "RUL"
    ],
    "zone": "vesicular",
-   "aspect": "anterior"
+   "aspect": "anterior",
+   "view": "front"
   },
   "LUP": {
    "kind": "lung",
@@ -123,7 +102,8 @@
     "LUL"
    ],
    "zone": "vesicular",
-   "aspect": "anterior"
+   "aspect": "anterior",
+   "view": "front"
   },
   "RMID": {
    "kind": "lung",
@@ -138,7 +118,8 @@
     "RML"
    ],
    "zone": "vesicular",
-   "aspect": "anterior"
+   "aspect": "anterior",
+   "view": "front"
   },
   "LMID": {
    "kind": "lung",
@@ -153,7 +134,8 @@
     "LUL"
    ],
    "zone": "vesicular",
-   "aspect": "anterior"
+   "aspect": "anterior",
+   "view": "front"
   },
   "RAX": {
    "kind": "lung",
@@ -161,7 +143,7 @@
    "name": "Right axilla",
    "landmark": "5th intercostal space, mid-axillary line",
    "at": {
-    "x": -15.0,
+    "x": -13.5,
     "ics": 5
    },
    "regions": [
@@ -169,7 +151,8 @@
     "RLL"
    ],
    "zone": "vesicular",
-   "aspect": "lateral"
+   "aspect": "lateral",
+   "view": "front"
   },
   "LAX": {
    "kind": "lung",
@@ -177,7 +160,7 @@
    "name": "Left axilla",
    "landmark": "5th intercostal space, mid-axillary line",
    "at": {
-    "x": 15.0,
+    "x": 13.5,
     "ics": 5
    },
    "regions": [
@@ -185,37 +168,138 @@
     "LLL"
    ],
    "zone": "vesicular",
-   "aspect": "lateral"
+   "aspect": "lateral",
+   "view": "front"
   },
-  "RBASE": {
+  "RPA": {
    "kind": "lung",
-   "short": "BAS",
-   "name": "Right base",
-   "landmark": "6th intercostal space, just behind the anterior axillary line",
+   "view": "back",
+   "short": "AP",
+   "name": "Right apex (back)",
+   "landmark": "Above the right shoulder blade, beside the spine (about T1 to T2)",
    "at": {
-    "x": -13.4,
-    "ics": 6
+    "x": -5.0,
+    "y": -1.5
+   },
+   "regions": [
+    "RUL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
+  },
+  "LPA": {
+   "kind": "lung",
+   "view": "back",
+   "short": "AP",
+   "name": "Left apex (back)",
+   "landmark": "Above the left shoulder blade, beside the spine (about T1 to T2)",
+   "at": {
+    "x": 5.0,
+    "y": -1.5
+   },
+   "regions": [
+    "LUL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
+  },
+  "RPU": {
+   "kind": "lung",
+   "view": "back",
+   "short": "UP",
+   "name": "Right upper back",
+   "landmark": "Between the right shoulder blade and the spine, T3 to T4",
+   "at": {
+    "x": -4.5,
+    "y": 3.5
+   },
+   "regions": [
+    "RUL",
+    "RLL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
+  },
+  "LPU": {
+   "kind": "lung",
+   "view": "back",
+   "short": "UP",
+   "name": "Left upper back",
+   "landmark": "Between the left shoulder blade and the spine, T3 to T4",
+   "at": {
+    "x": 4.5,
+    "y": 3.5
+   },
+   "regions": [
+    "LUL",
+    "LLL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
+  },
+  "RPL": {
+   "kind": "lung",
+   "view": "back",
+   "short": "LOW",
+   "name": "Right lower back",
+   "landmark": "Between the right shoulder blade and the spine, T5 to T6",
+   "at": {
+    "x": -4.5,
+    "y": 9.0
    },
    "regions": [
     "RLL"
    ],
    "zone": "vesicular",
-   "aspect": "lateral"
+   "aspect": "posterior"
   },
-  "LBASE": {
+  "LPL": {
    "kind": "lung",
-   "short": "BAS",
-   "name": "Left base",
-   "landmark": "6th intercostal space, just behind the anterior axillary line",
+   "view": "back",
+   "short": "LOW",
+   "name": "Left lower back",
+   "landmark": "Between the left shoulder blade and the spine, T5 to T6",
    "at": {
-    "x": 13.4,
-    "ics": 6
+    "x": 4.5,
+    "y": 9.0
    },
    "regions": [
     "LLL"
    ],
    "zone": "vesicular",
-   "aspect": "lateral"
+   "aspect": "posterior"
+  },
+  "RPB": {
+   "kind": "lung",
+   "view": "back",
+   "short": "BAS",
+   "name": "Right base (back)",
+   "landmark": "Below the tip of the right shoulder blade, scapular line, about T8 to T10",
+   "at": {
+    "x": -10.0,
+    "y": 16.5
+   },
+   "regions": [
+    "RLL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
+  },
+  "LPB": {
+   "kind": "lung",
+   "view": "back",
+   "short": "BAS",
+   "name": "Left base (back)",
+   "landmark": "Below the tip of the left shoulder blade, scapular line, about T8 to T10",
+   "at": {
+    "x": 10.0,
+    "y": 16.5
+   },
+   "regions": [
+    "LLL"
+   ],
+   "zone": "vesicular",
+   "aspect": "posterior"
   }
  },
  "aliases": {
@@ -228,7 +312,11 @@
   "RIC": "RUP",
   "LIC": "LUP",
   "RLAT": "RAX",
-  "LLAT": "LAX"
+  "LLAT": "LAX",
+  "RSC": "RPA",
+  "LSC": "LPA",
+  "RBASE": "RPB",
+  "LBASE": "LPB"
  },
  "recordingSites": {
   "RUA": {
@@ -330,7 +418,9 @@
     "RLL"
    ],
    "landmark": "10th intercostal space, right mid-axillary line (low on the side, toward the back)",
-   "src": "HF_Lung_V1 channel L4"
+   "src": "HF_Lung_V1 channel L4",
+   "playsAt": "RPB",
+   "playsAtWhy": "The 10th ICS at the mid-axillary line is below the lung edge at the side and level with the posterior base, so it plays at the back base, the nearest lower-lobe node at that height (the axilla node is five rib spaces higher)."
   },
   "HF_L5": {
    "at": {
@@ -364,12 +454,14 @@
    ],
    "landmark": "10th intercostal space, low on the left side",
    "src": "HF_Lung_V1 channel L8",
-   "check": "The dataset lists L8 as the 10th ICS on the left midclavicular line, which is below the lung there. It mirrors L4 (right mid-axillary line), so it is placed as the left mid-axillary line. [clinician check]"
+   "check": "The dataset lists L8 as the 10th ICS on the left midclavicular line, which is below the lung there. It mirrors L4 (right mid-axillary line), so it is placed as the left mid-axillary line. [clinician check]",
+   "playsAt": "LPB",
+   "playsAtWhy": "The 10th ICS at the mid-axillary line is below the lung edge at the side and level with the posterior base, so it plays at the back base, the nearest lower-lobe node at that height (the axilla node is five rib spaces higher)."
   },
   "ICBHI_Tc": {
    "at": {
     "x": 0,
-    "y": -4
+    "y": -1.5
    },
    "regions": [
     "TRACHEA"
@@ -399,6 +491,18 @@
    "side": "R",
    "aspect": "lateral",
    "landmark": "right side of the chest (exact spot not logged)",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Pl": {
+   "side": "L",
+   "aspect": "posterior",
+   "landmark": "back of the left chest (exact spot not logged)",
+   "src": "ICBHI 2017"
+  },
+  "ICBHI_Pr": {
+   "side": "R",
+   "aspect": "posterior",
+   "landmark": "back of the right chest (exact spot not logged)",
    "src": "ICBHI 2017"
   }
  },
@@ -445,5 +549,33 @@
   "zone": "P4. Only the side (front or lateral) is known: normal breath sounds only, at every vesicular node on that side and aspect. Other adventitious sounds with no known spot are not used.",
   "tracheal": "Tracheal recordings play only at TRACH, and chest recordings never play there.",
   "stridor": "P6. Stridor plays only at TRACH."
+ },
+ "anatomyBack": {
+  "_about": "Adult back, cm. Same scale and vertical reference as 'anatomy': y is cm below the level of the sternal notch (about the T2-T3 disc), and x is distance from the spine (negative = patient's right). The back view is drawn as seen from behind, so the patient's right is on the viewer's right. Vertebral bodies are about 2.3 cm apart. Levels in node landmarks are spinous processes, as palpated: thoracic spinous processes slope down, so each sits about one body lower (the T7 spinous process, level with the inferior angle, is at the T8 body, about 13 cm). Scapula fitted to the drawn shoulder blades: superior angle at the T2 spinous process, medial border about 6.5 to 7 cm from the spine, inferior angle about 9.5 cm out and 13 cm down. [clinician check]",
+  "vertebra": 2.3,
+  "scapula": {
+   "superior": [
+    6.5,
+    0.5
+   ],
+   "inferior": [
+    9.5,
+    13.0
+   ],
+   "lateral": [
+    14.0,
+    2.5
+   ],
+   "spine": [
+    [
+     6.5,
+     3.0
+    ],
+    [
+     15.0,
+     0.2
+    ]
+   ]
+  }
  }
 }

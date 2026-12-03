@@ -1,14 +1,14 @@
 # Roadmap: v2
 
-How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1, R2 and a first Case mode (R5) built** (v2 beta at `/v2/`, awaiting phone tests), and **v2 audio is wired to the real recording sites**
-(see "R2a" below), the **shared data model (R3)** is in place, and **11 clinical vignettes (R6)** are drafted; the rest is planned. Last updated 2026-12-01.
+How we plan to address the feedback in [FEEDBACK.md](FEEDBACK.md). Status: **R1, R2 and Case mode (R5, heart and lung cases) built** (v2 beta at `/v2/`, awaiting phone tests), and **v2 audio is wired to the real recording sites**
+(see "R2a" below), the **shared data model (R3)** is in place, and **11 clinical vignettes (R6)** are drafted; the rest is planned. Last updated 2026-12-02.
 
 ## Decisions so far
 
 | Decision | Why |
 |----------|-----|
 | v2 stays a **website**, built so it can be wrapped as a native app later | No install, phones get passed around, changes ship instantly. Android and iPhone both worked in testing. |
-| **Anterior only** for now. Back sites come once anterior is settled. | Keep scope small. |
+| **Front and back views** (2026-12-02). Front trimmed to 7 lung sites, back has 8. Was "anterior only" until the front was settled. | Most findings in the lower lobes (heart failure, fibrosis, effusion) are best heard from the back. |
 | Hardware is just the **printed poster with movable NFC circles** | That's what we're testing with. |
 | **No simulated per-site audio.** Every sound at every site is a real recording. | We have no validated way to produce what a site sounds like from a recording made somewhere else (see below). |
 | **No bell/diaphragm toggle** | Our clips are already recorded through a stethoscope, and testers who hold a real stethoscope to the phone get the real effect. |
@@ -107,9 +107,17 @@ tags still open the nearest new node.
   surface-anatomy calls and should be checked by a clinician.
 - New torso artwork that we draw ourselves. Reference figures are copyrighted.
 
+### Back view (built 2026-12-02)
+
+A **Front / Back** switch sits at the top left of the map. The back has 8 lung sites (apices, upper and lower
+interscapular, bases below the scapular tip), drawn as seen from behind with the shoulder blades and spine. A sticker
+for a back site turns the map to the back. The front lost its supraclavicular apices and anterolateral bases (`RSC`
+`LSC` `RBASE` `LBASE`); those codes are now aliases for the back apices and bases, so old stickers still work. Front
+lung sites: trachea, upper chest, mid-chest, axillae. Vignettes stay front only. Details and sources: [LUNG_SITES.md](LUNG_SITES.md).
+
 ## R2a. Audio wired to the real recording sites (built 2026-12-01)
 
-v2 no longer reuses v1's `sounds.json`. `build_v2.py` writes `v2/clips.json` and `sounds/v2/` (about 15 MB). Each clip records
+v2 no longer reuses v1's `sounds.json`. `build_v2.py` writes `v2/clips.json` and `sounds/v2/` (about 34 MB since the lung cases were added on 2026-12-02). Each clip records
 **where it was really recorded**, and the page decides where it may play using DATA_PLAN rules P1, P2, P4 and P6 (written out
 in `sites.json` → `rules`). The "Clips today" column above is replaced by this:
 
@@ -117,10 +125,11 @@ in `sites.json` → `rules`). The "Clips today" column above is replaced by this
 |------|----------------------|
 | `AO` `PUL` `TRI` `MIT` | **BMD-HS adults** (echo-confirmed AS, AR, MR, MS, MVP, AS+AR, MS+MR, multi-valve, normal; 33 patients, each recorded at all four areas in one position), **CirCor children** (12 patients at all four areas, each clip marked murmur *heard* or *not heard* here, and where it's loudest), HLS-CMDS manikin |
 | `ERB` | nothing (no public dataset records there) |
-| `TRACH` | ICBHI tracheal recordings (normal, crackles, wheeze) only. Tracheal clips never play on the chest, and chest clips never play here. |
-| `RUP` `LUP` `RMID` `LMID` | HF_Lung L1/L5/L2/L6 recorded at the spot (P1), manikin (P1), ICBHI normals by side (P4) |
-| `RBASE` `LBASE` | HF_Lung L4/L8 (10th ICS, side) and manikin (6th ICS MCL), nearest in lobe (P2), with "basal crackles are often heard best from the back" |
-| `RSC` `LSC` `RAX` `LAX` | ICBHI normals by side only (P4). HF_Lung has no L3/L7 files, so the axillae have no adventitious sounds yet. Once the ICBHI diagnosis file is added, asthma/COPD wheeze and COPD crackles fill their side (P3, built 2026-12-01). |
+| `TRACH` | ICBHI tracheal recordings (normal, crackles, wheeze, both; adults and children) only. Tracheal clips never play on the chest, and chest clips never play here. |
+| `RUP` `LUP` `RMID` `LMID` | HF_Lung L1/L5/L2/L6 recorded at the spot (P1), manikin (P1), ICBHI normals by side (P4), ICBHI COPD crackles and wheeze by side (P3) |
+| `RPB` `LPB` (back bases, since 2026-12-02) | HF_Lung L4/L8 (10th ICS, side; `playsAt` in sites.json, P2), ICBHI back normals by side (P4), ICBHI COPD crackles and wheeze by side (P3) |
+| `RPA` `LPA` `RPU` `LPU` `RPL` `LPL` (back) | ICBHI back normals by side (P4) and COPD crackles, wheeze and both by side (P3). ICBHI logs only the side, so the three nodes on a side play the same recordings. |
+| `RAX` `LAX` | Manikin lower-chest recordings (6th ICS MCL, nearest in lobe, P2), ICBHI lateral normals by side (P4) and COPD crackles and wheeze by side (P3). HF_Lung has no L3/L7 files. |
 
 What changed in use:
 - **Picking a case follows one recorded patient around the chest** (feedback F3). Tap AO, then MIT, and you hear the *same*
@@ -131,27 +140,38 @@ What changed in use:
   not heard here.", "Different patient."). How a clip was placed is **not shown to users** (per tester feedback, 2026-12-01);
   it lives in `clips.json`, `sites.json` and these docs.
 - Heart cases are grouped: valve disease (adults), murmurs by timing, extra sounds and rhythm.
-- ICBHI adventitious chest clips were dropped from v2 (their height was made up). v1 is unchanged.
+- ICBHI adventitious chest clips were dropped from v2 at first (their height was made up). Since 2026-12-02 only COPD crackles and
+  wheeze come back, played across their whole side (P3). v1 is unchanged.
 - **[clinician check]** HF_Lung L8 is listed as "10th ICS left MCL" (below the lung there), so it's placed as the mirror of
   L4 (left mid-axillary line).
 - **Sources and credits page** (`v2/attributions.html`, linked from the ⓘ popover): every dataset with its authors, DOI,
   license and how the clips were cut. Clip counts are read from `clips.json`, so the page can't drift from what plays.
 
-**Gap-filling pass (2026-12-01).** The build and page are ready for the ICBHI patient metadata, but the two files aren't in
-`New data/` yet. `build_v2.py` picks up `ICBHI_Challenge_demographic_information.txt` and `ICBHI_Challenge_diagnosis.txt` from
+**Gap-filling pass (2026-12-01; metadata added 2026-12-02).** The two ICBHI metadata files are now in `New data/` (see
+[DATA_PLAN.md](DATA_PLAN.md), data-use audit). `build_v2.py` picks up `ICBHI_Challenge_demographic_information.txt` and `ICBHI_Challenge_diagnosis.txt` from
 anywhere under `New data/ICBHI_final_database/`. With them:
 - ICBHI clips carry age, sex and diagnosis. Children (under 18) are tagged `ageGroup: child`, normals are picked per age group,
   and child cases get **real child lung normals** at every lung site, trachea included. Adult cases also get ICBHI fills for
   the trachea, apices and axillae. Case fills now require a matching age group, and a clip with no known age is never used as one.
 - Chest wheeze from asthma or COPD patients, and chest crackles from COPD patients, are imported with `spread: diffuse` and play
   across their side (rule P3). This gives the axillae and apices their first adventitious sounds.
-- Checked in the browser with stand-in metadata (not shipped): child cases filled all 11 lung sites, and wheeze reached `RAX`/`LAX`.
-  With the real files absent, the build output is unchanged except that the ICBHI normals now come from patients recorded at
-  several spots (so one person can fill more of a case).
+- With the real files (2026-12-02): adult heart cases fill all 15 lung nodes, and child cases fill all of them except `RAX` for
+  girls (no girl recorded on the right side). Only one ICBHI patient has asthma, with no usable wheeze, so the P3 sounds are COPD only.
+  ICBHI has no healthy adults, so adult ICBHI normals are normal breaths from COPD patients **[clinician check]**.
 
-Getting the files: the official site's certificate had expired on 2026-12-01, so the automatic download was blocked.
-Download both from bhichallenge.med.auth.gr (or the ICBHI paper's supplementary material), put them in
-`New data/ICBHI_final_database/` and run `python build_v2.py`.
+Getting the files: the official site's certificate had expired, so they came from two independent GitHub mirrors with
+identical files (`evelyn0414/OPERA` and `davidesalvi/ICBHI_2017`).
+
+### Using the ICBHI diagnoses (built 2026-12-02)
+
+- **Explore:** a "COPD" search entry (added sounds from patients with COPD, chest only). The readout says "Recorded from a patient
+  with COPD". Adult "Normal" clips say "A normal breath cycle from a patient with COPD", since ICBHI has no healthy adults.
+- **Case mode:** COPD lung cases from ICBHI patients recorded at 3+ places with added sounds at 2+ of them (12 patients; one spot
+  alone isn't diffuse). A site plays the patient's recording for its side and view (rule P3), the added sound where both exist.
+  Unrecorded sites and the trachea stay dimmed. The reveal names the diagnosis and says sounds can't make it (`dxTeach`).
+- **Vignette:** one lung vignette (`copd`, ICBHI 198, a 71-year-old man), with a lung path in `vignette.html`. The build checks
+  that `use` and `where` match the clips. Advice follows NICE NG115 (spirometry) and NG12 (chest X-ray). **Clinician check:** X-ray
+  timing, and that crackles suit the story.
 
 ## R3. Shared data model
 
@@ -181,7 +201,7 @@ Download both from bhichallenge.med.auth.gr (or the ICBHI paper's supplementary 
 - **Search runs on the tags.** One entry per finding, grouped by category, plus each diagnosis (AS, MR, …) as its own entry.
   "Tracheal breath sounds" and "Vesicular breath sounds" are now separate. Before, any normal lung clip matched both.
 - Still to do: a clinician pass over the list and the condition-to-finding map, and lung pathologies (asthma, COPD, heart
-  failure, pneumonia) with their own `expect` maps once lung cases exist.
+  failure, pneumonia) with their own `expect` maps. Lung cases exist (R5, finding-based), but HF_Lung has no diagnoses.
 
 ## R4. Explore mode (decided 2026-11-30, mostly built in v2)
 
@@ -221,15 +241,35 @@ scoring display are still open.
 expected-findings maps and teaching lines are in [`v2/cases.json`](../v2/cases.json) (a draft for clinician review). The
 pool is 45 patients: 33 BMD-HS adults and 12 CirCor children. What's in this version and what isn't:
 - Each site's clip is fixed at case start and saved in the session, so it survives a reload or a sticker opening a new tab.
-- Adult cases fill the six lung sites that have adult normals (upper chest, mid-chest and base, from HF_Lung and the manikin,
-  matched to the patient's sex). The trachea, apices and axillae stay dimmed: their only normals are ICBHI, whose ages are unknown.
-- Child cases have **no lung fills** (no child lung normals yet), so all lung sites are dimmed.
-- *Both gaps close once the ICBHI demographics file is added and the build is re-run (see R2a, gap-filling pass). The page and
-  `cases.json` already use ICBHI children for child cases and ICBHI adults for adult cases.*
+- Adult cases fill all 15 lung nodes with normals: the front and the back bases from one HF_Lung patient, the axillae from the manikin
+  or ICBHI, and the trachea and upper back from an ICBHI adult of the patient's sex. The front and back can be two different people.
+- Child cases fill every lung node from ICBHI children, except `RAX` for girls (no girl recorded on the right side).
+- *(Until 2026-12-02, adult cases left the trachea, apices and axillae dimmed and child cases had no lung fills. The ICBHI
+  metadata closed both gaps.)*
 - Heart sites are never filled from another person. Every case patient is recorded at all four valve areas, and Erb's point
   stays dimmed.
 - The answer chips are optional. Reveal works without them, so a facilitator can run it as a group discussion. There's no score.
-- Not yet: lung cases, a per-site map drawn on the diagram beyond the loudest-site ring, and clinician sign-off on `cases.json`.
+- Not yet: a per-site map drawn on the diagram beyond the loudest-site ring, and clinician sign-off on `cases.json`.
+
+**Lung cases built 2026-12-02.** One HF_Lung_V1 session is one patient: the device records six channels at the same moment,
+and they play at `RUP`, `RMID`, `RPB` (right) and `LUP`, `LMID`, `LPB` (left). `build_v2.py` (`hf_sessions`) exports
+whole sessions (all six channels from the same 15 s segment, patient `hflung:<session>`), keeping each channel's own labels.
+These clips are for Case mode only; Explore keeps its hand-picked HF_Lung clips.
+- **Pool:** 20 sessions picked round-robin across the case findings (crackles, wheeze, rhonchi and their combinations),
+  preferring sessions where the finding is heard at some sites and absent at others. 29 sessions qualify; the cap keeps
+  `sounds/v2/` small (each session adds about 0.6 MB). Raise `hf(sessions=…)` to use more.
+- **Per site, measured (like CirCor):** *heard* (a clear added sound: 3+ crackles, or wheeze/rhonchi for 15%+ of the loop),
+  *faint* (the annotator marked it, but below that) or *not heard*. HF_Lung has no diagnoses, so the case is the finding,
+  not a disease.
+- **Questions:** what added sounds (Normal, crackles, wheeze, rhonchi or a combination), then select every site where you hear
+  them. "Where" is right when every clearly heard site is picked and no silent one is; faint sites count either way.
+- **Reveal:** the chest rings the sites where sounds were heard and marks the group's picks right or wrong. A table lists all six
+  sites with what was marked there ("Crackles", "Wheeze (faint)", "No added sounds") and whether the group listened.
+- Heart sites stay dimmed (no heart recording from this person). So do the trachea, axillae and upper/lower back, which the
+  device didn't cover: an added sound could be there, so filling them with someone else's normal would be a guess.
+- New cases alternate evenly between heart and lung. HF_Lung has no sexes, so lung cases only come up with no sex chosen.
+- Still to do: a clinician check of the heard/faint thresholds and the teaching lines; lung pathologies with diagnoses
+  (asthma, COPD, heart failure, pneumonia) need a dataset that has them (ICBHI with its diagnosis file).
 
 **The picture:** a group of med students around one poster and phone, like a class with a patient. They listen at
 several sites, discuss, and agree on **what the finding is, where it is loudest, and what it means**. The patient must
@@ -284,10 +324,10 @@ as well as for solo practice. There's no score in the first build.
 |--------|----------|-------------------------------|-----------------|
 | CirCor (children) | 9 with murmurs (early, mid, holosystolic), 3 normal, all 4 valve sites | **Measured on the patient:** each site labeled murmur heard / not heard, and the loudest site | Timing only. CirCor has no diagnosis, so this step is skipped. |
 | BMD-HS (adults) | 33 (AS, AR, MS, MR, AS+AR, MS+MR, multi-valve, normal, 1 MVP), all 4 valve sites | **Clinical expectation** for the lesion (decided 2026-12-01; see below) | Echo-confirmed lesion |
-| HF_Lung (lungs) | 12 patients, 2–6 sites, some with different findings at different sites | Per-site labels | n/a |
+| HF_Lung (lungs) | 20 sessions (of 29 that qualify), all 6 channels from one moment, findings differ by site | **Measured per site** from the labels: heard / faint / not heard | n/a (no diagnoses) |
 
-**Lungs come after heart cases.** Most HF_Lung patients are missing several of the 11 nodes, so lung cases would be
-mostly dimmed sites. Revisit once RespiratoryDatabase@TR is in (D).
+**Lungs came after heart cases** and were built 2026-12-02 (above). With the nodes now fixed, the six HF_Lung channels
+reach six of the 15 lung nodes, front and back, which is enough for a "where is it heard" case. The other nine stay dimmed.
 
 ### Answer key for the BMD-HS adults (decided 2026-12-01)
 
@@ -352,8 +392,8 @@ How they're built:
 - **Stories don't describe lung findings**, because Case mode fills the lung sites with normal recordings.
 - Each has the answer (findings, loudest site, diagnosis), 1–2 follow-up questions with choices, a teaching point, and a
   "clinician check" note where the recording may not show the classic sign (for example, the MS rumble in a supine diaphragm recording).
-- **No lung vignettes yet.** HF_Lung has no diagnoses, so its crackles and wheezes can't honestly be given a story. The ICBHI
-  diagnosis file would bring real asthma, COPD and pneumonia patients (see R2a).
+- **One lung vignette, COPD (built 2026-12-02).** HF_Lung has no diagnoses, so its crackles and wheezes can't honestly be given a
+  story. ICBHI's diagnoses give COPD; it has almost no asthma or pneumonia (see R2a), so none for those.
 - Next: clinician review of the stories and answer keys.
 
 **Vignette mode (built 2026-12-01):** [`v2/vignette.html`](../v2/vignette.html), reached from a third mode button (Vignette) in
@@ -407,10 +447,10 @@ Owners, order and whether each is in scope for the 05 MAR 2027 deadline are not 
 |---|-----|-----------|-------|--------------------|
 | A1 | Audience | Health workers in LMICs, including non-physician primary workers | Medical and nursing students (PRODUCT.md) | Add the user group, write real personas and a journey map, test with a primary-care worker |
 | A2 | Offline use | Resource-constrained settings | Static site, online only, NFC phone needed, iPhone opens a tab per tag | Service worker to cache the page and clips (~15 MB), or a native wrapper (see R1) |
-| A3 | Lung coverage | Respiratory disease equal to heart; crackles, rhonchi, wheeze, stridor | No lung cases or vignettes; axillae and apices normal only; no stridor recording | See R2a gap-filling pass, R5 lungs, R6 lung vignettes |
+| A3 | Lung coverage | Respiratory disease equal to heart; crackles, rhonchi, wheeze, stridor | **Lung cases built 2026-12-02** (20 HF_Lung sessions, six sites each, by finding rather than diagnosis). Every lung node has crackles or wheeze in Explore. Still no lung vignettes and no stridor recording | Lung vignettes or diagnosis cases from ICBHI COPD patients (see R6); stridor needs our own recordings |
 | A4 | Cost and hours | Under $300 to manufacture, 300 development hours, by 05 MAR 2027 | Not tracked | Keep a bill of materials and an hours log in `docs/` |
-| A5 | Posterior sites | Prior art (MATT) covers anterior and posterior | Anterior only, by choice | Revisit once anterior is settled (basal crackles are best heard from the back) |
-| A6 | Referral | Know when further investigation or referral is needed | Only the school-screening child vignette ends in "refer for echo" | Add a refer / don't refer question to more vignettes |
+| A5 | Posterior sites | Prior art (MATT) covers anterior and posterior | **Built 2026-12-02:** Front / Back switch in v2 with 8 back sites; front trimmed to 7 lung sites | Print the back poster; clinician check of back landmarks; back sites have normals only (plus HF_Lung crackles and wheeze at the bases) until a source with logged back spots is added |
+| A6 | Referral | Know when further investigation or referral is needed | **Done 2026-12-02:** every vignette ends with a referral question using three tiers (urgent about 2 weeks, soon 4 to 6 weeks, routine a few months, or none). Palpitation cases include an ECG. Checked against NICE NG208 and the 2020 ACC/AHA guideline | Clinician check of the tiers and pre-referral steps; no wrong-but-responsible distractors yet |
 | A7 | AI stethoscopes | Prepare learners for conventional and AI-enabled stethoscopes | No placement feedback or recording practice | Decide whether this is in scope |
 
 ## Open questions

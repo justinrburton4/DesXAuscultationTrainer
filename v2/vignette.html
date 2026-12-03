@@ -77,7 +77,14 @@
   /* Mode switch: v2's Explore / Case control with Vignette added */
   .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
   .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
-  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .modes { position:relative; isolation:isolate; --i:0; }
+  .modes button { position:relative; transition:scale .15s var(--ease); }
+  .modes button:active { scale:.96; }
+  .modes button[aria-pressed="true"], .modes button[aria-pressed="true"]:hover { color:var(--bg); }
+  /* Selection thumb: one element that moves to the chosen mode (--i), so the change reads as a slide, not a swap. */
+  .modes-thumb { position:absolute; z-index:-1; top:3px; bottom:3px; left:3px; width:calc((100% - 10px) / 3); border-radius:9px;
+                 background:var(--ink); transform:translateX(calc(var(--i) * (100% + 2px))); pointer-events:none; }
+  html.no-vt .modes-thumb { transition:transform var(--vt-dur, .3s) var(--ease); }
   .modes button:hover { color:var(--ink); }
 
   /* Step rail: where the group is in the case. Plain text, it carries real information (and lets a facilitator jump back). */
@@ -139,7 +146,8 @@
   .map { position:relative; }
   .map svg { width:100%; height:auto; max-height:56vh; display:block; margin:0 auto; }
   .torso { fill:var(--body); }
-  .sternum { stroke:var(--bg); stroke-width:1; stroke-dasharray:2 4; stroke-linecap:round; }
+  .feat { fill:#000; opacity:.28; pointer-events:none; }   /* darkens the body by the artwork's 101/141 ratio in either theme */
+  .sternum { stroke:#000; opacity:.28; pointer-events:none; stroke-width:1; stroke-dasharray:2 4; stroke-linecap:round; }
   .side { font:600 8px var(--font); fill:var(--mute); }
   .site { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
   .site .hit { fill:transparent; }
@@ -231,7 +239,44 @@
   /* Phones: the chest shows on the answer step only when the question is answered on it */
   @media (max-width:959px) { .wide-only { display:none; } }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .site.active .ring { animation:none; opacity:.5; transform:scale(1.3); } }
+
+  /* Mode switching motion. Timing follows the shared-axis pattern (Material motion spec): 300ms, outgoing content fades
+     in the first 90ms, incoming fades in over the next 210ms, both slide 30px along the Explore -> Case -> Vignette axis,
+     on the decelerating curve iOS uses for navigation. Only what changes moves: the header stays put, the selection
+     thumb slides between modes like an iOS segmented control, and the labels' colours cross-fade under it.
+     Reduce Motion swaps the slides for a plain dissolve, as iOS does. */
+  @view-transition { navigation:auto; }
+  .site-header { view-transition-name:site-header; }
+  .modes { view-transition-name:modes; }
+  .modes-thumb { view-transition-name:modes-thumb; }
+  .modes [data-mode="explore"] { view-transition-name:mode-explore; }
+  .modes [data-mode="case"] { view-transition-name:mode-case; }
+  .modes [data-mode="vignette"] { view-transition-name:mode-vignette; }
+  html { --vt-dur:300ms; --vt-x:0px; }
+  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:var(--ease); }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration:var(--vt-dur); }
+  /* Cross-page (to and from Vignette): the whole page is the moving layer. */
+  ::view-transition-old(root) { animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
+  ::view-transition-new(root) { animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.vt-fwd, html:active-view-transition-type(forward) { --vt-x:30px; }
+    html.vt-back, html:active-view-transition-type(back) { --vt-x:-30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) { animation:none; }
+    ::view-transition-old(*), ::view-transition-new(*) { animation-duration:150ms; }
+  }
+  @keyframes vt-fade-out { to { opacity:0; } }
+  @keyframes vt-fade-in { from { opacity:0; } }
+  @keyframes vt-slide-out { to { transform:translateX(calc(var(--vt-x) * -1)); } }
+  @keyframes vt-slide-in { from { transform:translateX(var(--vt-x)); } }
 </style>
+<script>
+// Direction for the cross-page mode transition (Vignette sits to the right of Explore and Case). In <head> so
+// pagereveal is heard: it fires before the first frame, which can come before the end of <body> is parsed.
+addEventListener('pageswap', e => { e.viewTransition && e.viewTransition.types.add('back'); });
+addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types.add('forward'); });
+</script>
 </head>
 <body>
 <div class="site-header">
@@ -250,6 +295,7 @@
 <div id="unlock"><button type="button" id="unlockBtn">Tap to play</button></div>
 
 <script>
+
 const $ = s => document.querySelector(s), app = $('#app'), ROOT = '../';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let V, CLIPS, SITES, ANAT, CASES, FIND, FL, ALIAS = {}, REC = {}, FILL = false;
@@ -257,10 +303,14 @@ let V, CLIPS, SITES, ANAT, CASES, FIND, FL, ALIAS = {}, REC = {}, FILL = false;
 // Same placement model as v2/index.html (cm from the sternal notch -> diagram units).
 const icsY = (n, x) => ANAT.icsAtSternum[n] + ANAT.dropAtMcl[n] * Math.pow(Math.abs(x) / ANAT.lines.mcl, 1.5);
 const toU = (x, y) => ({ x: ANAT.notch[0] + x * ANAT.unitsPerCm, y: ANAT.notch[1] + y * ANAT.unitsPerCm });
-const place = at => toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
+const place = (at, view) => view === 'back' ? toU(-at.x, at.y) : toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
+const VIEW = n => n.view || 'front';
 const R = 3.6;
-// Lung sites for an adult case play a normal HF_Lung recording made at that exact spot (rule P1), as Case mode does.
-const LUNG_FILL = { HF_L1: 'RUP', HF_L5: 'LUP', HF_L2: 'RMID', HF_L6: 'LMID', HF_L4: 'RBASE', HF_L8: 'LBASE' };
+// Lung sites for an adult case play normal recordings, as Case mode does: HF_Lung recorded at that exact spot (rule P1),
+// all from ONE HF_Lung session (one person, recorded at all channels at once) when one covers them, and the axillae from
+// the manikin's lower-chest recordings (nearest node in the same lobe), and the trachea from an adult ICBHI tracheal normal.
+// Vignettes are heart cases and show the front of the chest only; back sites are not drawn here.
+const LUNG_FILL = { HF_L1: 'RUP', HF_L5: 'LUP', HF_L2: 'RMID', HF_L6: 'LMID', RLA: 'RAX', LLA: 'LAX', ICBHI_Tc: 'TRACH' };
 
 const ICON = {
   male: '<svg class="who" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3M15 3h6v6"/></svg>',
@@ -282,7 +332,7 @@ Promise.all(['vignettes', 'clips', 'sites', 'cases', 'findings'].map(f => fetch(
     V = vg.vignettes; CLIPS = cl.clips; SITES = si.sites; ANAT = si.anatomy; CASES = ca; FIND = fi;
     ALIAS = si.aliases || {}; REC = si.recordingSites || {}; FILL = !!si.regionFill;
     FL = Object.fromEntries(fi.findings.map(f => [f.id, f.label]));
-    for (const s of [...Object.values(SITES), ...Object.values(REC)]) if (s.at) Object.assign(s, place(s.at));
+    for (const s of [...Object.values(SITES), ...Object.values(REC)]) if (s.at) Object.assign(s, place(s.at, s.view));
     markMode('vignette');
     if (!restore()) showList();
     setupNfc();
@@ -293,7 +343,8 @@ Promise.all(['vignettes', 'clips', 'sites', 'cases', 'findings'].map(f => fetch(
 // ---------- stickers and the shared session ----------
 // Same sticker codes as index.html: a v2 code, an alias (v1 heart codes, renamed lung codes) or a v1 lung recording site.
 function nearestInLobe(r) {
-  const same = Object.keys(SITES).filter(k => (SITES[k].regions || []).some(g => r.regions.includes(g)));
+  if (r.playsAt) return [r.playsAt];
+  const same = Object.keys(SITES).filter(k => VIEW(SITES[k]) === VIEW(r) && (SITES[k].regions || []).some(g => r.regions.includes(g)));
   if (FILL || !same.length) return same;
   const d = k => Math.hypot(SITES[k].x - r.x, SITES[k].y - r.y);
   return [same.reduce((a, b) => d(b) < d(a) ? b : a)];
@@ -362,17 +413,37 @@ function showList() {
   app.querySelectorAll('.plist button').forEach(b => b.onclick = () => start(V[+b.dataset.i]));
   $('#rnd').onclick = () => { const left = V.filter(x => !d.includes(x.id)); const pool = left.length ? left : V; start(pool[Math.floor(Math.random() * pool.length)]); };
 }
-const modes = () => `<div class="modes full" role="group" aria-label="Mode"><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="case" aria-pressed="false">Case</button><button type="button" data-mode="vignette" aria-pressed="true">Vignette</button></div>`;
+const modes = () => `<div class="modes full" role="group" aria-label="Mode" style="--i:2"><span class="modes-thumb" aria-hidden="true"></span><button type="button" data-mode="explore" aria-pressed="false">Explore</button><button type="button" data-mode="case" aria-pressed="false">Case</button><button type="button" data-mode="vignette" aria-pressed="true">Vignette</button></div>`;
 
 function start(x) {
   v = x;
   const own = CLIPS.filter(c => c.patient === v.patient);
   const map = {};
+  if (v.kind === 'lung') {
+    // A lung vignette follows one recorded patient (ICBHI, which logs only the side and view of each recording). 'use' names
+    // the recording to play at each place; it plays at every vesicular site on that side and view (rule P3 for added sounds).
+    // Heart and trachea stay dimmed: nothing was recorded there from this person.
+    for (const [at, cond] of Object.entries(v.use)) {
+      const clip = own.find(c => c.at === at && c.condition === cond), r = REC[at]; if (!clip || !r) continue;
+      for (const k of Object.keys(SITES)) if (SITES[k].zone === 'vesicular' && SITES[k].aspect === r.aspect && (SITES[k].at.x < 0 ? 'R' : 'L') === r.side) map[k] = clip;
+    }
+    st = { step: 0, map, tapped: [], predict: null, a: { finding: [], loudest: null, lesion: null, fu: {}, where: [] }, q: 0 };
+    return showHistory();
+  }
   for (const c of own) map[c.at] = c;                                  // this patient's own recording at each heart site
   const adult = v.patient.startsWith('bmdhs:');
-  if (adult) for (const [at, s] of Object.entries(LUNG_FILL)) {          // lungs: normal recording from another adult, same sex
-    const c = CLIPS.find(c => c.src === 'hflung' && c.condition === 'Normal' && c.at === at);
-    if (c) map[s] = c;
+  if (adult) {                                                          // lungs: normal recordings from other adults
+    const sex = { male: 'M', female: 'F' }[v.stem.sex];
+    const norm = CLIPS.filter(c => c.kind === 'lung' && c.condition === 'Normal' && c.at in LUNG_FILL && (!c.gender || c.gender === sex) &&
+      (c.src !== 'icbhi' || c.ageGroup === 'adult'));
+    const hf = {};                                                      // HF_Lung session -> how many sites it covers
+    for (const c of norm) if (c.src === 'hflung') hf[c.patient] = (hf[c.patient] || 0) + 1;
+    const best = Object.keys(hf).sort((a, b) => hf[b] - hf[a] || (a < b ? -1 : 1))[0];
+    for (const [at, s] of Object.entries(LUNG_FILL)) {
+      const here = norm.filter(c => c.at === at);
+      const c = here.find(c => c.patient === best) || here[0];
+      if (c) map[s] = c;
+    }
   }
   st = { step: 0, map, tapped: [], predict: null, a: { finding: [], loudest: null, lesion: null, fu: {} }, q: 0 };
   showHistory();
@@ -384,7 +455,7 @@ function wireRail() { app.querySelectorAll('[data-go]').forEach(b => b.onclick =
 
 const vitals = s => `<dl class="vitals">${Object.entries(s.vitals).map(([k, x]) => {
     const [n, ...u] = x.split(' '); return `<div><dt>${k === 'SpO2' ? 'SpO₂' : esc(k)}</dt><dd>${esc(n)} <small>${esc(u.join(' '))}</small></dd></div>`; }).join('')}
-  <div class="listen"><dt>HR</dt><dd>Count</dd></div><div class="listen"><dt>Rhythm</dt><dd>Listen</dd></div></dl>`;
+  ${v && v.kind === 'lung' ? '' : '<div class="listen"><dt>HR</dt><dd>Count</dd></div><div class="listen"><dt>Rhythm</dt><dd>Listen</dd></div>'}</dl>`;
 
 // ---------- screen 1: history ----------
 // "Listen before you auscultate": the story and a prediction come first, so listening tests a hypothesis.
@@ -402,7 +473,7 @@ function showHistory() {
     </article>
     <div class="predict">
       <p class="label">What do you expect to hear?</p>
-      <div class="chips" role="group" aria-label="Prediction">${['Normal', 'Systolic murmur', 'Diastolic murmur', 'Systolic and diastolic', 'Not sure'].map(p =>
+      <div class="chips" role="group" aria-label="Prediction">${(v.kind === 'lung' ? ['Normal breath sounds', 'Crackles', 'Wheeze', 'Crackles and wheeze', 'Not sure'] : ['Normal', 'Systolic murmur', 'Diastolic murmur', 'Systolic and diastolic', 'Not sure']).map(p =>
         `<button type="button" class="chip" aria-pressed="${st.predict === p}" data-p="${p}">${p}</button>`).join('')}</div>
     </div>
     <div class="bar"><button type="button" class="link" onclick="showList()">All patients</button><button type="button" class="primary" id="go">Examine</button></div>`;
@@ -420,13 +491,32 @@ function wireStrip() { const el = $('#strip'), b = $('#stripBtn'); if (!b) retur
 
 // ---------- chest map ----------
 function chest(opts = {}) {
-  const ids = Object.keys(SITES);
+  const ids = Object.keys(SITES).filter(k => VIEW(SITES[k]) === 'front');
   return `<div class="map ${opts.picking ? 'picking' : ''}"><svg viewBox="35.7 21 185.6 193" role="group" aria-label="Chest sites">
+    <g transform="translate(0.494,0)"><!-- centres the torso on the midline x=128.5 (AuscultationDummyShortBack2.svg) -->
     <path class="torso" d="M84.916,202.34C85.139,199.357 85.312,188.207 85.393,185.497C85.693,174.897 84.764,166 82.764,157.6C81.864,164.7 71.648,162.87 64.448,162.87C56.048,162.87 53.126,162.3 53.126,153.1L53.126,141.2C53.126,127.8 57.477,116.251 69.377,112.251L89.416,106.251C99.016,102.951 112.076,97.448 112.076,95.915C112.076,89.115 110.4,82.5 109.3,72.9C105.2,74.1 102.8,69.6 102.2,63.4C101.6,58.2 102.5,55.8 105,56.9L105,49.4C105,33.7 114.4,22 128.5,22L128.506,22L128.506,202.34L84.916,202.34Z"/>
     <path class="torso" d="M171.096,202.34L127.507,202.34L127.507,22L127.513,22C141.613,22 151.013,33.7 151.013,49.4L151.013,56.9C153.513,55.8 154.413,58.2 153.813,63.4C153.213,69.6 150.813,74.1 146.713,72.9C145.613,82.5 143.937,89.115 143.937,95.915C143.937,97.448 156.997,102.951 166.597,106.251L186.636,112.251C198.536,116.251 202.887,127.8 202.887,141.2L202.887,153.1C202.887,162.3 199.965,162.87 191.565,162.87C184.365,162.87 174.149,164.7 173.249,157.6C171.249,166 170.32,174.897 170.62,185.497C170.701,188.207 170.873,199.357 171.096,202.34Z"/>
     <path class="torso" transform="translate(0.697,-63.343)" d="M127.809,261.899L128.506,275.206C106.96,275.213 85.49,272.263 84.204,265.956L84.204,265.683L127.809,261.899Z"/>
-    <path class="torso" transform="translate(0,-63.343)" d="M171.165,265.683C167.227,271.033 147.399,275.213 127.507,275.206L127.507,261.899L171.165,265.683Z"/>
-    <line class="sternum" x1="128.5" y1="100" x2="128.5" y2="205"/>
+    <path class="torso" transform="translate(0,-63.343)" d="M171.165,265.683C167.227,271.033 147.399,275.213 127.507,275.206L127.507,261.899L171.165,265.683Z"/></g><line class="sternum" x1="128.5" y1="116" x2="128.5" y2="162" aria-hidden="true"/>
+    <g class="feat" transform="translate(0.5,3.174)">
+  <path d="M110.9,51.1C112.6,48.7 114.7,47.9 117.4,48.1C119.9,48.3 122.4,49 123.7,50.6C121.8,50.2 119.4,49.9 117.2,49.8C114.8,49.6 112.8,50.1 110.9,51.1Z"/>
+  <path d="M145.1,51.1C143.4,48.7 141.3,47.9 138.6,48.1C136.1,48.3 133.6,49 132.3,50.6C134.2,50.2 136.6,49.9 138.8,49.8C141.2,49.6 143.2,50.1 145.1,51.1Z"/>
+  <path d="M111.7,56.6C113.3,54.3 115.3,53.3 117.6,53.4C120,53.4 122,54.4 123.5,56.2L123.3,57C121.6,55.9 119.7,54.8 117.6,54.7C115.3,54.6 113.5,55.4 111.7,56.6Z"/>
+  <path d="M144.3,56.6C142.7,54.3 140.7,53.3 138.4,53.4C136,53.4 134,54.4 132.5,56.2L132.7,57C134.4,55.9 136.3,54.8 138.4,54.7C140.7,54.6 142.5,55.4 144.3,56.6Z"/>
+  <path fill-rule="evenodd" d="M115.5,54.4C116.7,53.9 118.5,54 119.7,54.5C120.3,56.4 119.5,58.4 117.7,58.4C115.9,58.4 115,56.5 115.5,54.4ZM116.4,55.2C116.4,55.502 116.648,55.75 116.95,55.75C117.252,55.75 117.5,55.502 117.5,55.2C117.5,54.898 117.252,54.65 116.95,54.65C116.648,54.65 116.4,54.898 116.4,55.2Z"/>
+  <path fill-rule="evenodd" d="M136.3,54.5C137.5,54 139.3,53.9 140.5,54.4C141,56.5 140.1,58.4 138.3,58.4C136.5,58.4 135.7,56.4 136.3,54.5ZM137,55.2C137,55.502 137.248,55.75 137.55,55.75C137.852,55.75 138.1,55.502 138.1,55.2C138.1,54.898 137.852,54.65 137.55,54.65C137.248,54.65 137,54.898 137,55.2Z"/>
+  <path d="M112.7,56.7C115.4,58.8 119.4,59 123.3,56.7C120.8,59.8 115.6,59.9 112.7,56.7Z"/>
+  <path d="M143.3,56.7C140.6,58.8 136.6,59 132.7,56.7C135.2,59.8 140.4,59.9 143.3,56.7Z"/>
+  <path d="M112.4,53.1C115.4,50.8 120,51.3 122,53C118.4,51.5 115.6,51.7 112.4,53.1Z"/>
+  <path d="M143.6,53.1C140.6,50.8 136,51.3 134,53C137.6,51.5 140.4,51.7 143.6,53.1Z"/>
+  <path d="M126.3,56.4C125.2,59.2 126,62.6 125,65.4C124.5,66.7 123.4,67.9 123.4,69C123.1,68.5 123,68 123.2,67.3C123.5,66.3 124,65.5 124.3,64.4C125,61.7 124.4,58.3 126.3,56.4Z"/>
+  <path d="M129.7,56.4C131.6,58.3 131,61.7 131.7,64.4C132,65.5 132.5,66.3 132.8,67.3C133,68 132.9,68.5 132.6,69C132.6,67.9 131.5,66.7 131,65.4C130,62.6 130.8,59.2 129.7,56.4Z"/>
+  <path d="M122.9,68.5C123.6,67.5 125.1,67.7 125.8,68.9C124.6,68.5 123.7,68.6 123,69.3C122.7,69.1 122.7,68.8 122.9,68.5Z"/>
+  <path d="M133.1,68.5C132.4,67.5 130.9,67.7 130.2,68.9C131.4,68.5 132.3,68.6 133,69.3C133.3,69.1 133.3,68.8 133.1,68.5Z"/>
+  <path d="M125.7,70C127.3,70.5 128.7,70.5 130.3,70C129.7,71.5 126.3,71.5 125.7,70Z"/>
+  <path transform="matrix(1,0,0,0.725201,0,21.064702)" d="M120.1,76.2C122.3,75.9 123.6,74.1 125.6,74.4C126.7,74.5 127.3,75.1 128,75.1C128.7,75.1 129.3,74.5 130.4,74.4C132.4,74.1 133.7,75.9 135.9,76.2C133.6,76.8 131.2,76.7 128,76.5C124.8,76.7 122.4,76.8 120.1,76.2Z"/>
+  <path d="M122.1,78.2C125.5,79 130.5,79 133.9,78.2C132.5,80.4 123.5,80.4 122.1,78.2Z"/></g>
+  <path class="feat" opacity=".35" transform="translate(1.5,8.897)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
     <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text>
     ${ids.map(id => { const s = SITES[id], cls = [s.kind, st.map[id] ? '' : 'none', st.tapped.includes(id) ? 'done' : '', (opts.cls || {})[id] || ''].join(' ');
       return `<g class="site ${cls}" data-site="${id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.landmark)}">
@@ -540,7 +630,8 @@ function siteFromTag(message) {
 // ---------- screen 2: examine ----------
 function showExam(site) {
   st.step = 1; app.className = 'two'; save();
-  const heart = Object.keys(SITES).filter(s => SITES[s].kind === 'heart' && st.map[s]);
+  const lungV = v.kind === 'lung', kindV = lungV ? 'lung' : 'heart';
+  const heart = Object.keys(SITES).filter(s => SITES[s].kind === kindV && st.map[s]);
   const heardN = heart.filter(s => st.tapped.includes(s)).length;
   const c = site && st.map[site], S = site && SITES[site];
   app.innerHTML = modes() + rail() + strip() + `
@@ -550,8 +641,8 @@ function showExam(site) {
         <div class="l ${c ? 'quiet' : ''}">${c ? 'Listening…' : 'No recording at this site'}</div></div>${c ? '<button type="button" id="stop">Stop</button>' : ''}`
         : '<div class="r"><div class="l">Tap a sticker or site to listen</div></div>'}</div>
     </div>
-    <p class="prompt">Systolic or diastolic? Where is it loudest? Does it radiate?</p>
-    <div class="bar"><span class="count">${heardN} of ${heart.length} heart sites</span><button type="button" class="primary" id="go">Answer</button></div>`;
+    <p class="prompt">${lungV ? 'Any added sounds? Where? Compare both sides.' : 'Systolic or diastolic? Where is it loudest? Does it radiate?'}</p>
+    <div class="bar"><span class="count">${heardN} of ${heart.length} ${kindV} sites</span><button type="button" class="primary" id="go">Answer</button></div>`;
   wireRail(); wireStrip();
   if (site) app.querySelector(`.site[data-site="${site}"]`)?.classList.add('active');
   wireChest(s => { if (!st.tapped.includes(s) && st.map[s]) st.tapped.push(s); play(s); showExam(s); });
@@ -564,9 +655,11 @@ const FINDING_OPTS = [['normal-heart-sounds', 'Normal S1 and S2', 'No murmurs or
   ['holosystolic-murmur', 'Pansystolic (holosystolic) murmur', 'Plateau from S1 to S2'], ['late-systolic-murmur', 'Late systolic murmur', ''],
   ['midsystolic-click', 'Mid-systolic click', ''], ['early-diastolic-murmur', 'Early diastolic murmur', 'Decrescendo, begins at S2'],
   ['mid-diastolic-murmur', 'Mid-diastolic murmur', 'Low-pitched rumble']];
+const LUNG_OPTS = [['vesicular', 'Normal breath sounds', 'No added sounds'], ['crackles', 'Crackles', 'Short, popping, mostly in inspiration'],
+  ['wheeze', 'Wheeze', 'Continuous, high-pitched, musical'], ['rhonchi', 'Rhonchi', 'Continuous, low-pitched, snoring']];
 const lesionOf = () => (CASES.conditions[v.condition] || {}).lesion || null;
 function questions() {
-  const qs = [{ k: 'finding' }, { k: 'loudest' }];
+  const qs = [{ k: 'finding' }, { k: v.kind === 'lung' ? 'where' : 'loudest' }];
   if (lesionOf()) qs.push({ k: 'lesion' });
   v.questions.forEach((q, i) => qs.push({ k: 'fu', i }));
   return qs;
@@ -576,7 +669,11 @@ function showAnswer() {
   const qs = questions(), q = qs[st.q], n = `Question ${st.q + 1} of ${qs.length}`;
   let body = '', picking = false;
   if (q.k === 'finding') body = `<fieldset class="q"><legend class="vh">Finding</legend><div class="qmeta"><span>${n}</span><span>Select all that apply</span></div>
-    <h2>What do you hear?</h2><div class="opts">${FINDING_OPTS.map(([id, t, sub]) => `<label><input type="checkbox" value="${id}" ${st.a.finding.includes(id) ? 'checked' : ''}><span>${t}${sub ? `<small>${sub}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+    <h2>What do you hear?</h2><div class="opts">${(v.kind === 'lung' ? LUNG_OPTS : FINDING_OPTS).map(([id, t, sub]) => `<label><input type="checkbox" value="${id}" ${st.a.finding.includes(id) ? 'checked' : ''}><span>${t}${sub ? `<small>${sub}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+  else if (q.k === 'where') { picking = true; const w = st.a.where ||= [];
+    body = `<div class="q"><div class="qmeta"><span>${n}</span><span>Tap the chest</span></div><h2>Where do you hear added sounds?</h2>
+      <p class="lede">${w.length ? `Added sounds at ${w.length} site${w.length > 1 ? 's' : ''}.` : 'Tap every site with one. Faded sites have no recording.'}</p>
+      <div class="chips"><button type="button" class="chip" id="none" aria-pressed="${!!st.a.whereNone}">None heard</button></div></div>`; }
   else if (q.k === 'loudest') { picking = true; const l = st.a.loudest;
     body = `<div class="q"><div class="qmeta"><span>${n}</span><span>Tap the chest</span></div><h2>Where is it best heard?</h2>
       ${l && l !== 'none' ? `<p class="lede">Best heard at ${esc(the(lc(SITES[l].name)))}.</p>` : ''}
@@ -587,13 +684,16 @@ function showAnswer() {
     body = `<fieldset class="q"><legend class="vh">Follow-up</legend><div class="qmeta"><span>${n}</span><span>Follow-up</span></div><h2>${esc(f.q)}</h2>
     <div class="opts">${shuffled(f.options, v.id + q.i).map(o => `<label><input type="radio" name="fu" value="${esc(o)}" ${st.a.fu[q.i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`; }
   const last = st.q === qs.length - 1;
-  app.innerHTML = modes() + rail() + strip() + `<div class="aside ${picking ? '' : 'wide-only'}">${chest({ picking, cls: picking && st.a.loudest && st.a.loudest !== 'none' ? { [st.a.loudest]: 'picked' } : {} })}</div>` + body + `
+  app.innerHTML = modes() + rail() + strip() + `<div class="aside ${picking ? '' : 'wide-only'}">${chest({ picking, cls: picking && q.k === 'where' ? Object.fromEntries(st.a.where.map(s => [s, 'picked'])) : picking && st.a.loudest && st.a.loudest !== 'none' ? { [st.a.loudest]: 'picked' } : {} })}</div>` + body + `
     <div class="bar"><button type="button" class="link" id="back">${st.q ? 'Back' : 'Listen again'}</button>
       <span><button type="button" class="link" id="skip">${last ? '' : 'Skip'}</button> <button type="button" class="primary" id="next">${last ? 'Reveal' : 'Next'}</button></span></div>
     <button type="button" class="link" id="reveal" style="justify-self:start">${last ? '' : 'Skip to reveal'}</button>`;
   wireRail(); wireStrip();
   // Off-question sites stay visible but quiet while the chest is a picker; it still plays on other questions.
-  if (picking) { app.querySelectorAll('.site.heart').forEach(g => g.classList.remove('none'));
+  if (picking && q.k === 'where') {   // lung: toggle every recorded site with an added sound; unrecorded sites stay faded
+    wireChest(s => { if (!st.map[s]) return; const w = st.a.where; st.a.where = w.includes(s) ? w.filter(x => x !== s) : [...w, s]; st.a.whereNone = false; save(); showAnswer(); });
+    $('#none').onclick = () => { st.a.where = []; st.a.whereNone = !st.a.whereNone; save(); showAnswer(); }; }
+  else if (picking) { app.querySelectorAll('.site.heart').forEach(g => g.classList.remove('none'));
     wireChest(s => { if (SITES[s].kind !== 'heart') return; st.a.loudest = s; showAnswer(); });
     $('#none').onclick = () => { st.a.loudest = 'none'; showAnswer(); }; }
   else wireChest(s => { play(s); app.querySelectorAll('.site').forEach(g => g.classList.toggle('active', g.dataset.site === s)); });
@@ -621,9 +721,13 @@ function siteKey() {   // what each heart site is in this patient: measured (Cir
 function showReveal() {
   stopAudio(); st.step = 3; app.className = 'two'; save();
   const d = done(); if (!d.includes(v.id)) localStorage.setItem(DONE_KEY, JSON.stringify([...d, v.id]));
-  const key = siteKey(), names = v.loudest.map(s => lc(SITES[s].name));
+  const lungV = v.kind === 'lung', kindV = lungV ? 'lung' : 'heart';
+  // Lung: a recorded site "heard" has an added sound in this patient's recording, anything else is a normal breath cycle.
+  const lungKey = () => Object.fromEntries(Object.keys(st.map).map(s => [s, st.map[s].condition !== 'Normal' ? 'loudest' : 'notheard']));
+  const heardSites = lungV ? Object.keys(st.map).filter(s => st.map[s].condition !== 'Normal') : [];
+  const key = lungV ? lungKey() : siteKey(), names = (v.loudest || []).map(s => lc(SITES[s].name));
   const fl = v.findings.map(f => FL[f]);
-  const osce = v.loudest.length
+  const osce = lungV ? v.osce : v.loudest.length
     ? `${fl.map((f, i) => i ? lc(f) : f).join(' and ')}, best heard at ${names.map(the).join(' and ')}.`.replace(/^./, c => c.toUpperCase())
     : 'Normal S1 and S2, no murmurs or added sounds.';
   // Grade only what was answered. Unanswered steps show the answer without a mark (a group that just discussed isn't "wrong").
@@ -631,17 +735,23 @@ function showReveal() {
   const fset = new Set(st.a.finding), want = new Set(v.findings);
   const fOk = st.a.finding.length ? fset.size === want.size && [...want].every(x => fset.has(x)) : null;
   rows.push(['Finding', fl.join(', '), st.a.finding.length ? 'You: ' + st.a.finding.map(f => FL[f]).join(', ') : '', fOk]);
+  if (lungV) {   // right when every site with an added sound was picked and no normal one was
+    const w = st.a.where || [], answered = w.length || st.a.whereNone;
+    const wOk = answered ? heardSites.every(s => w.includes(s)) && !w.some(s => !heardSites.includes(s)) : null;
+    rows.push(['Added sounds heard at', heardSites.map(s => SITES[s].name).join(', '), answered ? 'You: ' + (w.length ? w.map(s => SITES[s].name).join(', ') : 'none heard') : '', wOk]);
+  } else {
   const lOk = st.a.loudest ? (st.a.loudest === 'none' ? !v.loudest.length : v.loudest.includes(st.a.loudest)) : null;
   rows.push(['Best heard at', v.loudest.length ? v.loudest.map(s => SITES[s].name).join(', ') : 'Nowhere (no murmur)', st.a.loudest ? 'You: ' + (st.a.loudest === 'none' ? 'no murmur' : SITES[st.a.loudest].name) : '', lOk]);
+  }
   if (lesionOf()) { const ok = st.a.lesion ? st.a.lesion === lesionOf() : null; rows.push(['Diagnosis', lesionOf(), st.a.lesion ? 'You: ' + st.a.lesion : '', ok]); }
   for (const r of rows) if (r[3] != null) marks.push(r[3]);
   v.questions.forEach((q, i) => { if (st.a.fu[i]) marks.push(st.a.fu[i] === q.answer); });
-  const never = Object.keys(SITES).filter(s => SITES[s].kind === 'heart' && st.map[s] && !st.tapped.includes(s));
+  const never = Object.keys(SITES).filter(s => SITES[s].kind === kindV && st.map[s] && !st.tapped.includes(s));
   const cls = {}; for (const [s, k] of Object.entries(key)) cls[s] = 'k-' + k + (never.includes(s) ? ' unheard' : '');
   app.innerHTML = modes() + rail() + `
     <div class="verdict"><p class="osce">${esc(osce)}</p><p class="dx">${esc(v.diagnosis)}</p>
       ${marks.length ? `<span class="score">${marks.filter(Boolean).length} of ${marks.length} correct${st.predict ? ` · Predicted: ${esc(st.predict.toLowerCase())}` : ''}</span>` : st.predict ? `<span class="score">Predicted: ${esc(st.predict.toLowerCase())}</span>` : ''}</div>
-    <div class="aside">${chest({ cls, legend: `<div class="legend"><span><i style="border-color:var(--ok)"></i>Loudest</span><span><i style="border-color:var(--ink)"></i>Heard</span><span><i style="border-color:var(--mute);border-style:dotted"></i>Not heard</span>${never.length ? '<span>Faded: skipped</span>' : ''}<a href="attributions.html">Sources</a></div>` })}</div>
+    <div class="aside">${chest({ cls, legend: `<div class="legend">${lungV ? '<span><i style="border-color:var(--ok)"></i>Added sound</span><span>Faded: not recorded</span>' : '<span><i style="border-color:var(--ok)"></i>Loudest</span><span><i style="border-color:var(--ink)"></i>Heard</span><span><i style="border-color:var(--mute);border-style:dotted"></i>Not heard</span>'}${never.length ? '<span>Faded: skipped</span>' : ''}<a href="attributions.html">Sources</a></div>` })}</div>
     <dl class="answers">${rows.map(([t, a, you, ok]) => `<div><dt>${t}</dt><dd>${esc(a)}${you ? `<small>${esc(you)}</small>` : ''}</dd>${ok == null ? '<span></span>' : ok ? ICON.ok : ICON.no}</div>`).join('')}</dl>
     <div class="stack"><p class="label">On auscultation</p><p class="teach">${esc(v.auscultation)}</p><p class="teach">${esc(v.teach)}</p></div>
     <div>${v.questions.map((q, i) => `<div class="fu"><b>${esc(q.q)}</b><span>${esc(q.answer)}</span>${st.a.fu[i] ? `<span class="a">${st.a.fu[i] === q.answer ? 'Correct' : 'You: ' + esc(st.a.fu[i])}</span>` : ''}</div>`).join('')}</div>

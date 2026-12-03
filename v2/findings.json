@@ -80,6 +80,9 @@
       "Crackles and wheezes": ["crackles", "wheeze"],
       "Wheezing": ["wheeze"],
       "Rhonchi": ["rhonchi"],
+      "Wheezes and rhonchi": ["wheeze", "rhonchi"],
+      "Crackles and rhonchi": ["crackles", "rhonchi"],
+      "Crackles, wheezes and rhonchi": ["crackles", "wheeze", "rhonchi"],
       "Pleural rub": ["pleural-rub"],
       "Stridor": ["stridor"]
     },

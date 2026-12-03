@@ -3178,11 +3178,11 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190623100249_L1.wav",
+   "file": "sounds/v2/H_190623110258_L1.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-06-23-10-02-49",
+   "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
    "at": "HF_L1",
    "findings": [
@@ -3190,11 +3190,23 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190516142313_L1.wav",
+   "file": "sounds/v2/H_190623113316_L1.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-05-16-14-23-13",
+   "patient": "hflung:2019-06-23-11-33-16",
+   "gender": "",
+   "at": "HF_L1",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/H_190626113230_L1.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L1",
    "findings": [
@@ -3286,11 +3298,23 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190821100500_L2.wav",
+   "file": "sounds/v2/H_190623113316_L2.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-08-21-10-05-00",
+   "patient": "hflung:2019-06-23-11-33-16",
+   "gender": "",
+   "at": "HF_L2",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/H_190626113230_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L2",
    "findings": [
@@ -3382,11 +3406,23 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190507153211_L4.wav",
+   "file": "sounds/v2/H_190623113316_L4.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-05-07-15-32-11",
+   "patient": "hflung:2019-06-23-11-33-16",
+   "gender": "",
+   "at": "HF_L4",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/H_190626113230_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L4",
    "findings": [
@@ -3466,6 +3502,18 @@
    ]
   },
   {
+   "file": "sounds/v2/H_190623110258_L5.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-11-02-58",
+   "gender": "",
+   "at": "HF_L5",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
    "file": "sounds/v2/H_190623113316_L5.wav",
    "kind": "lung",
    "condition": "Normal",
@@ -3478,11 +3526,11 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190623110258_L5.wav",
+   "file": "sounds/v2/H_190626113230_L5.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-06-23-11-02-58",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L5",
    "findings": [
@@ -3562,6 +3610,18 @@
    ]
   },
   {
+   "file": "sounds/v2/H_190623110258_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-11-02-58",
+   "gender": "",
+   "at": "HF_L6",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
    "file": "sounds/v2/H_190623113316_L6.wav",
    "kind": "lung",
    "condition": "Normal",
@@ -3574,11 +3634,11 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190623110258_L6.wav",
+   "file": "sounds/v2/H_190626113230_L6.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-06-23-11-02-58",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L6",
    "findings": [
@@ -3658,11 +3718,11 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190717113908_L8.wav",
+   "file": "sounds/v2/H_190623110258_L8.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-07-17-11-39-08",
+   "patient": "hflung:2019-06-23-11-02-58",
    "gender": "",
    "at": "HF_L8",
    "findings": [
@@ -3670,11 +3730,23 @@
    ]
   },
   {
-   "file": "sounds/v2/H_190507160302_L8.wav",
+   "file": "sounds/v2/H_190623113316_L8.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "hflung",
-   "patient": "hflung:2019-05-07-16-03-02",
+   "patient": "hflung:2019-06-23-11-33-16",
+   "gender": "",
+   "at": "HF_L8",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/H_190626113230_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-11-32-30",
    "gender": "",
    "at": "HF_L8",
    "findings": [
@@ -3730,13 +3802,2289 @@
    ]
   },
   {
-   "file": "sounds/v2/I_204_Al_N.wav",
+   "file": "sounds/v2/HC_190717110606_0_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717110606_0_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717110606_0_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717110606_0_L5.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717110606_0_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717110606_0_L8.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-11-06-06",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {
+    "rhonchi": "clear",
+    "wheeze": "faint"
+   },
+   "segment": 0,
+   "findings": [
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L4.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L5.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190516145346_0_L8.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-16-14-53-46",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and rhonchi",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 8,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 8,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 8,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 8,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 8,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507153230_8_L8.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-32-30",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "faint",
+    "wheeze": "clear"
+   },
+   "segment": 8,
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles, wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "crackles": "clear",
+    "rhonchi": "faint",
+    "wheeze": "faint"
+   },
+   "segment": 1,
+   "findings": [
+    "crackles",
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "clear",
+    "wheeze": "clear"
+   },
+   "segment": 1,
+   "findings": [
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L4.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 1,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "crackles": "faint",
+    "rhonchi": "clear"
+   },
+   "segment": 1,
+   "findings": [
+    "crackles",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L6.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 1,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716114652_1_L8.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-46-52",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles, wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 1,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L1.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear",
+    "wheeze": "faint"
+   },
+   "segment": 2,
+   "findings": [
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L4.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L5.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L6.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716111147_2_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-11-11-47",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 2,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "clear",
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L4.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L5.wav",
+   "kind": "lung",
+   "condition": "Wheezes and rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "rhonchi": "faint",
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze",
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L6.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190731102016_13_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-07-31-10-20-16",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Wheezes and rhonchi",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 13,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Wheezing",
+   "marks": {},
+   "segment": 4,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L5.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L6.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808110800_4_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-11-08-00",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L5.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 4,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190717103518_4_L8.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-17-10-35-18",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear",
+    "wheeze": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507150052_0_L8.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-15-00-52",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L1.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 11,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 11,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L4.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 11,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L5.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 11,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L6.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 11,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821100500_11_L8.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-05-00",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 11,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Wheezing",
+   "marks": {},
+   "segment": 4,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L5.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L6.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808093647_4_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-09-36-47",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "faint"
+   },
+   "segment": 4,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 0,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190728100456_0_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-07-28-10-04-56",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 0,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 15,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 15,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 15,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 15,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 15,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808103720_15_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-37-20",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 15,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L1.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 9,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 9,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 9,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L5.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 9,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 9,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190821103506_9_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-08-21-10-35-06",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Rhonchi",
+   "marks": {},
+   "segment": 9,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L1.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L2.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L4.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "faint"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L5.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L6.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190808100705_6_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-08-08-10-07-05",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Wheezing",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 6,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 2,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 2,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507141616_2_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-14-16-16",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 2,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L1.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "faint",
+    "wheeze": "clear"
+   },
+   "segment": 3,
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "faint"
+   },
+   "segment": 3,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear",
+    "wheeze": "faint"
+   },
+   "segment": 3,
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L6.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 3,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190507135726_3_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-05-07-13-57-26",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 3,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L1.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L2.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L4.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L5.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L6.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190716104127_10_L8.wav",
+   "kind": "lung",
+   "condition": "Rhonchi",
+   "src": "hflung",
+   "patient": "hflung:2019-07-16-10-41-27",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Rhonchi",
+   "marks": {
+    "rhonchi": "clear"
+   },
+   "segment": 10,
+   "findings": [
+    "rhonchi"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L1.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L2.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L4.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 3,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L6.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190626120427_3_L8.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-26-12-04-27",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles",
+   "marks": {},
+   "segment": 3,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L1.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L1",
+   "lungCase": "Crackles and wheezes",
+   "marks": {},
+   "segment": 5,
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L2.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L2",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "faint"
+   },
+   "segment": 5,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L4.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L4",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 5,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L5.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L5",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "crackles": "clear"
+   },
+   "segment": 5,
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L6.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L6",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 5,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/HC_190623103254_5_L8.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "hflung",
+   "patient": "hflung:2019-06-23-10-32-54",
+   "gender": "",
+   "at": "HF_L8",
+   "lungCase": "Crackles and wheezes",
+   "marks": {
+    "wheeze": "clear"
+   },
+   "segment": 5,
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_205_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:205",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "45",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_203_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:203",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "57",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Al_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_151_Al_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:151",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_114_Al_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:114",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Al_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Al_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_223_Al_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:204",
+   "patient": "icbhi:223",
    "gender": "",
    "at": "ICBHI_Al",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_200_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:200",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
@@ -3747,20 +6095,530 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:163",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Al",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
   },
   {
-   "file": "sounds/v2/I_170_Ar_N.wav",
+   "file": "sounds/v2/I_170_Al_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:170",
-   "gender": "",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:204",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_101_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:101",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_224_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:224",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "10",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_126_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:126",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "1",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_188_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:188",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_144_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:144",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_123_Al_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:123",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "5",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_193_Al_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:193",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Al_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Al",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Al_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:204",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Al_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Al_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Al",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
    "at": "ICBHI_Ar",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_193_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:193",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_205_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:205",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "45",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Ar_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_170_Ar_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:170",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_114_Ar_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:114",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ar_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Ar_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Ar_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_200_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:200",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
@@ -3771,20 +6629,418 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:163",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Ar",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
   },
   {
-   "file": "sounds/v2/I_204_Ll_N.wav",
+   "file": "sounds/v2/I_170_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:170",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Ar_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:204",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_159_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:159",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "0.83",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_184_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:184",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "2",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_102_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:102",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "0.75",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_188_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:188",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_137_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:137",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "4",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_214_Ar_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:214",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "5",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_223_Ar_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:223",
+   "gender": "",
+   "at": "ICBHI_Ar",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_193_Ar_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:193",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_133_Ar_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:133",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "68",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ar_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ar",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Ar_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Ar",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_223_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:223",
    "gender": "",
    "at": "ICBHI_Ll",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_205_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:205",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "45",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_174_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:174",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "68",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Ll_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_151_Ll_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:151",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ll_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Ll_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_172_Ll_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:172",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "73",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_163_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:163",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
@@ -3795,8 +7051,420 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:170",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Ll",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:204",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_159_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:159",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "0.83",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_208_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:208",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "5",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_187_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:187",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "0.5",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_137_Ll_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:137",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "4",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Ll_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Ll",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Ll_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_112_Ll_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:112",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "60",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Ll_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Ll",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_223_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:223",
+   "gender": "",
+   "at": "ICBHI_Lr",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_193_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:193",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_163_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:163",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Lr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_203_Lr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:203",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "57",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_180_Lr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:180",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "93",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Lr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Lr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_200_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:200",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
@@ -3807,8 +7475,26 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:163",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Lr",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_170_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:170",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
    ]
@@ -3819,10 +7505,986 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:204",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Lr",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_194_Lr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:194",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "2",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_146_Lr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:146",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Lr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Lr",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_118_Lr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:118",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "81",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Lr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Lr",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_106_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:106",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "73",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_205_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:205",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "45",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Pl_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_151_Pl_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:151",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Pl_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_114_Pl_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:114",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Pl_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_223_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:223",
+   "gender": "",
+   "at": "ICBHI_Pl",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_200_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:200",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_163_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:163",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_170_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:170",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_146_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:146",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_165_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:165",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "2",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_188_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:188",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_225_Pl_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:225",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "0.83",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_151_Pl_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:151",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_147_Pl_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:147",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Pl_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Pl",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Pl_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Pl",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_205_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:205",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "45",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_176_Pr_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:176",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_180_Pr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:180",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "93",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Pr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_156_Pr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:156",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "80",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_141_Pr_CW.wav",
+   "kind": "lung",
+   "condition": "Crackles and wheezes",
+   "src": "icbhi",
+   "patient": "icbhi:141",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "crackles",
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_200_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:200",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_213_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:213",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_163_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:163",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_170_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:170",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_204_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:204",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "66",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_159_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:159",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "0.83",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_101_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:101",
+   "gender": "F",
+   "at": "ICBHI_Pr",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_194_Pr_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:194",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "2",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "vesicular"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Pr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_193_Pr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:193",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "77",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_112_Pr_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:112",
+   "gender": "M",
+   "at": "ICBHI_Pr",
+   "age": "60",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "spread": "diffuse",
+   "findings": [
+    "wheeze"
    ]
   },
   {
@@ -3831,8 +8493,11 @@
    "condition": "Crackles",
    "src": "icbhi",
    "patient": "icbhi:200",
-   "gender": "",
+   "gender": "F",
    "at": "ICBHI_Tc",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "crackles"
    ]
@@ -3843,8 +8508,56 @@
    "condition": "Crackles",
    "src": "icbhi",
    "patient": "icbhi:176",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Tc",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_174_Tc_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:174",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "68",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Tc_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "crackles"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_182_Tc_C.wav",
+   "kind": "lung",
+   "condition": "Crackles",
+   "src": "icbhi",
+   "patient": "icbhi:182",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "11",
+   "ageGroup": "child",
+   "dx": "Healthy",
    "findings": [
     "crackles"
    ]
@@ -3855,8 +8568,11 @@
    "condition": "Crackles and wheezes",
    "src": "icbhi",
    "patient": "icbhi:130",
-   "gender": "",
+   "gender": "F",
    "at": "ICBHI_Tc",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "crackles",
     "wheeze"
@@ -3868,21 +8584,102 @@
    "condition": "Crackles and wheezes",
    "src": "icbhi",
    "patient": "icbhi:107",
-   "gender": "",
+   "gender": "F",
    "at": "ICBHI_Tc",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "crackles",
     "wheeze"
    ]
   },
   {
-   "file": "sounds/v2/I_204_Tc_N.wav",
+   "file": "sounds/v2/I_200_Tc_N.wav",
    "kind": "lung",
    "condition": "Normal",
    "src": "icbhi",
-   "patient": "icbhi:204",
-   "gender": "",
+   "patient": "icbhi:200",
+   "gender": "F",
    "at": "ICBHI_Tc",
+   "age": "72",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_162_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:162",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "67",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_130_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:130",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_138_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:138",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "56",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_107_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:107",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_163_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:163",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "62",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "tracheal"
    ]
@@ -3893,8 +8690,101 @@
    "condition": "Normal",
    "src": "icbhi",
    "patient": "icbhi:170",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Tc",
+   "age": "79",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_178_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:178",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "58",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_154_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:154",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "65",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_224_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:224",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "10",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_121_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:121",
+   "gender": "F",
+   "at": "ICBHI_Tc",
+   "age": "13",
+   "ageGroup": "child",
+   "dx": "Healthy",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_188_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:188",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "URTI",
+   "findings": [
+    "tracheal"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_144_Tc_N.wav",
+   "kind": "lung",
+   "condition": "Normal",
+   "src": "icbhi",
+   "patient": "icbhi:144",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "3",
+   "ageGroup": "child",
+   "dx": "Healthy",
    "findings": [
     "tracheal"
    ]
@@ -3905,8 +8795,11 @@
    "condition": "Wheezing",
    "src": "icbhi",
    "patient": "icbhi:151",
-   "gender": "",
+   "gender": "M",
    "at": "ICBHI_Tc",
+   "age": "75",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "wheeze"
    ]
@@ -3917,8 +8810,41 @@
    "condition": "Wheezing",
    "src": "icbhi",
    "patient": "icbhi:130",
-   "gender": "",
+   "gender": "F",
    "at": "ICBHI_Tc",
+   "age": "85",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_158_Tc_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:158",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "63",
+   "ageGroup": "adult",
+   "dx": "COPD",
+   "findings": [
+    "wheeze"
+   ]
+  },
+  {
+   "file": "sounds/v2/I_198_Tc_W.wav",
+   "kind": "lung",
+   "condition": "Wheezing",
+   "src": "icbhi",
+   "patient": "icbhi:198",
+   "gender": "M",
+   "at": "ICBHI_Tc",
+   "age": "71",
+   "ageGroup": "adult",
+   "dx": "COPD",
    "findings": [
     "wheeze"
    ]

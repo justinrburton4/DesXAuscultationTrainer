@@ -1,9 +1,11 @@
 {
-  "_about": "Case mode (docs/ROADMAP.md R5). DRAFT for clinician review. For each condition: its findings (ids from findings.json) and, for each finding, what a clinician would expect at each heart site (loudest / heard / normal / unknown; 'expect'). A site's overall level is the strongest of its findings (loudest > heard > unknown > normal). Lung sites follow 'otherKind' (normal breath sounds) in every heart case. Each condition also has the answer ('finding', 'lesion', 'loudest') and a short teaching line. A case plays the main patient's own recordings wherever they were recorded. A site with no recording from that patient gets a normal recording from another person ONLY if the map says 'normal' there and a fill source of the same age group has one. Anything else stays dimmed. Heart sites are never filled from another person (heart rate would not match).",
-  "sources": ["bmdhs", "circor"],
+  "_about": "Case mode (docs/ROADMAP.md R5). DRAFT for clinician review. For each condition: its findings (ids from findings.json) and, for each finding, what a clinician would expect at each heart site (loudest / heard / normal / unknown; 'expect'). A site's overall level is the strongest of its findings (loudest > heard > unknown > normal). Lung sites follow 'otherKind' (normal breath sounds) in every heart case. Each condition also has the answer ('finding', 'lesion', 'loudest') and a short teaching line. A case plays the main patient's own recordings wherever they were recorded. A site with no recording from that patient gets a normal recording from another person ONLY if the map says 'normal' there and a fill source of the same age group has one. Anything else stays dimmed. Heart sites are never filled from another person (heart rate would not match). Lung cases (kind 'lung', source hflung) are one HF_Lung_V1 session: the six channels recorded at the same moment, each with its own labels (build_v2.py hf_sessions). Like CirCor they are measured, not expected, so they have no expect map: each site is 'heard' (a clear added sound), 'faint' (marked, but only briefly) or 'not heard'. The question is where added sounds are heard; faint sites are not graded. Their heart sites stay dimmed (no heart recording from that person) and lung sites the device did not cover stay dimmed (a finding could be there).",
+  "sources": ["bmdhs", "circor", "hflung"],
   "fill": {"_note": "Which sources may supply normal recordings for each age group. A clip is used only if its own age group matches the case (ICBHI clips carry one only when the ICBHI demographics file was present at build time; with no age they are never used). Child lung fills therefore come only from ICBHI children.", "adult": {"lung": ["hflung", "hls", "icbhi"], "heart": []}, "child": {"lung": ["icbhi"], "heart": []}},
   "otherKind": "normal",
+  "dxTeach": {"COPD": "The diagnosis comes from the patient's ICBHI record, not from the sounds. Wheeze and crackles occur in COPD but vary from breath to breath and are often quiet, so they can't diagnose it or grade it. That takes the history and spirometry."},
   "findings": ["Normal", "Systolic murmur", "Diastolic murmur", "Systolic and diastolic murmurs"],
+  "lungFindings": ["Normal", "Crackles", "Wheeze", "Rhonchi", "Crackles and wheezes", "Wheezes and rhonchi", "Crackles and rhonchi", "Crackles, wheezes and rhonchi"],
   "lesions": ["No valve disease", "Aortic stenosis", "Aortic regurgitation", "Mitral stenosis", "Mitral regurgitation", "Mitral valve prolapse", "Aortic stenosis + regurgitation", "Mitral stenosis + regurgitation", "Several valves"],
   "conditions": {
     "Aortic stenosis": {
@@ -126,6 +128,55 @@
       "findings": ["holosystolic-murmur"],
       "timing": "Holosystolic murmur",
       "teach": "Same loudness from S1 all the way to S2. Mitral regurgitation, tricuspid regurgitation and VSD sound like this. Where it is loudest tells them apart."
+    },
+    "Crackles": {
+      "kind": "lung",
+      "finding": "Crackles",
+      "findings": ["crackles"],
+      "timing": "Crackles (short, discontinuous popping sounds)",
+      "teach": "Crackles are short pops, mostly in inspiration. They come from fluid or secretions in the small airways, or from stiff airways snapping open, so they are often heard over one area and not another. Listen at every site and compare sides: the bases and the back are where heart failure and fibrosis crackles usually start."
+    },
+    "Wheezing": {
+      "kind": "lung",
+      "finding": "Wheeze",
+      "findings": ["wheeze"],
+      "timing": "Wheeze (continuous, high-pitched, musical)",
+      "teach": "A wheeze is a continuous musical sound from narrowed airways, usually loudest in expiration. In asthma and COPD it is heard widely, but it can be quieter or absent where little air moves. A wheeze at one spot only suggests a local narrowing."
+    },
+    "Rhonchi": {
+      "kind": "lung",
+      "finding": "Rhonchi",
+      "findings": ["rhonchi"],
+      "timing": "Rhonchi (continuous, low-pitched, snoring)",
+      "teach": "Rhonchi are low-pitched continuous sounds from secretions in the larger airways. They often change or clear after a cough, so where they are heard can move between breaths."
+    },
+    "Crackles and wheezes": {
+      "kind": "lung",
+      "finding": "Crackles and wheezes",
+      "findings": ["crackles", "wheeze"],
+      "timing": "Crackles and wheezes",
+      "teach": "Two added sounds in one patient, often at different sites. Name each one and say where you heard it: crackles at the bases with a wheeze elsewhere is a common pattern in COPD with an infection or heart failure."
+    },
+    "Wheezes and rhonchi": {
+      "kind": "lung",
+      "finding": "Wheezes and rhonchi",
+      "findings": ["wheeze", "rhonchi"],
+      "timing": "Wheezes and rhonchi",
+      "teach": "Both are continuous sounds: a wheeze is high-pitched and musical (small airways), rhonchi are low-pitched and snoring (large airways with secretions). Pitch, not loudness, tells them apart."
+    },
+    "Crackles and rhonchi": {
+      "kind": "lung",
+      "finding": "Crackles and rhonchi",
+      "findings": ["crackles", "rhonchi"],
+      "timing": "Crackles and rhonchi",
+      "teach": "Short pops (crackles) and a low continuous snore (rhonchi), often from secretions. Ask the patient to cough and listen again: rhonchi often clear, crackles from fluid or fibrosis do not."
+    },
+    "Crackles, wheezes and rhonchi": {
+      "kind": "lung",
+      "finding": "Crackles, wheezes and rhonchi",
+      "findings": ["crackles", "wheeze", "rhonchi"],
+      "timing": "Crackles, wheezes and rhonchi",
+      "teach": "All three added sounds in one patient. Take them one at a time: listen for pops (crackles), then a high musical sound (wheeze), then a low snore (rhonchi), and note where each one is."
     }
   }
 }

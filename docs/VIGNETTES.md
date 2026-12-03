@@ -2,7 +2,7 @@
 
 Generated from [`v2/vignettes.json`](../v2/vignettes.json) by `python build_v2.py --docs`. Edit the JSON, not this file.
 
-Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignette is tied to one real recorded patient ('patient', a clip patient id in clips.json) whose sex, age band and diagnosis match the story; build_v2.py checks that. The story itself (complaint, history, exam, vitals) is fictional and written to fit the recorded diagnosis. Heart rate and rhythm are deliberately left out of the vitals: the student counts them from the recording, so the story can never contradict what they hear. Stories should not describe lung findings, because Case mode fills the lung sites with normal recordings. 'loudest' and 'findings' are the answer key; for the BMD-HS adults they follow clinical expectation for the echo lesion (cases.json), for CirCor children they are what the examining clinician recorded. Lung vignettes wait for the ICBHI diagnosis file, which brings real asthma, COPD and pneumonia patients.
+Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignette is tied to one real recorded patient ('patient', a clip patient id in clips.json) whose sex, age band and diagnosis match the story; build_v2.py checks that. The story itself (complaint, history, exam, vitals) is fictional and written to fit the recorded diagnosis. Heart rate and rhythm are deliberately left out of the vitals: the student counts them from the recording, so the story can never contradict what they hear. Stories should not describe lung findings, because Case mode fills the lung sites with normal recordings. 'loudest' and 'findings' are the answer key; for the BMD-HS adults they follow clinical expectation for the echo lesion (cases.json), for CirCor children they are what the examining clinician recorded. Referral questions use three tiers: urgent (within about 2 weeks, following NICE NG208 for severe symptoms), soon (about 4 to 6 weeks) and routine (a few months). Same-day referral is for emergencies, and no vignette here needs it. The soon and routine timeframes are our working convention, and they and the pre-referral steps (ECG, rhythm monitoring) need clinician confirmation, as do local referral pathways, which differ between settings. Lung vignettes (kind "lung"): one so far, COPD. ICBHI logs only the side of the chest, so only COPD patients, whose wheeze and crackles are diffuse, can play across it. 'use' names the recording for each side and view, and 'where' the sites it plays at; the build checks both. Only one ICBHI patient has asthma, with no usable wheeze.
 
 ## 1. Aortic stenosis: exertional near-syncope
 
@@ -18,6 +18,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 
 - *Which feature most strongly suggests the stenosis is severe?* **Exertional chest tightness and near-fainting** / How loud the murmur is / His hypertension / His age
 - *Where does this murmur classically radiate?* **The carotid arteries** / The left axilla / Between the shoulder blades / It does not radiate
+- *What is the right next step?* **Refer urgently, within about 2 weeks, for an echocardiogram and cardiology review: he has exertional symptoms** / Reassure him and review in a year / Refer routinely: it can wait months / No referral: he has had the murmur for ten years
 
 **Teaching point.** Angina, syncope and breathlessness on exertion mark severe aortic stenosis and the need for valve replacement. Loudness tracks severity poorly: a failing ventricle can make the murmur quieter. A narrow pulse pressure and a slow-rising pulse support the diagnosis.
 
@@ -35,6 +36,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 
 - *Why is his pulse pressure so wide?* **Regurgitation in diastole lowers diastolic pressure and raises stroke volume** / The aortic valve is narrowed / The mitral valve leaks / He is anxious
 - *In which position is this murmur easiest to hear?* **Sitting forward in held expiration** / Turned onto the left side / Standing / Lying flat
+- *What is the right next step?* **Refer soon, within about 4 to 6 weeks, for an echocardiogram and cardiology review: he has symptoms and a rheumatic history** / Reassure him: the murmur is soft and probably innocent / Review in a year with no tests / Treat his breathlessness as anxiety
 
 **Teaching point.** The early diastolic murmur of aortic regurgitation is soft and easy to miss. Sit the patient forward and listen at the left sternal border in held expiration. Wide pulse pressure and a collapsing pulse are clues before you listen.
 
@@ -54,6 +56,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 
 - *Where does this murmur radiate?* **The left axilla** / The carotid arteries / The right upper sternal border / It does not radiate
 - *Which other lesion also gives a holosystolic murmur?* **Ventricular septal defect** / Aortic stenosis / Aortic regurgitation / Mitral stenosis
+- *What is the right next step?* **Refer soon, within about 4 to 6 weeks, for an echocardiogram and cardiology review: a holosystolic murmur, breathlessness and a displaced apex beat** / Reassure him: tiredness is common at his age / No referral: the murmur is too quiet to matter / Repeat the exam in a year
 
 **Teaching point.** Holosystolic murmurs (mitral regurgitation, tricuspid regurgitation, VSD) keep the same loudness from S1 to S2. Where it is loudest and where it radiates tell them apart: apex to axilla for mitral regurgitation, left lower sternal border for VSD and tricuspid regurgitation.
 
@@ -71,6 +74,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 
 - *How do you make this murmur easiest to hear?* **Turn her onto her left side and use the bell at the apex** / Sit her forward in held expiration / Stand her up / Listen at the aortic area with the diaphragm
 - *What is the commonest cause worldwide?* **Rheumatic heart disease** / A congenital valve defect / Age-related calcification / Infective endocarditis
+- *What is the right next step?* **Do an ECG to look for atrial fibrillation and refer urgently, within about 2 weeks: breathlessness, palpitations and blood in the sputum point to significant stenosis** / Reassure her: this is normal after pregnancy / Treat as a chest infection and review / Routine referral, no rush
 
 **Teaching point.** Mitral stenosis is quiet, low-pitched and stays at the apex, so it is the murmur most often missed. Pregnancy raises cardiac output and often unmasks it. Listen for the loud S1 and opening snap as well.
 
@@ -89,6 +93,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 **Loudest:** Mitral area (apex). **Diagnosis:** Mitral valve prolapse (echo-confirmed).
 
 - *What happens to the click when he stands up?* **It moves earlier in systole** / It moves later in systole / It disappears / It moves into diastole
+- *What is the right next step?* **Do an ECG, arrange a routine echocardiogram (within a few months) and reassure him. Monitor his heart rhythm if the palpitations continue** / Send him to emergency for chest pain / No follow-up is ever needed / Refer urgently for valve surgery
 
 **Teaching point.** Standing reduces left ventricular volume, so the valve prolapses sooner: the click moves earlier and the murmur gets longer. Squatting does the reverse.
 
@@ -108,6 +113,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 
 - *How do you tell this from a continuous murmur?* **There is a gap at S2 between the two murmurs** / It is louder in systole / It radiates to the carotids / It is heard at the apex
 - *What is the most likely cause at his age?* **Bicuspid aortic valve** / Age-related calcification / Mitral valve prolapse / An innocent flow murmur
+- *What is the right next step?* **Refer soon, within about 4 to 6 weeks, for an echocardiogram, and hold him from competitive sport until it is done** / Clear him for sport: he has no symptoms / Send him to emergency today / Reassure and recheck in five years
 
 **Teaching point.** A bicuspid aortic valve is the commonest congenital heart lesion in adults and often both narrows and leaks. A to-and-fro murmur has a pause at S2; a continuous murmur (such as a PDA) runs through it.
 
@@ -124,6 +130,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 **Loudest:** Mitral area (apex). **Diagnosis:** Mitral stenosis and regurgitation (echo-confirmed).
 
 - *Which lesion makes the low-pitched rumble?* **Mitral stenosis** / Mitral regurgitation / Aortic stenosis / Aortic regurgitation
+- *What is the right next step?* **Do an ECG to look for atrial fibrillation and refer soon, within about 4 to 6 weeks: her symptoms are worsening on known rheumatic disease** / Continue the routine yearly review / Send her to emergency tonight / No change: this is expected with age
 
 **Teaching point.** Rheumatic disease often leaves the mitral valve both narrowed and leaking. Time each murmur against S1 and S2: the blowing one fills systole, the rumble sits in diastole.
 
@@ -142,6 +149,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 **Loudest:** nowhere (no murmur). **Diagnosis:** Normal heart (no valve disease on echo).
 
 - *Which heart sound is louder at the aortic area?* **S2** / S1 / They are equal / Neither is heard there
+- *What is the right next step?* **No referral: normal heart sounds and no symptoms, so reassure her** / Refer for echocardiography to be safe / Refer urgently / Recheck in six months
 
 **Teaching point.** Learn the normal pattern first: S1 (mitral and tricuspid closure) is loudest at the apex, S2 (aortic and pulmonic closure) at the base. Calling a heart normal still means listening at every site.
 
@@ -158,6 +166,7 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 **Loudest:** Aortic area, Erb's point, Mitral area (apex). **Diagnosis:** Aortic and mitral stenosis and regurgitation (echo-confirmed).
 
 - *Which disease most often damages several valves at once?* **Rheumatic heart disease** / Bicuspid aortic valve / Mitral valve prolapse / Age-related calcification
+- *What is the right next step?* **Refer soon, within about 4 to 6 weeks, to cardiology with access to a heart valve team: symptomatic multi-valve disease needs an echocardiogram and specialist planning** / Manage in primary care and review yearly / Reassure him: tiredness is common / Refer only if he faints
 
 **Teaching point.** With several lesions, work site by site: what is in systole and diastole at the aortic area, the left sternal border and the apex. Each lesion is loudest at its own area.
 
@@ -194,8 +203,29 @@ Clinical vignettes (docs/ROADMAP.md R6). DRAFT for clinician review. Each vignet
 **Loudest:** nowhere (no murmur). **Diagnosis:** Normal heart (normal on screening).
 
 - *Which finding at the pulmonic area is normal in a child?* **S2 that splits on inspiration and closes on expiration** / A fixed split S2 / A diastolic murmur / An ejection click
+- *What is the right next step?* **No referral: normal heart sounds, so reassure the parent. A cousin's condition alone is not a reason, but a parent or sibling with inherited or congenital heart disease would be** / Refer for echocardiography because of the family history / Refer urgently / Recheck in six months
 
 **Teaching point.** Physiological splitting of S2 is normal and easiest to hear in children. A split that stays fixed through the breathing cycle suggests an atrial septal defect.
 
 > Clinician check: Height and weight are the patient's own; the rest of the story is invented.
+
+## 12. COPD: morning cough and breathless on stairs
+
+**Recording:** `icbhi:198` (COPD). **Findings:** Crackles, Wheeze.
+
+**A 71-year-old man.** A cough most mornings and breathlessness on stairs, worse over two winters. Smokes 20 a day for 50 years. Brings up a little white sputum on waking. No fever, chest pain, coughing up blood or weight loss. No ankle swelling or breathlessness lying flat. No regular medicines.
+
+**Exam.** Comfortable at rest, speaking in full sentences. No ankle swelling or finger clubbing. BP 138/82 mmHg; RR 20/min; SpO2 94% on air; Temp 36.8 °C.
+
+**On auscultation (answer).** Crackles at the right front and right side, wheeze at the left side, and a quiet left front. Each recording is one side of the chest at one moment, and COPD sounds vary from breath to breath.
+
+**Added sounds at:** Right upper chest, Right mid-chest (middle lobe), Right axilla, Left axilla. **Diagnosis:** COPD (the recorded patient's diagnosis in ICBHI). Spirometry confirms it.
+
+- *Which diagnosis fits the history and the sounds best?* **COPD** / Left ventricular failure / Community-acquired pneumonia / Asthma
+- *Which test confirms the diagnosis?* **Spirometry after a bronchodilator, showing airflow obstruction (FEV1/FVC below 0.7)** / A chest X-ray on its own / Listening to the chest again after he coughs / A single peak flow reading
+- *What is the right next step?* **No specialist referral yet. Arrange spirometry and a chest X-ray (within about 2 weeks, as for any smoker over 40 with a cough and breathlessness), and offer help to stop smoking. Refer to a respiratory clinic if the result is unclear or he is severely affected** / Refer urgently, within about 2 weeks, to a lung cancer clinic without any tests first / Treat with antibiotics and review in a month: the crackles mean infection / Reassure him: a smoker's cough is normal
+
+**Teaching point.** Wheeze and coarse crackles occur in COPD, but breath sounds vary and are often just quiet, so they neither diagnose it nor grade it. The history and spirometry do. Crackles that stay at the bases and don't clear with a cough point more towards heart failure or fibrosis. Stopping smoking is the most effective way to slow the decline.
+
+> Clinician check: Age, sex and sounds are the real patient's (ICBHI 198); the story is invented. Clinician check: crackles are less typical of stable COPD than wheeze, so check the mix suits the story. Also check the chest X-ray timing against current NICE NG12, and the local referral pathway.
 

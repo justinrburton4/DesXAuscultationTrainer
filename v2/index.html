@@ -55,6 +55,20 @@
   .sex #sexM[aria-pressed="true"] { background:#8ec9f5; }
   .sex #sexF[aria-pressed="true"] { background:#f5a6c8; }
   .sex svg, .gicon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .settings { position:absolute; top:50px; right:0; z-index:3; }
+  #settingsBtn { width:44px; height:44px; padding:0; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--mute); display:grid; place-items:center; }
+  #settingsBtn:hover, #settingsBtn[aria-expanded="true"] { color:var(--ink); }
+  #settingsBtn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  #settingsMenu { position:absolute; right:0; top:calc(100% + 6px); z-index:6; min-width:176px; padding:8px 12px; border-radius:10px;
+                  background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 14px rgb(0 0 0 / .14); font-size:14px; }
+  #settingsMenu[hidden] { display:none; }
+  .setting-row { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:36px; cursor:pointer; user-select:none; }
+  .setting-row input[type=checkbox] { appearance:none; -webkit-appearance:none; position:relative; width:36px; height:20px; margin:0; border-radius:999px;
+                                      background:var(--line); cursor:pointer; transition:background-color .15s var(--ease); flex:none; }
+  .setting-row input[type=checkbox]::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
+                                             background:var(--surface); box-shadow:0 1px 2px rgb(0 0 0 / .2); transition:transform .15s var(--ease); }
+  .setting-row input[type=checkbox]:checked { background:var(--accent); }
+  .setting-row input[type=checkbox]:checked::after { transform:translateX(16px); }
   .gicon { width:16px; height:16px; vertical-align:-3px; margin-right:6px; color:var(--mute); }
   .controls { display:flex; align-items:flex-end; gap:8px; position:relative; }
   .find { flex:1; min-width:0; position:relative; display:grid; gap:6px; }
@@ -89,9 +103,16 @@
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 
   main > .map { flex:1 1 0; min-height:240px; display:flex; flex-direction:column; }
-  .map > svg { flex:1 1 0; min-height:0; width:100%; max-height:684px; display:block; margin:0 auto; }
+  .map-stage { position:relative; display:flex; flex-direction:column; flex:1 1 0; min-height:0; max-height:684px; }
+  .map-stage > svg { position:relative; flex:1 1 0; min-height:0; width:100%; display:block; margin:0 auto; }
+  #torsoTurn { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+  .map-stage:has(> #torsoTurn:not([hidden])) :is(.torso, .shade, .feat, .sternum, .side) { visibility:hidden; }
+  .map-stage.turn-nodes-with-torso:has(> #torsoTurn:not([hidden])) #sites { visibility:hidden; }
+  .map-stage.turn-nodes-with-torso:has(> #torsoTurn:not([hidden])) #sites .site { display:inline; }
+  #sites { opacity:var(--map-site-opacity, 1); }
+  #landmarks { opacity:var(--map-landmark-opacity, 1); }
   .torso { fill:var(--body); }
-  .sternum { stroke:var(--bg); stroke-width:1; stroke-dasharray:2 4; stroke-linecap:round; }
+  .sternum { stroke:#000; opacity:.28; pointer-events:none; stroke-width:1; stroke-dasharray:2 4; stroke-linecap:round; }
   .side { font:600 8px var(--font); fill:var(--mute); }
   #landmarks { pointer-events:none; } #landmarks .bone { fill:none; stroke:var(--mute); stroke-width:.45; opacity:.75; }
   #landmarks .rib { fill:none; stroke:var(--mute); stroke-width:.3; stroke-dasharray:1 1; opacity:.8; }
@@ -110,6 +131,13 @@
   .site:active .dot { transform:scale(.96); }
   .site:focus-visible .dot { stroke:var(--on); stroke-width:2; }
   .map { position:relative; }
+  /* Front / Back switch, top left of the map (the sex switch is top right). Only one view's sites are drawn. */
+  .view { position:absolute; top:0; left:0; z-index:2; display:flex; gap:2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--surface); }
+  .view button { height:36px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-size:14px; font-weight:600; }
+  .view button:hover { color:var(--ink); }
+  .view button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .map[data-view="front"] .vb, .map[data-view="back"] .vf { display:none; }
+  .feat { fill:#000; opacity:.28; pointer-events:none; }   /* darkens the body by the artwork's 101/141 ratio in either theme */
   #tip { position:absolute; left:0; top:0; z-index:5; pointer-events:none; padding:6px 10px; border-radius:8px;
          background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 4px 14px rgb(0 0 0 / .14);
          font-size:13px; font-weight:500; line-height:1.3; width:max-content; max-width:min(240px, calc(100vw - 32px)); opacity:0; transform:translateX(var(--nudge,0));
@@ -176,12 +204,20 @@
   .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
   .modes button { height:38px; border:0; border-radius:9px; background:transparent; color:var(--mute); font-weight:600; }
   .modes button:hover { color:var(--ink); }
-  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .modes { position:relative; isolation:isolate; --i:0; }
+  .modes button { position:relative; transition:scale .15s var(--ease); }
+  .modes button:active { scale:.96; }
+  .modes button[aria-pressed="true"], .modes button[aria-pressed="true"]:hover { color:var(--bg); }
+  /* Selection thumb: one element that moves to the chosen mode (--i), so the change reads as a slide, not a swap. */
+  .modes-thumb { position:absolute; z-index:-1; top:3px; bottom:3px; left:3px; width:calc((100% - 10px) / 3); border-radius:9px;
+                 background:var(--ink); transform:translateX(calc(var(--i) * (100% + 2px))); pointer-events:none; }
+  html.no-vt .modes-thumb { transition:transform var(--vt-dur, .3s) var(--ease); }
   .controls[hidden], #casePanel[hidden] { display:none; }
   #casePanel { display:grid; }
   fieldset { border:0; margin:0; padding:0; min-width:0; }
-  #caseHead { display:flex; align-items:baseline; gap:8px; }
+  #caseHead { display:flex; align-items:baseline; gap:8px; margin-top:-8px; }
   #caseHead[hidden], #now[hidden] { display:none; }
+  .map:has(+ #caseHead[hidden]) { margin-bottom:24px; }   /* Explore keeps the room the Case header takes, so the dummy is the same size and place in both */
   #caseTitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
   #caseWho { font-size:14px; color:var(--mute); flex:1; min-width:0; }
   .cs-link { height:44px; padding:0 4px; border:0; background:transparent; color:var(--mute); font-weight:500; }
@@ -228,7 +264,56 @@
   #result td.skip { color:var(--heart); }
   .site.done .dot { stroke:var(--surface); stroke-width:.7; }
   .site.loud .ring { opacity:.9; stroke-width:.9; animation:none; }
+
+  /* Mode switching motion. Timing follows the shared-axis pattern (Material motion spec): 300ms, outgoing content fades
+     in the first 90ms, incoming fades in over the next 210ms, both slide 30px along the Explore -> Case -> Vignette axis,
+     on the decelerating curve iOS uses for navigation. Only what changes moves: the header stays put, the selection
+     thumb slides between modes like an iOS segmented control, and the labels' colours cross-fade under it.
+     Reduce Motion swaps the slides for a plain dissolve, as iOS does. */
+  @view-transition { navigation:auto; }
+  .site-header { view-transition-name:site-header; }
+  .modes { view-transition-name:modes; }
+  .modes-thumb { view-transition-name:modes-thumb; }
+  .modes [data-mode="explore"] { view-transition-name:mode-explore; }
+  .modes [data-mode="case"] { view-transition-name:mode-case; }
+  .modes [data-mode="vignette"] { view-transition-name:mode-vignette; }
+  html { --vt-dur:300ms; --vt-x:0px; }
+  ::view-transition-group(*) { animation-duration:var(--vt-dur); animation-timing-function:var(--ease); }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration:var(--vt-dur); }
+  /* Cross-page (to and from Vignette): the whole page is the moving layer. */
+  ::view-transition-old(root) { animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
+  ::view-transition-new(root) { animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.vt-fwd, html:active-view-transition-type(forward) { --vt-x:30px; }
+    html.vt-back, html:active-view-transition-type(back) { --vt-x:-30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) { animation:none; }
+    ::view-transition-old(*), ::view-transition-new(*) { animation-duration:150ms; }
+  }
+  @keyframes vt-fade-out { to { opacity:0; } }
+  @keyframes vt-fade-in { from { opacity:0; } }
+  @keyframes vt-slide-out { to { transform:translateX(calc(var(--vt-x) * -1)); } }
+  @keyframes vt-slide-in { from { transform:translateX(var(--vt-x)); } }
+  /* Explore <-> Case swap inside this page. The dummy and its sites stay where they are (they are the same in both
+     modes), so the root is shown live with no animation; only the mode-specific blocks below and around it move. */
+  html.vt-inpage #controls { view-transition-name:explore-tools; }
+  html.vt-inpage #caseHead { view-transition-name:case-head; }
+  html.vt-inpage #casePanel { view-transition-name:case-panel; }
+  html.vt-inpage #now { view-transition-name:readout; }   /* same place in both modes: its text just cross-fades */
+  html.vt-inpage::view-transition-old(root) { display:none; }
+  html.vt-inpage::view-transition-new(root) { animation:none; }
+  ::view-transition-old(explore-tools), ::view-transition-old(case-head), ::view-transition-old(case-panel) {
+    animation:vt-fade-out 90ms cubic-bezier(.4,0,1,1) both, vt-slide-out var(--vt-dur) var(--ease) both; }
+  ::view-transition-new(explore-tools), ::view-transition-new(case-head), ::view-transition-new(case-panel) {
+    animation:vt-fade-in 210ms 90ms cubic-bezier(0,0,.2,1) both, vt-slide-in var(--vt-dur) var(--ease) both; }
 </style>
+<script>
+// Direction for the cross-page mode transition (Vignette sits to the right of Explore and Case). In <head> so
+// pagereveal is heard: it fires before the first frame, which can come before the end of <body> is parsed.
+addEventListener('pageswap', e => { e.viewTransition && e.viewTransition.types.add('forward'); });
+addEventListener('pagereveal', e => { e.viewTransition && e.viewTransition.types.add('back'); });
+</script>
 </head>
 <body>
 <div class="site-header">
@@ -246,14 +331,13 @@
   </div>
 
   <div class="modes" role="group" aria-label="Mode">
+    <span class="modes-thumb" aria-hidden="true"></span>
     <button type="button" data-mode="explore" aria-pressed="true">Explore</button>
     <button type="button" data-mode="case" aria-pressed="false">Case</button>
     <button type="button" data-mode="vignette" aria-pressed="false">Vignette</button>
   </div>
 
-  <div id="caseHead" hidden><span id="caseTitle"></span><span id="caseWho"></span><button type="button" class="cs-link" id="nextCase">New case</button></div>
-
-  <div class="map">
+  <div class="map" data-view="front">
     <div class="sex" role="group" aria-label="Patient sex (tap the selected one again to clear)">
       <button type="button" id="sexM" data-sex="M" aria-pressed="false" aria-label="Male patient" title="Male">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3M15 3h6v6"/></svg>
@@ -262,20 +346,63 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg>
       </button>
     </div>
-    <svg viewBox="35.7 21 185.6 193" role="group" aria-label="Chest sites">
+    <div class="settings">
+      <button type="button" id="settingsBtn" aria-label="Settings" aria-expanded="false" aria-controls="settingsMenu" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <div id="settingsMenu" role="menu" hidden>
+        <label class="setting-row"><span>3D shading</span><input type="checkbox" id="shadeToggle"></label>
+      </div>
+    </div>
+    <div class="view" role="group" aria-label="Side of the body">
+      <button type="button" data-view="front" aria-pressed="true">Front</button>
+      <button type="button" data-view="back" aria-pressed="false">Back</button>
+    </div>
+    <div class="map-stage">
+    <canvas id="torsoTurn" width="400" height="416" hidden aria-hidden="true"></canvas>
+    <svg id="torsoMap" viewBox="35.7 21 185.6 193" role="group" aria-label="Chest sites, front">
       <!-- Short silhouette (AuscultationDummyShort.svg): torso cut at y=202.3 and the waist curve raised 63.3 units, so site coordinates are unchanged. -->
+      <g transform="translate(0.494,0)"><!-- centres the torso on the midline x=128.5 (AuscultationDummyShortBack2.svg) -->
       <path class="torso" d="M84.916,202.34C85.139,199.357 85.312,188.207 85.393,185.497C85.693,174.897 84.764,166 82.764,157.6C81.864,164.7 71.648,162.87 64.448,162.87C56.048,162.87 53.126,162.3 53.126,153.1L53.126,141.2C53.126,127.8 57.477,116.251 69.377,112.251L89.416,106.251C99.016,102.951 112.076,97.448 112.076,95.915C112.076,89.115 110.4,82.5 109.3,72.9C105.2,74.1 102.8,69.6 102.2,63.4C101.6,58.2 102.5,55.8 105,56.9L105,49.4C105,33.7 114.4,22 128.5,22L128.506,22L128.506,202.34L84.916,202.34Z"/>
       <path class="torso" d="M171.096,202.34L127.507,202.34L127.507,22L127.513,22C141.613,22 151.013,33.7 151.013,49.4L151.013,56.9C153.513,55.8 154.413,58.2 153.813,63.4C153.213,69.6 150.813,74.1 146.713,72.9C145.613,82.5 143.937,89.115 143.937,95.915C143.937,97.448 156.997,102.951 166.597,106.251L186.636,112.251C198.536,116.251 202.887,127.8 202.887,141.2L202.887,153.1C202.887,162.3 199.965,162.87 191.565,162.87C184.365,162.87 174.149,164.7 173.249,157.6C171.249,166 170.32,174.897 170.62,185.497C170.701,188.207 170.873,199.357 171.096,202.34Z"/>
       <path class="torso" transform="translate(0.697,-63.343)" d="M127.809,261.899L128.506,275.206C106.96,275.213 85.49,272.263 84.204,265.956L84.204,265.683L127.809,261.899Z"/>
-      <path class="torso" transform="translate(0,-63.343)" d="M171.165,265.683C167.227,271.033 147.399,275.213 127.507,275.206L127.507,261.899L171.165,265.683Z"/>
-      <line class="sternum" x1="128.5" y1="100" x2="128.5" y2="205"/>
-      <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text>
+      <path class="torso" transform="translate(0,-63.343)" d="M171.165,265.683C167.227,271.033 147.399,275.213 127.507,275.206L127.507,261.899L171.165,265.683Z"/></g>
+      <!-- Front: face from AuscultationDummyShortFront.svg. -->
+      <g class="vf"><image class="shade" x="35.7" y="21" width="185.6" height="193" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><line class="sternum" x1="128.5" y1="116" x2="128.5" y2="162" aria-hidden="true"/><g class="feat" transform="translate(0.5,3.174)">
+          <path d="M110.9,51.1C112.6,48.7 114.7,47.9 117.4,48.1C119.9,48.3 122.4,49 123.7,50.6C121.8,50.2 119.4,49.9 117.2,49.8C114.8,49.6 112.8,50.1 110.9,51.1Z"/>
+          <path d="M145.1,51.1C143.4,48.7 141.3,47.9 138.6,48.1C136.1,48.3 133.6,49 132.3,50.6C134.2,50.2 136.6,49.9 138.8,49.8C141.2,49.6 143.2,50.1 145.1,51.1Z"/>
+          <path d="M111.7,56.6C113.3,54.3 115.3,53.3 117.6,53.4C120,53.4 122,54.4 123.5,56.2L123.3,57C121.6,55.9 119.7,54.8 117.6,54.7C115.3,54.6 113.5,55.4 111.7,56.6Z"/>
+          <path d="M144.3,56.6C142.7,54.3 140.7,53.3 138.4,53.4C136,53.4 134,54.4 132.5,56.2L132.7,57C134.4,55.9 136.3,54.8 138.4,54.7C140.7,54.6 142.5,55.4 144.3,56.6Z"/>
+          <path fill-rule="evenodd" d="M115.5,54.4C116.7,53.9 118.5,54 119.7,54.5C120.3,56.4 119.5,58.4 117.7,58.4C115.9,58.4 115,56.5 115.5,54.4ZM116.4,55.2C116.4,55.502 116.648,55.75 116.95,55.75C117.252,55.75 117.5,55.502 117.5,55.2C117.5,54.898 117.252,54.65 116.95,54.65C116.648,54.65 116.4,54.898 116.4,55.2Z"/>
+          <path fill-rule="evenodd" d="M136.3,54.5C137.5,54 139.3,53.9 140.5,54.4C141,56.5 140.1,58.4 138.3,58.4C136.5,58.4 135.7,56.4 136.3,54.5ZM137,55.2C137,55.502 137.248,55.75 137.55,55.75C137.852,55.75 138.1,55.502 138.1,55.2C138.1,54.898 137.852,54.65 137.55,54.65C137.248,54.65 137,54.898 137,55.2Z"/>
+          <path d="M112.7,56.7C115.4,58.8 119.4,59 123.3,56.7C120.8,59.8 115.6,59.9 112.7,56.7Z"/>
+          <path d="M143.3,56.7C140.6,58.8 136.6,59 132.7,56.7C135.2,59.8 140.4,59.9 143.3,56.7Z"/>
+          <path d="M112.4,53.1C115.4,50.8 120,51.3 122,53C118.4,51.5 115.6,51.7 112.4,53.1Z"/>
+          <path d="M143.6,53.1C140.6,50.8 136,51.3 134,53C137.6,51.5 140.4,51.7 143.6,53.1Z"/>
+          <path d="M126.3,56.4C125.2,59.2 126,62.6 125,65.4C124.5,66.7 123.4,67.9 123.4,69C123.1,68.5 123,68 123.2,67.3C123.5,66.3 124,65.5 124.3,64.4C125,61.7 124.4,58.3 126.3,56.4Z"/>
+          <path d="M129.7,56.4C131.6,58.3 131,61.7 131.7,64.4C132,65.5 132.5,66.3 132.8,67.3C133,68 132.9,68.5 132.6,69C132.6,67.9 131.5,66.7 131,65.4C130,62.6 130.8,59.2 129.7,56.4Z"/>
+          <path d="M122.9,68.5C123.6,67.5 125.1,67.7 125.8,68.9C124.6,68.5 123.7,68.6 123,69.3C122.7,69.1 122.7,68.8 122.9,68.5Z"/>
+          <path d="M133.1,68.5C132.4,67.5 130.9,67.7 130.2,68.9C131.4,68.5 132.3,68.6 133,69.3C133.3,69.1 133.3,68.8 133.1,68.5Z"/>
+          <path d="M125.7,70C127.3,70.5 128.7,70.5 130.3,70C129.7,71.5 126.3,71.5 125.7,70Z"/>
+          <path transform="matrix(1,0,0,0.725201,0,21.064702)" d="M120.1,76.2C122.3,75.9 123.6,74.1 125.6,74.4C126.7,74.5 127.3,75.1 128,75.1C128.7,75.1 129.3,74.5 130.4,74.4C132.4,74.1 133.7,75.9 135.9,76.2C133.6,76.8 131.2,76.7 128,76.5C124.8,76.7 122.4,76.8 120.1,76.2Z"/>
+          <path d="M122.1,78.2C125.5,79 130.5,79 133.9,78.2C132.5,80.4 123.5,80.4 122.1,78.2Z"/></g>
+        <path class="feat" style="opacity:.18" transform="translate(1.5,8.897)" d="M109.971,71.7C111.571,75.6 114.407,79.554 119.007,82.454C121.807,84.254 124.207,85.754 127.007,85.754C129.807,85.754 132.207,84.254 135.007,82.454C139.607,79.554 143.261,75.6 144.861,71.7C143.961,76.5 140.007,80.554 135.507,83.654C132.507,85.654 130.007,87.154 127.007,87.154C124.007,87.154 121.507,85.654 118.507,83.654C114.007,80.554 110.871,76.5 109.971,71.7Z"/>
+        <text class="side" x="71" y="198">R</text><text class="side" x="186" y="198" text-anchor="end">L</text></g>
+      <!-- Back: shoulder-blade contours and spinal groove from AuscultationDummyShortBack2.svg, refitted to sites.json 'anatomyBack': medial border ~6.5-7 cm from the spine (x 110.3), top at T3-T4, inferior angle about 9.5 cm out and 13 cm down (T7 spinous process). -->
+      <g class="vb"><image class="shade" x="35.7" y="21" width="185.6" height="193" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><g class="feat">
+          <path transform="translate(108.8,111) scale(.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
+          <path transform="translate(148.2,111) scale(-.86,.86) translate(-113,-118)" d="M113,118C114.7,127 114.8,136 110.7,144.5C108.4,149.2 104.6,152 99.5,154.1C104.7,150.4 107.4,147 109.1,142.7C112.1,135.4 112.7,127.1 113,118Z"/>
+          <path transform="translate(0.494,0.209)" d="M128.006,146C128.756,155 128.956,165 128.806,177C128.656,189 128.506,199 128.006,205C127.506,199 127.356,189 127.206,177C127.056,165 127.256,155 128.006,146Z"/></g>
+        <text class="side" x="71" y="198">L</text><text class="side" x="186" y="198" text-anchor="end">R</text></g>
       <g id="landmarks" aria-hidden="true"></g>
       <g id="sites"></g>
     </svg>
+    </div>
     <div id="tip" role="tooltip" aria-hidden="true"></div>
     <div class="legend"><span><i style="background:var(--heart)"></i>Heart</span><span><i style="background:var(--lung)"></i>Lung</span></div>
   </div>
+
+  <div id="caseHead" hidden><span id="caseTitle"></span><span id="caseWho"></span><button type="button" class="cs-link" id="nextCase">New case</button></div>
 
   <div id="now" class="idle" aria-live="polite">
     <div class="readout">
@@ -315,7 +442,9 @@
 
 <div id="unlock"><button id="unlockBtn">Tap to play</button></div>
 
+<script src="torso-turn.js"></script>
 <script>
+
 // Vignette mode is its own page (vignette.html). While it is the session's mode, send sticker taps (#/SITE) there.
 // ?mode=explore or ?mode=case (from vignette.html's mode buttons) skips this.
 (() => { try {
@@ -325,17 +454,21 @@
 } catch (e) {} })();
 // Site layout lives in sites.json (roadmap R2: the five standard cardiac areas plus 11 anterior lung sites),
 // so circles can be moved to match the poster without touching this code. Old v1 site codes are aliases.
-let SITES = {}, ALIAS = {}, REC = {}, FILL = false, ANAT;
+let SITES = {}, ALIAS = {}, REC = {}, FILL = false, ANAT, ANATB, view = 'front';   // view: which side of the body the map shows
 // cm from the sternal notch -> diagram units. y comes from the rib model when a node is given as an intercostal space.
 const icsY = (n, x) => ANAT.icsAtSternum[n] + ANAT.dropAtMcl[n] * Math.pow(Math.abs(x) / ANAT.lines.mcl, 1.5);
 const toU = (x, y) => ({ x: ANAT.notch[0] + x * ANAT.unitsPerCm, y: ANAT.notch[1] + y * ANAT.unitsPerCm });
-const place = at => toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
-const R = 4.2;   // marker radius. Pulmonic, Erb's point and tricuspid are staggered (x 2.5, 4.0, 2.0 cm) so that neighbours are >= 3 cm (8.4 units) apart.
+// The back view is drawn as seen from behind: the patient's right (negative x) is on the viewer's right.
+const place = (at, view) => view === 'back' ? toU(-at.x, at.y) : toU(at.x, at.ics != null ? icsY(at.ics, at.x) : at.y);
+const VIEW = n => n.view || 'front';
+const R = 4.2;   // marker radius. Pulmonic, Erb's point and tricuspid share one line (x 2.5 cm), Erb's midway, so that neighbours are >= 3 cm (8.4 units) apart.
                  // Labels are sized to fit 3 letters inside.
 const KIND = s => SITES[s].kind;
-// The nearest node that shares a lobe with recording site r, never across a lobe boundary (all of them with regionFill).
+// The nearest node in the same view that shares a lobe with recording site r, never across a lobe boundary (all of them
+// with regionFill). 'playsAt' in sites.json overrides this where the nearest node is in the other view.
 function nearestInLobe(r) {
-  const same = Object.keys(SITES).filter(k => (SITES[k].regions || []).some(g => r.regions.includes(g)));
+  if (r.playsAt) return [r.playsAt];
+  const same = Object.keys(SITES).filter(k => VIEW(SITES[k]) === VIEW(r) && (SITES[k].regions || []).some(g => r.regions.includes(g)));
   if (FILL || !same.length) return same;
   const d = k => Math.hypot(SITES[k].x - r.x, SITES[k].y - r.y);
   return [same.reduce((a, b) => d(b) < d(a) ? b : a)];
@@ -343,6 +476,7 @@ function nearestInLobe(r) {
 // P1: same vertical line and within one intercostal space, or within 3 cm.
 function isExact(k, r) {
   const a = SITES[k].at, b = r.at;
+  if (VIEW(SITES[k]) !== VIEW(r)) return false;
   if (a.ics != null && b.ics != null && Math.abs(a.x - b.x) <= 1.5 && Math.abs(a.ics - b.ics) <= 1) return true;
   return Math.hypot(SITES[k].x - r.x, SITES[k].y - r.y) <= 3 * ANAT.unitsPerCm;
 }
@@ -357,7 +491,7 @@ function placeClip(c) {
   if (c.condition === 'Stridor' || trach) return trach ? [['TRACH', 'exact']] : [];   // tracheal stays tracheal; stridor only there
   const diffuse = c.spread === 'diffuse' && c.condition !== 'Normal';
   if (!r.at) return c.condition !== 'Normal' && !diffuse ? [] : Object.keys(SITES)   // side known, spot not: normals and P3 only
-    .filter(k => SITES[k].zone === 'vesicular' && SITES[k].aspect === r.aspect && (SITES[k].x < ANAT.notch[0] ? 'R' : 'L') === r.side)
+    .filter(k => SITES[k].zone === 'vesicular' && SITES[k].aspect === r.aspect && (SITES[k].at.x < 0 ? 'R' : 'L') === r.side)
     .map(k => [k, diffuse ? 'diffuse' : 'zone']);
   if (diffuse) return Object.keys(SITES).filter(k => (SITES[k].regions || []).some(g => r.regions.includes(g)))
     .map(k => [k, isExact(k, r) ? 'exact' : 'diffuse']);
@@ -391,8 +525,12 @@ let lock = { heart: null, lung: null }, PT = {};
 Promise.all([fetch('clips.json').then(r => r.json()), fetch('sites.json').then(r => r.json()), fetch('cases.json').then(r => r.json()), fetch('findings.json').then(r => r.json())]).then(([d, cfg, cases, finds]) => {
   CASES = cases; FIND = finds;
   SITES = cfg.sites; ALIAS = cfg.aliases; REC = cfg.recordingSites || {}; FILL = !!cfg.regionFill; ANAT = cfg.anatomy;
-  for (const n of [...Object.values(SITES), ...Object.values(REC)]) if (n.at) Object.assign(n, place(n.at));
-  d.clips = d.clips.flatMap(c => placeClip(c).map(([site, rule]) => ({ ...c, site, rule })));
+  ANATB = cfg.anatomyBack;
+  for (const n of [...Object.values(SITES), ...Object.values(REC)]) if (n.at) Object.assign(n, place(n.at, n.view));
+  const placed = d.clips.flatMap(c => placeClip(c).map(([site, rule]) => ({ ...c, site, rule })));
+  // Whole HF_Lung sessions (clip.lungCase) are for lung Case mode only. Explore keeps its own hand-picked clips, so a
+  // channel with one faint labelled crackle never shows up there as a "Crackles" recording.
+  d.cases = placed.filter(c => c.lungCase); d.clips = placed.filter(c => !c.lungCase);
   for (const c of d.clips) if (c.patient) (PT[c.patient + '|' + c.condition] ||= new Set()).add(c.site);
   data = d;
   init();
@@ -407,7 +545,7 @@ function init() {
   addEventListener('resize', fitNote);
   for (const [id, { x, y, short }] of Object.entries(SITES)) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('class', 'site ' + KIND(id)); g.dataset.site = id;
+    g.setAttribute('class', 'site ' + KIND(id) + (VIEW(SITES[id]) === 'back' ? ' vb' : ' vf')); g.dataset.site = id;
     g.setAttribute('tabindex', 0); g.setAttribute('role', 'button');
     g.setAttribute('aria-label', SITES[id].name + ', ' + SITES[id].landmark);
     g.innerHTML = `<circle class="ring" cx="${x}" cy="${y}" r="${R}"/><circle class="dot" cx="${x}" cy="${y}" r="${R}"/>` +
@@ -418,6 +556,7 @@ function init() {
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(id); } });
     $('sites').appendChild(g);
   }
+  document.querySelectorAll('.view button').forEach(b => b.onclick = () => { setView(b.dataset.view, true); saveSession(); });
   if (new URLSearchParams(location.search).has('landmarks')) drawLandmarks();
   $('newPt').onclick = () => { if (!current) return; rollLock(KIND(current.site)); saveSession(); tap(current.site); };
   document.querySelectorAll('.sex button').forEach(b => b.onclick = () => {
@@ -446,10 +585,102 @@ function init() {
   ib.onmouseenter = () => { if (matchMedia('(hover:hover)').matches) setInfo(true); };
   ib.parentElement.onmouseleave = () => { if (matchMedia('(hover:hover)').matches && document.activeElement !== ib) setInfo(false); };
   ib.onblur = () => setInfo(false);
-  addEventListener('keydown', e => { if (e.key === 'Escape') setInfo(false); });
-  addEventListener('pointerdown', e => { if (!it.hidden && !ib.contains(e.target) && !it.contains(e.target)) setInfo(false); });
+  const sb = $('settingsBtn'), sm = $('settingsMenu'), setSettings = on => { sm.hidden = !on; sb.setAttribute('aria-expanded', on); };
+  sb.onclick = () => setSettings(sm.hidden);
+  $('shadeToggle').onchange = e => { shading3d = e.target.checked; updateTorsoShade(); saveSession(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setInfo(false); setSettings(false); } });
+  addEventListener('pointerdown', e => {
+    if (!it.hidden && !ib.contains(e.target) && !it.contains(e.target)) setInfo(false);
+    if (!sm.hidden && !sb.contains(e.target) && !sm.contains(e.target)) setSettings(false);
+  });
   addEventListener('hashchange', route);
   route();
+  updateTorsoShade();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTorsoShade);
+}
+
+let shading3d = false;
+function updateTorsoShade() {
+  const svg = $('torsoMap'), canvas = $('torsoTurn');
+  const front = svg.querySelector('.vf .shade'), back = svg.querySelector('.vb .shade');
+  if (!shading3d) {
+    drawTorso?.setRestVolume?.(0);
+    front.removeAttribute('href');
+    back.removeAttribute('href');
+    return;
+  }
+  if (typeof createTorsoRenderer !== 'function') return;
+  drawTorso ||= createTorsoRenderer(svg, canvas, { turnNodesWithTorso });
+  if (!drawTorso?.shadeDataUrl) return;
+  drawTorso.setRestVolume?.(0.35);
+  const color = getComputedStyle(svg.querySelector('.torso')).fill.match(/\d+/g).map(Number);
+  front.setAttribute('href', drawTorso.shadeDataUrl(0, color));
+  back.setAttribute('href', drawTorso.shadeDataUrl(Math.PI, color));
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const nodeAnimation = new URLSearchParams(location.search).get('nodes');
+const turnNodesWithTorso = nodeAnimation !== 'fade';
+let turnFrame = 0, turnAngle = 0, drawTorso;
+
+function setView(v, animate) {
+  if (v !== 'front' && v !== 'back') v = 'front';
+  const same = v === view;
+  view = v; hideTip();
+  const map = document.querySelector('.map'), svg = $('torsoMap'), canvas = $('torsoTurn');
+  const stage = svg.parentElement;
+  const target = v === 'back' ? Math.PI : 0;
+  const showSide = side => {
+    map.dataset.view = side;
+    svg.setAttribute('aria-label', side === 'back' ? 'Back sites' : 'Chest sites, front');
+  };
+  const finish = () => {
+    turnFrame = 0;
+    turnAngle = target;
+    showSide(v);
+    stage.inert = false;
+    svg.style.removeProperty('--map-landmark-opacity');
+    svg.style.removeProperty('--map-site-opacity');
+    canvas.hidden = true;
+  };
+
+  document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  const canTurn = animate && !reducedMotion.matches && typeof createTorsoRenderer === 'function';
+  if (same && turnFrame && canTurn) return;
+  cancelAnimationFrame(turnFrame);
+  if (!canTurn || turnAngle === target) { finish(); return; }
+  drawTorso ||= createTorsoRenderer(svg, canvas, { turnNodesWithTorso });
+  if (!drawTorso) { finish(); return; }
+  stage.classList.toggle('turn-nodes-with-torso', turnNodesWithTorso);
+
+  const color = getComputedStyle(svg.querySelector('.torso')).fill.match(/\d+/g).map(Number);
+  const labelStyle = getComputedStyle(svg.querySelector('.side'));
+  const from = turnAngle;
+  const duration = 520 * Math.sqrt(Math.abs(target - from) / Math.PI);
+  const started = performance.now();
+  stage.inert = true;
+
+  function frame(now) {
+    const t = Math.min(1, Math.max(0, (now - started) / duration));
+    if (t === 1 || reducedMotion.matches) { finish(); return; }
+    turnAngle = from + (target - from) * (t * t * (3 - 2 * t));
+    const side = turnAngle < Math.PI / 2 ? 'front' : 'back';
+    if (map.dataset.view !== side) showSide(side);
+
+    // The review overlay is a flat diagram, so fade it during the turn.
+    const edge = Math.min(turnAngle, Math.PI - turnAngle);
+    const fade = Math.min(1, edge / (Math.PI / 12));
+    svg.style.setProperty('--map-landmark-opacity', 1 - fade * fade * (3 - 2 * fade));
+    // Surface nodes can stay visible farther into the turn than the fixed SVG nodes.
+    const fadeAt = turnNodesWithTorso ? Math.PI / 3 : Math.PI * 0.15;
+    const siteFade = Math.min(1, edge / fadeAt);
+    const siteOpacity = 1 - siteFade * siteFade * (3 - 2 * siteFade);
+    if (!turnNodesWithTorso) svg.style.setProperty('--map-site-opacity', siteOpacity);
+    drawTorso(turnAngle, color, labelStyle, nodeAnimation === 'surface' ? 1 : siteOpacity);
+    canvas.hidden = false;
+    turnFrame = requestAnimationFrame(frame);
+  }
+  turnFrame = requestAnimationFrame(frame);
 }
 
 // Review overlay (v2/?landmarks): sternum, clavicles, intercostal spaces and vertical lines from the same model the nodes use.
@@ -471,7 +702,7 @@ function drawLandmarks() {
     h += `<line class="vline" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
     if (sd > 0) h += `<text x="${b.x - 2}" y="${b.y + 2.5}">${name}</text>`;
   }
-  $('landmarks').innerHTML = h;
+  $('landmarks').innerHTML = h; $('landmarks').classList.add('vf');
 }
 
 function showTip(g, id) {
@@ -517,6 +748,13 @@ function buildFind() {
       ENTRIES.push({ id: k + '|' + c, kind: k, label: c, match: x => x.kind === k && x.condition === c, normal: false,
                      group: K + ': specific', words: [c, K, ...(FIND.aliases[c] || [])] });
   }
+  // Diagnosis entries from the recorded patient (ICBHI): the added sounds of patients with COPD. Normal breath cycles from
+  // those patients are left out, so searching a disease finds its abnormal sounds.
+  // Tracheal recordings are left out too: sounds over the trachea say little about disease in the chest.
+  const copd = x => x.kind === 'lung' && x.dx === 'COPD' && x.condition !== 'Normal' && x.at !== 'ICBHI_Tc';
+  if (data.clips.some(copd))
+    ENTRIES.push({ id: 'lung|COPD', kind: 'lung', label: 'COPD', match: copd,
+                   normal: false, group: 'Lung: diagnosis', words: ['COPD', 'chronic obstructive pulmonary disease', 'Lung'] });
   const inp = $('findIn'), list = $('findList');
   const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', on); if (!on) { act = -1; inp.removeAttribute('aria-activedescendant'); } };
   const paint = () => {
@@ -583,12 +821,13 @@ function markCoverage() {
       g.insertBefore(ring, g.querySelector('.hit'));
     }
     const own = inCase && kind === kase.kind, rv = inCase && kase.revealed;
-    const pick = own && kase.answer.loudest === id;
+    const lungK = inCase && kase.kind === 'lung';   // lung: several sites can be picked, and a faint site is never wrong
+    const pick = own && (lungK ? (kase.answer.where || []).includes(id) : kase.answer.loudest === id);
     g.classList.toggle('done', !!(inCase && kase.tapped.includes(id)));
     g.classList.toggle('loud', !!(inCase && rv && kase.loudest.includes(id)));
     g.classList.toggle('pick', !!pick);
     g.classList.toggle('right', !!(pick && rv && kase.loudest.includes(id)));
-    g.classList.toggle('wrong', !!(pick && rv && !kase.loudest.includes(id)));
+    g.classList.toggle('wrong', !!(pick && rv && (lungK ? kase.exp[id] === 'notheard' : !kase.loudest.includes(id))));
     g.classList.toggle('skip', !!(rv && own && kase.map[id] && !kase.tapped.includes(id)));
     g.classList.toggle('other', !!(pk && !own));
     if (inCase) return g.classList.toggle('none', !kase.map[id]);
@@ -603,6 +842,7 @@ const prefer = a => { const mine = a.filter(c => !c.gender || c.gender === patie
 
 // The one function the real NFC version also calls: site code in, sound out.
 function tap(site, opt = {}) {
+  if (VIEW(SITES[site]) !== view) setView(VIEW(SITES[site]), true);   // a sticker on the other poster turns the map round
   if (mode === 'case' && kase) return tapCase(site);
   const kind = KIND(site), want = wantOf(kind);
   if (sel && sel.kind !== kind) return empty(site, null, false, true);   // the picked finding is the other kind: this site is dimmed
@@ -666,6 +906,9 @@ function empty(site, want, inCase, other) {
 // Short source note, v1 style. How a clip was placed stays in sites.json and the docs, not on screen.
 function whoWhere(c) {
   if (c.src === 'circor') return 'Recorded from a child.' + (c.heard === false ? ' Murmur not heard here.' : c.loudest ? ' Loudest here.' : '');
+  // ICBHI adults are almost all patients with COPD. Even their "Normal" recordings are a normal breath cycle from a person
+  // with lung disease, so say so rather than let it stand for healthy lungs.
+  if (c.src === 'icbhi' && c.dx === 'COPD') return c.condition === 'Normal' ? 'A normal breath cycle from a patient with COPD.' : 'Recorded from a patient with COPD.';
   return AGE(c) === 'child' ? 'Recorded from a child.' : '';
 }
 
@@ -680,7 +923,7 @@ function render() {
     const e = kase.map[site], rv = kase.revealed;
     $('site').innerHTML = gIcon(kase.gender) + SITES[site].name + ' (' + site + ')';
     $('label').classList.toggle('hidden', !rv);
-    $('label').textContent = rv ? clip.condition : 'Listen and discuss';
+    $('label').textContent = !rv ? 'Listen and discuss' : kase.kind === 'lung' ? markText(kase.marks[site]) : clip.condition;
     $('note').textContent = rv && e.own ? whoWhere(clip) : '';   // a filled-in normal site just plays as normal, no source note
     $('normalBtn').hidden = true; $('newPt').hidden = true; $('stop').hidden = false;
     return;
@@ -744,19 +987,37 @@ let CASES = null, mode = 'explore', kase = null, seen = [];
 // Age group of the recorded person: from the clip when the dataset gives an age (ICBHI with its demographics file),
 // else from the dataset. '' = unknown, which is never used to fill a case.
 const AGE = c => c.ageGroup || { circor: 'child', bmdhs: 'adult', hflung: 'adult', hls: 'adult' }[c.src] || '';
-const EXP = { loudest: 'Loudest', heard: 'Heard', notheard: 'Not heard', normal: 'Normal', unknown: 'Varies' };
+const EXP = { loudest: 'Loudest', heard: 'Heard', faint: 'Faint', notheard: 'Not heard', normal: 'Normal', unknown: 'Varies' };
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
+// Heart cases: a patient recorded with a case condition at two or more sites. Lung cases: a whole HF_Lung session.
+// HF_Lung has no sexes, so lung cases only come up with no patient sex chosen.
 function casePool() {
-  return [...new Set(data.clips.filter(c => c.patient && CASES.sources.includes(c.src) && CASES.conditions[c.condition] &&
-    PT[c.patient + '|' + c.condition].size > 1 && (!sex || c.gender === sex)).map(c => c.patient))];
+  const heart = data.clips.filter(c => c.kind === 'heart' && c.patient && CASES.sources.includes(c.src) && CASES.conditions[c.condition] &&
+    PT[c.patient + '|' + c.condition].size > 1 && (!sex || c.gender === sex)).map(c => c.patient);
+  const lung = data.cases.filter(c => CASES.sources.includes(c.src) && (CASES.conditions[c.lungCase] || {}).kind === 'lung' &&
+    (!sex || c.gender === sex)).map(c => c.patient);
+  const copd = copdPatients().filter(p => !sex || data.clips.find(c => c.patient === p).gender === sex);
+  return [...new Set([...heart, ...lung, ...copd])];
+}
+const isCopdCase = pid => String(pid).startsWith('icbhi:');
+const isLungCase = pid => isCopdCase(pid) || data.cases.some(c => c.patient === pid);
+// COPD lung cases: real ICBHI adults with COPD, a known sex, recordings from 3+ places on the chest and added sounds at 2+ of
+// them (one spot alone could be a local problem, not COPD's diffuse sounds). Each recording is one side and view of the chest, so a sound plays across that side (rule P3).
+function copdPatients() {
+  const at = {};
+  for (const c of data.clips) if (c.src === 'icbhi' && c.dx === 'COPD' && c.ageGroup === 'adult' && c.gender && c.kind === 'lung' && c.site !== 'TRACH')
+    ((at[c.patient] ||= { ats: new Set(), adv: new Set() }).ats.add(c.at), c.condition !== 'Normal' && at[c.patient].adv.add(c.at));
+  return Object.keys(at).filter(p => at[p].adv.size >= 2 && at[p].ats.size >= 3);   // 2+ places with added sounds: one spot isn't "diffuse"
 }
 
 function newCase() {
   const pool = casePool(); if (!pool.length) return;
   let fresh = pool.filter(p => !seen.includes(p));
   if (!fresh.length) { seen = kase ? [kase.pid] : []; fresh = pool.filter(p => !seen.includes(p)); if (!fresh.length) fresh = pool; }
-  const pid = pick(fresh); seen.push(pid);
+  // Heart or lung first, evenly, so the 20 lung sessions aren't swamped by the larger heart pool.
+  const kinds = [...new Set(fresh.map(p => isLungCase(p) ? 'lung' : 'heart'))], k = pick(kinds);
+  const pid = pick(fresh.filter(p => (isLungCase(p) ? 'lung' : 'heart') === k)); seen.push(pid);
   kase = buildCase(pid, (kase ? kase.n : 0) + 1);
   stop(); current = null; resetReadout(); showCase(); saveSession();
 }
@@ -770,6 +1031,8 @@ function siteLevel(spec, s) {
 }
 
 function buildCase(pid, n) {
+  if (isCopdCase(pid)) return buildCopdCase(pid, n);
+  if (isLungCase(pid)) return buildLungCase(pid, n);
   const main = data.clips.filter(c => c.patient === pid), c0 = main[0];
   const kind = c0.kind, age = AGE(c0), spec = CASES.conditions[c0.condition];
   const measured = c0.src === 'circor' && c0.condition !== 'Normal';   // CirCor labels each site: heard / not heard / loudest
@@ -805,7 +1068,48 @@ function buildCase(pid, n) {
            tapped: [], revealed: false, answer: {} };
 }
 
-const clipFor = s => { const e = kase.map[s]; return e && data.clips.find(c => c.file === e.file && c.site === s); };
+// Lung case: one HF_Lung session, the six channels recorded at the same moment by one device (build_v2.py hf_sessions).
+// Each site is measured, like CirCor: 'heard' (a clear added sound), 'faint' (marked by the annotator, but brief) or
+// 'notheard'. Heart sites stay dimmed (no heart recording from this person), and so do lung sites the device didn't
+// cover: an added sound could be there, so a normal from someone else would be a guess.
+const lungLevel = m => { const v = Object.values(m || {}); return v.includes('clear') ? 'heard' : v.length ? 'faint' : 'notheard'; };
+const MARK = { crackles: 'Crackles', wheeze: 'Wheeze', rhonchi: 'Rhonchi' };
+const markText = m => Object.entries(m || {}).map(([f, s]) => MARK[f] + (s === 'faint' ? ' (faint)' : '')).join(', ') || 'No added sounds';
+function buildLungCase(pid, n) {
+  const main = data.cases.filter(c => c.patient === pid), c0 = main[0];
+  const exp = {}, map = {}, marks = {};
+  for (const s of Object.keys(SITES)) {
+    const own = KIND(s) === 'lung' && main.find(c => c.site === s);
+    if (!own) { exp[s] = 'unknown'; continue; }
+    map[s] = { file: own.file, own: true }; marks[s] = own.marks; exp[s] = lungLevel(own.marks);
+  }
+  return { n, pid, kind: 'lung', age: 'adult', cond: c0.lungCase, src: c0.src, gender: c0.gender, dx: '', exp, map, marks,
+           loudest: Object.keys(map).filter(s => exp[s] === 'heard'), tapped: [], revealed: false, answer: { where: [] } };
+}
+
+// COPD lung case: one ICBHI patient with COPD. Each recording was made on one side and view of the chest at a different
+// moment, so a site plays that patient's recording from its side and view (rule P3 for added sounds). Where the patient has
+// both an added-sound and a normal recording for the same side and view, the added sound plays: the annotators found it
+// there. A site marked 'heard' has that sound, 'notheard' a normal breath cycle. Sites the patient wasn't recorded at stay
+// dimmed (nobody else's normal can stand in), and so does the trachea, a different kind of sound.
+function buildCopdCase(pid, n) {
+  const main = data.clips.filter(c => c.patient === pid && c.kind === 'lung' && c.site !== 'TRACH'), c0 = main[0];
+  const exp = {}, map = {}, marks = {};
+  for (const s of Object.keys(SITES)) {
+    const own = KIND(s) === 'lung' && main.filter(c => c.site === s);
+    if (!own || !own.length) { exp[s] = 'unknown'; continue; }
+    const adv = own.filter(c => c.condition !== 'Normal'), c = pick(adv.length ? adv : own);
+    map[s] = { file: c.file, own: true };
+    marks[s] = Object.fromEntries((c.findings || []).filter(f => MARK[f]).map(f => [f, 'clear']));
+    exp[s] = adv.length ? 'heard' : 'notheard';
+  }
+  const fs = new Set(Object.values(marks).flatMap(m => Object.keys(m)));
+  const cond = fs.has('crackles') && fs.has('wheeze') ? 'Crackles and wheezes' : fs.has('wheeze') ? 'Wheezing' : 'Crackles';
+  return { n, pid, kind: 'lung', age: 'adult', cond, src: 'icbhi', gender: c0.gender, dx: c0.dx, exp, map, marks,
+           loudest: Object.keys(map).filter(s => exp[s] === 'heard'), tapped: [], revealed: false, answer: { where: [] } };
+}
+
+const clipFor = s => { const e = kase.map[s]; return e && [...data.clips, ...data.cases].find(c => c.file === e.file && c.site === s); };
 
 function resetReadout() {
   $('now').classList.add('idle');
@@ -815,16 +1119,29 @@ function resetReadout() {
 }
 
 // Switch modes from the buttons. applyMode only redraws, for when the mode comes from a saved session.
+const MODES = ['explore', 'case', 'vignette'];
 function setMode(m) {
   if (m === mode) return;
   if (m === 'vignette') { stop(); mode = m; saveSession(); location.href = 'vignette.html'; return; }
-  mode = m; stop(); current = null;
-  applyMode(); resetReadout();
-  if (mode === 'case' && !kase) newCase();
-  saveSession();
+  modeTransition(MODES.indexOf(m) > MODES.indexOf(mode) ? 'vt-fwd' : 'vt-back', () => {
+    mode = m; stop(); current = null;
+    applyMode(); resetReadout();
+    if (mode === 'case' && !kase) newCase();
+    saveSession();
+  });
+}
+// Animate an Explore <-> Case swap with a same-document view transition (CSS: html.vt-inpage). Browsers without it just swap.
+let vtSeq = 0;
+if (!document.startViewTransition) document.documentElement.classList.add('no-vt');
+function modeTransition(dir, update) {
+  if (!document.startViewTransition || document.visibilityState !== 'visible') return update();
+  const h = document.documentElement, seq = ++vtSeq;
+  h.classList.remove('vt-fwd', 'vt-back'); h.classList.add('vt-inpage', dir);
+  document.startViewTransition(update).finished.finally(() => { if (seq === vtSeq) h.classList.remove('vt-inpage', dir); });
 }
 function applyMode() {
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  document.querySelector('.modes').style.setProperty('--i', MODES.indexOf(mode));
   $('casePanel').hidden = mode !== 'case'; $('controls').hidden = mode === 'case';
   showCase();
 }
@@ -838,9 +1155,10 @@ function showCase() {
   $('caseTitle').textContent = 'Case ' + kase.n; $('caseWho').textContent = who();
   $('casePanel').innerHTML = caseView();
   if (picking()) {   // the readout becomes the prompt while the chest is a picker
-    const l = kase.answer.loudest;
+    const l = kase.answer.loudest, w = kase.answer.where || [];
     $('now').classList.add('idle');
-    $('site').textContent = l && l !== 'none' ? 'Finding clearest at ' + the(name(l)) : 'Select where the finding is clearest';
+    $('site').textContent = kase.kind === 'lung' ? (w.length ? `Added sounds at ${w.length} site${w.length > 1 ? 's' : ''}` : 'Select every site with added sounds')
+      : l && l !== 'none' ? 'Finding clearest at ' + the(name(l)) : 'Select where the finding is clearest';
     $('label').textContent = ''; $('note').textContent = ''; $('stop').hidden = true;
   }
 }
@@ -856,7 +1174,8 @@ const mine = () => Object.keys(SITES).filter(s => KIND(s) === kase.kind);
 const adult = () => kase.src === 'bmdhs';   // only adults have an echo diagnosis
 const Q = {
   finding: { legend: 'Finding', q: 'What do you hear?',
-    opts: () => [['Normal', 'Normal (no murmur)'], ['Systolic murmur', 'Systolic murmur'], ['Diastolic murmur', 'Diastolic murmur'],
+    opts: () => kase.kind === 'lung' ? CASES.lungFindings.map(f => [f, f === 'Normal' ? 'Normal breath sounds (no added sounds)' : f]) :
+                [['Normal', 'Normal (no murmur)'], ['Systolic murmur', 'Systolic murmur'], ['Diastolic murmur', 'Diastolic murmur'],
                  ['Systolic and diastolic murmurs', 'Systolic and diastolic murmurs']] },
   loudest: { legend: 'Finding is clearest at', q: 'Where is the finding clearest?',
     opts: () => [...mine().map(s => [s, name(s), SITES[s].landmark]), ['none', 'Nowhere', 'No murmur']] },
@@ -879,20 +1198,43 @@ function listenRow() {
 // The chest above already rings the loudest site, the group's pick and any recorded site nobody listened to.
 function result(withSites) {
   const k = kase, spec = CASES.conditions[k.cond], a = k.answer;
+  if (k.kind === 'lung') return lungResult(k, spec, a);
   const rows = [['Finding', a.finding && Q.finding.opts().find(o => o[0] === a.finding)[1], spec.finding === 'Normal' ? 'Normal (no murmur)' : spec.finding, a.finding === spec.finding],
     ['Finding is clearest at', a.loudest && (a.loudest === 'none' ? 'Nowhere' : name(a.loudest)), k.loudest.length ? k.loudest.map(name).join(', ') : 'Nowhere',
       k.loudest.length ? k.loudest.includes(a.loudest) : a.loudest === 'none']];
   if (adult()) rows.push(['What it means', a.lesion, spec.lesion, a.lesion === spec.lesion]);
-  const row = ([q, you, ans, ok]) => `<div><dt>${q}</dt><dd><span>${esc(ans)}` +
+  const sites = !withSites ? '' : '<table><tr><th>Site</th><th>' + (k.src === 'circor' ? 'In this patient' : 'Expected') + '</th><th>Listened</th></tr>' +
+    mine().filter(s => k.map[s]).map(s => `<tr><td>${esc(name(s))}</td><td>${EXP[k.exp[s]]}</td>` + listenedCell(s) + '</tr>').join('') + '</table>';
+  return resultPage(k.cond, rows, spec.teach, sites);
+}
+const listenedCell = s => `<td${kase.tapped.includes(s) ? '' : ' class="skip"'}>${kase.tapped.includes(s) ? 'Yes' : 'No'}</td>`;
+function resultRow([q, you, ans, ok]) {
+  return `<div><dt>${q}</dt><dd><span>${esc(ans)}` +
     (you && !ok ? `<small>You said ${esc(you)}</small>` : '') + '</span>' +
     (you ? `<svg class="cs-mark ${ok ? 'ok' : 'no'}" viewBox="0 0 24 24" role="img" aria-label="${ok ? 'Correct' : 'Incorrect'}">` +
       `<path d="${ok ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6 6l12 12M18 6L6 18'}"/></svg>` : '') + '</dd></div>';
-  const sites = !withSites ? '' : '<table><tr><th>Site</th><th>' + (k.src === 'circor' ? 'In this patient' : 'Expected') + '</th><th>Listened</th></tr>' +
-    mine().filter(s => k.map[s]).map(s => `<tr><td>${esc(name(s))}</td><td>${EXP[k.exp[s]]}</td>` +
-      `<td${k.tapped.includes(s) ? '' : ' class="skip"'}>${k.tapped.includes(s) ? 'Yes' : 'No'}</td></tr>`).join('') + '</table>';
-  return `<div id="result"><h2 tabindex="-1">${esc(k.cond)}</h2><dl class="cs-key">${rows.map(row).join('')}</dl>` +
-    `<p class="sub">${esc(spec.teach)}</p>${sites}</div>` +
+}
+function resultPage(title, rows, teach, extra) {
+  return `<div id="result"><h2 tabindex="-1">${esc(title)}</h2><dl class="cs-key">${rows.map(resultRow).join('')}</dl>` +
+    `<p class="sub">${esc(teach)}</p>${extra}</div>` +
     '<div class="cs-actions"><span></span><button type="button" class="cs-primary" data-act="next">Next case</button></div>';
+}
+// Lung reveal: where added sounds were and weren't heard is the answer, so the per-site table always shows. "Where" is
+// right when every clearly heard site was picked and no silent one was; faint sites count either way.
+function lungResult(k, spec, a) {
+  const w = a.where || [], names = l => l.length ? l.map(name).join(', ') : 'Nowhere';
+  const ok = k.loudest.every(s => w.includes(s)) && !w.some(s => k.exp[s] === 'notheard');
+  const rows = [['Finding', a.finding && Q.finding.opts().find(o => o[0] === a.finding)[1], spec.finding, a.finding === spec.finding],
+    ['Added sounds heard at', w.length || a.finding ? names(w) : undefined, names(k.loudest), ok]];
+  const faint = Object.keys(k.map).some(s => k.exp[s] === 'faint');
+  const table = '<table><tr><th>Site</th><th>Marked here</th><th>Listened</th></tr>' +
+    mine().filter(s => k.map[s]).map(s => `<tr><td>${esc(name(s))}</td><td>${esc(markText(k.marks[s]))}</td>` + listenedCell(s) + '</tr>').join('') +
+    '</table>' + (faint ? '<p class="sub">Faint: the annotator marked it, but only once or briefly in this loop. Picking it or not both count as right.</p>' : '') +
+    (k.src === 'icbhi'
+      ? '<p class="sub">One patient. ICBHI logs only the side and view of the chest for each recording, so a sound plays across that whole side. Sites were recorded at different times, and COPD sounds vary from breath to breath. Dimmed sites have no recording, and the trachea is not used.</p>'
+      : '<p class="sub">One patient, all six sites recorded at the same moment (HF_Lung_V1). Dimmed sites were not recorded.</p>');
+  const dxNote = k.dx && (CASES.dxTeach || {})[k.dx] ? `<p class="sub"><b>This patient has ${esc(k.dx)}.</b> ${esc(CASES.dxTeach[k.dx])}</p>` : '';
+  return resultPage(k.cond, rows, spec.teach, dxNote + table);
 }
 
 function caseView() {
@@ -908,9 +1250,15 @@ const picking = () => mode === 'case' && kase && !kase.revealed && kase.phase ==
 
 function tapCase(site) {
   if (picking()) {
-    if (KIND(site) !== kase.kind) return;
-    kase.answer.loudest = kase.answer.loudest === site ? undefined : site;
-    if (kase.answer.loudest && kase.answer.finding === 'Normal') kase.answer.finding = undefined;
+    if (KIND(site) !== kase.kind || (kase.kind === 'lung' && !kase.map[site])) return;
+    if (kase.kind === 'lung') {   // lung: toggle each site where added sounds are heard
+      const w = kase.answer.where ||= [];
+      kase.answer.where = w.includes(site) ? w.filter(s => s !== site) : [...w, site];
+      if (kase.answer.where.length && kase.answer.finding === 'Normal') kase.answer.finding = undefined;
+    } else {
+      kase.answer.loudest = kase.answer.loudest === site ? undefined : site;
+      if (kase.answer.loudest && kase.answer.finding === 'Normal') kase.answer.finding = undefined;
+    }
     saveSession(); return showCase();
   }
   if (!kase.tapped.includes(site)) { kase.tapped.push(site); saveSession(); }
@@ -928,7 +1276,8 @@ function wireCasePanel() {
     const key = t.name.slice(3);
     kase.answer[key] = t.value;
     if (key === 'finding') {   // no "Nowhere" row: no murmur means nowhere
-      if (t.value === 'Normal') kase.answer.loudest = 'none';
+      if (kase.kind === 'lung') { if (t.value === 'Normal') kase.answer.where = []; }
+      else if (t.value === 'Normal') kase.answer.loudest = 'none';
       else if (kase.answer.loudest === 'none') kase.answer.loudest = undefined;
       showCase();
     } else markCoverage();
@@ -953,7 +1302,7 @@ function wireCasePanel() {
 // rolled patient in localStorage so the new tab carries on with the same case instead of starting over.
 const SKEY = 'auscTrain.v2.session', STALE_MS = 2 * 60 * 60 * 1000;
 function saveSession() {
-  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sel: sel && sel.id, sex, patient, lock, mode, kase, seen })); } catch (e) {}
+  try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sel: sel && sel.id, sex, patient, lock, mode, kase, seen, view, shading3d })); } catch (e) {}
 }
 function loadSession() {
   try {
@@ -971,9 +1320,13 @@ function loadSession() {
     }
     // The case and its fixed site -> clip map carry over, so a sticker opening a new tab examines the same patient.
     mode = s.mode === 'case' ? 'case' : 'explore';
-    const okCase = s.kase && s.kase.map && data.clips.some(c => c.patient === s.kase.pid);
+    const okCase = s.kase && s.kase.map && [...data.clips, ...data.cases].some(c => c.patient === s.kase.pid);
     kase = okCase ? s.kase : null;
     seen = Array.isArray(s.seen) ? s.seen : [];
+    setView(s.view);
+    shading3d = !!s.shading3d;
+    $('shadeToggle').checked = shading3d;
+    updateTorsoShade();
     return !!patient;
   } catch (e) { return false; }
 }

@@ -84,7 +84,42 @@ Geeky Medics and Open RN front patterns. On a female torso the MCL sites move me
 Open RN notes. The axillary nodes sit at the edge of a front-view poster; if they don't fit, a small side-view inset is
 the usual fix.
 
-### Next: posterior (when the back is added, 8 nodes, optionally 10)
+### Update 2026-12-02: front trimmed to 7, back added (built in v2)
+
+The front lost `RSC`/`LSC` (supraclavicular apices) and `RBASE`/`LBASE` (6th ICS anterior axillary line). The back
+apices and bases replace them, and the old codes are aliases for those back sites. The front keeps what can only be
+heard from the front or side: trachea, upper lobes (2nd ICS), right middle lobe and lingula (4th ICS), and the axillae.
+
+Back sites as built (`v2/sites.json`, `anatomyBack`; y is cm below the level of the sternal notch, vertebrae about 2.3 cm apart):
+
+| Node | Landmark | Lobe(s) | at (cm) |
+|---|---|---|---|
+| `RPA` / `LPA` | above the shoulder blade, beside the spine, T1–T2 | upper | x ±5, y −1.5 |
+| `RPU` / `LPU` | between shoulder blade and spine, T3–T4 | upper / lower (boundary: the oblique fissure starts at T3) | x ±4.5, y 3.5 |
+| `RPL` / `LPL` | between shoulder blade and spine, T5–T6 | lower | x ±4.5, y 9 |
+| `RPB` / `LPB` | below the scapular tip, scapular line, T8–T10 | lower | x ±10, y 16.5 |
+
+Recordings: ICBHI back recordings (`Pl`/`Pr`) log only the side, so they play as normal breath sounds at every back
+site on that side (P4). HF_Lung L4/L8 (10th ICS mid-axillary line) play at the back bases (`playsAt`): that spot is
+below the lung edge at the side and level with the posterior base. All back sites are tagged vesicular, although the
+upper interscapular area is often bronchovesicular. **[clinician check]**, along with the vertebral levels.
+
+Position check, 2026-12-02 (after the face and shoulder blades were drawn):
+- `TRACH` moved from 4 cm to 1.5 cm above the notch (both the node and the ICBHI tracheal recording site). At 4 cm it
+  sat on the drawn chin: the figure shows only about 3 cm of neck between chin and notch.
+- `RPB`/`LPB` moved from 9 to 10 cm out, so they sit on the scapular line under the drawn inferior angle (about
+  9.5 cm out, 13 cm down) rather than medial to it. `anatomyBack.scapula.inferior` updated to match the drawing.
+- Vertebral levels in the back landmarks are spinous processes (what a clinician palpates), which sit about one
+  vertebral body lower than the body of the same number. On that reading the apex (T1–T2), upper interscapular
+  (T3–T4, on the start of the oblique fissure), lower interscapular (T5–T6), base (T8–T9, inside the T10 lung edge)
+  and the inferior angle (T7) all agree with the drawing.
+- Checked and unchanged: aortic and pulmonic (2nd ICS just lateral to the sternal edge), tricuspid (4th ICS left
+  lower sternal border), mitral (5th ICS MCL, 9 cm), upper chest (2nd ICS MCL, upper lobes), mid-chest (4th ICS MCL,
+  below the horizontal fissure: middle lobe and lingula), axillae (5th ICS MAL, boundary nodes). Erb's point and tricuspid were later
+  moved (2026-12-02) onto the pulmonic line at 2.5 cm, with Erb's (lower 3rd ICS) midway between pulmonic and
+  tricuspid (lower 4th ICS), as most trainers draw them.
+
+### Posterior plan (as researched, before building)
 
 | Level | Landmark | Lobe |
 |---|---|---|

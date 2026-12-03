@@ -140,20 +140,64 @@ The spread table behind P3 lives in `v2/sites.json` next to the sites, so a clin
 | AO PUL TRI MIT | ● | ● | ● adults (BMD-HS) |
 | ERB | ○ | ○ | ○ until we record |
 
-**Status 2026-12-01 (Explore):** every node except `ERB` plays real recordings. `TRACH`, `RSC`/`LSC` and `RAX`/`LAX` have ICBHI
-recordings only: tracheal normals, crackles and wheeze at `TRACH`, and **normals only** at the apices and axillae until the ICBHI
-diagnosis file brings in P3 wheeze and crackles. Case mode: adult cases leave `TRACH`, the apices and the axillae dimmed, and
-child cases leave every lung node dimmed, until the ICBHI demographics file supplies ages.
+*(The table above predates the back view; the audit below is the current picture.)*
+
+### Data-use audit, 2026-12-02 (nodes fixed: 5 heart, 7 front lung, 8 back lung)
+
+Worked out by running the page's own placement (`placeClip`) and case-building (`buildCase`) code over `v2/clips.json`
+(556 clips after the ICBHI metadata arrived, none unplaced). Rule column: exact = P1, lobe = P2, diffuse = P3, zone = P4.
+
+| Node | Explore: what plays (sources, rule) | Case mode, adult heart case | Case mode, child heart case |
+|------|-------------------------------------|-----------------------------|-----------------------------|
+| `AO` `PUL` `TRI` `MIT` | 52–58 clips each: BMD-HS (8 adult lesions + normal), CirCor (child murmurs, heard/not heard), HLS manikin extras (AF, S3, S4, AV block…). All P1 | patient's own recording | patient's own recording |
+| `ERB` | nothing | dimmed | dimmed |
+| `TRACH` | ICBHI tracheal: normal, crackles, wheeze, both (P1), adults and children | normal, ICBHI adult of the same sex | normal, ICBHI child |
+| `RUP` `LUP` `RMID` `LMID` | HF_Lung (P1) normal, crackles, wheeze, rhonchi; HLS manikin (P1) incl. fine/coarse crackles, pleural rub; ICBHI front normals (P4) and COPD crackles/wheeze (P3) | normal, one HF_Lung patient | normal, ICBHI child |
+| `RAX` `LAX` | HLS lower-chest (6th ICS MCL, P2) all findings; ICBHI lateral normals (P4) and COPD crackles/wheeze (P3) | normal, HLS manikin or ICBHI | normal, ICBHI child (`RAX` dimmed for girls: no girl recorded on the right side) |
+| `RPA`…`LPL` (6 back) | ICBHI back normals (P4) and COPD crackles, wheeze, both (P3) | normal, ICBHI adult of the same sex | normal, ICBHI child |
+| `RPB` `LPB` | HF_Lung L4/L8 (P2 via `playsAt`): normal, crackles, wheeze, rhonchi; ICBHI back normals (P4) and COPD findings (P3) | normal, same HF_Lung patient as the front | normal, ICBHI child |
+
+Fixed in this audit:
+- **HF_Lung normals now come from the same patients at every channel.** The device records all channels at once, and 18
+  sessions have clean normals at all six, but each channel used to pick its own cleanest sessions, so a case's lungs mixed a
+  different stranger at every site. Normals are now ranked by (channels covered, the session's mean noise), so 3 sessions
+  supply all six channels. ICBHI normals use the same ranking (patients 163 and 170 now cover all 7 locations).
+- **More normals per location** (HF_Lung and ICBHI: 2 → 3), so the six back nodes no longer play the same two recordings.
+- **Vignettes fill the lungs the way Case mode does:** all four HF_Lung front sites from one session (they used to take the
+  first file found per site, from different people), and the axillae from the manikin lower-chest normals (they were dark).
+  Adult vignettes also fill `TRACH` from an adult ICBHI tracheal normal of the patient's sex.
+- **ICBHI metadata added** (`ICBHI_Challenge_demographic_information.txt`, `ICBHI_Challenge_diagnosis.txt`, 126 patients).
+  The official site's certificate has expired, so they came from two independent GitHub mirrors (the OPERA benchmark repo
+  `evelyn0414/OPERA` and `davidesalvi/ICBHI_2017`), which are byte-identical. ICBHI clips now carry age, sex and diagnosis.
+  COPD crackles, wheeze and both reach every front, side and back node (P3); only one asthma patient exists, with no usable wheeze.
+- **ICBHI normals are picked per sex** and prefer patients without lung disease (Healthy, URTI). Every one of those is a child:
+  **ICBHI has no healthy adults**, so adult normals are normal breath cycles from COPD patients. **[clinician check]** whether
+  that is acceptable as "normal lungs" in a heart case.
+- Result: every adult heart case (33) now has all 15 lung nodes filled; child heart cases (12) fill all lung nodes except
+  `RAX` for girls. `ERB` is the only node dark in every case.
+
+- **HF_Lung sessions are now lung cases** (built the same day). 54 sessions have all six channels. A segment qualifies
+  when every channel has a usable loop (3+ inhalations, no stridor) and at least one channel has a clear added sound;
+  29 sessions qualify and 20 are exported, spread across the findings, as whole sessions (`hf_sessions`: one 15 s segment,
+  all six channels, patient `hflung:<session>`, each channel's own labels in `marks`). In a lung case `RUP` `RMID` `RPB`
+  `LUP` `LMID` `LPB` play that one patient; the heart sites, `TRACH`, `RAX` `LAX` and the other six back nodes are dimmed.
+  The page keeps these clips out of Explore. The build checks that every exported session has all six channels and that
+  its case condition in `cases.json` lists exactly the session's clear findings.
+
+Not used, and why:
+- **ICBHI chest findings outside COPD** (pneumonia, bronchiectasis, LRTI, bronchiolitis crackles): only the side is logged and
+  these are focal or patchy, so P3 doesn't allow them. They would be good material once a clinician agrees a spread rule.
+- **HLS manikin heart extras** (AF, S3, S4, AV block, tachycardia) are Explore only: manikin clips have no patient, so no case.
 
 ## 6. Still missing
 
 | Gap | Why | What would close it |
 |-----|-----|---------------------|
-| ICBHI ages, sexes and diagnoses | The two metadata files aren't in `New data/` | Download them from bhichallenge.med.auth.gr into `New data/ICBHI_final_database/` and re-run `build_v2.py`. Code is ready and tested with stand-in data. |
-| Child lung sounds | Only ICBHI has children, and their ages are in the missing file | The same file. HF_Lung, HLS-CMDS and RespDB@TR are adults only. |
+| Healthy adult lung normals | ICBHI's healthy patients are all children; adult normals come from COPD patients' normal cycles | A healthy-adult lung dataset with site labels, or our own recordings |
 | `ERB` Erb's point | No public dataset records there | Our own recordings (consent, ethics), or ask the BMD-HS or CirCor authors |
 | Focal findings at the apices (`RSC`/`LSC`) | No dataset records above the clavicle | Our own recordings. MSCAD has "apical" sites but is gated and NC-SA. |
 | Adventitious sounds at the axillae beyond P3 | HF_Lung has no L3/L7 files. ICBHI lateral clips give only the side. | Our own recordings at the 4th–5th ICS mid-axillary line |
 | Stridor at the neck | HF_Lung stridor was recorded on the chest | Our own recordings, or a pediatric dataset with neck sites |
 | Usable RespDB@TR clips | No per-sound labels | Clinician labeling by listening (see step 5) |
-| Back of the chest | Front-only poster for now | RespDB@TR and ICBHI `Pl`/`Pr` once the back poster exists |
+| Lung cases beyond six sites | HF_Lung covers 6 of 15 lung nodes; L3/L7 files are missing | RespDB@TR (back and lateral channels, once labelled) or our own multichannel recordings |
+| Back of the chest | Back view built 2026-12-02; ICBHI `Pl`/`Pr` normals by side (P4) and HF_Lung L4/L8 at the bases | RespDB@TR back channels (needs per-sound labels first) |
